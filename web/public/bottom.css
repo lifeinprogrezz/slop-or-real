@@ -32,31 +32,6 @@
   align-items: center;
   font-size: var(--small);
 }
-.play {
-  display: none;
-  padding: 2px 0;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-  text-decoration-thickness: 1px;
-}
-.js .play { display: inline-flex; align-items: center; gap: 6px; }
-.play::before {
-  content: "";
-  width: 8px;
-  height: 9px;
-  border-inline: 3px solid var(--ink);
-}
-.play[data-state="paused"]::before {
-  width: 0;
-  height: 0;
-  border: 0;
-  border-block: 5px solid transparent;
-  border-left: 8px solid var(--ink);
-}
-
 @media (min-width: 380px) and (min-height: 800px) {
   #ask h1 { font-size: 28px; }
 }

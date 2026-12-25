@@ -41,19 +41,6 @@
     }
   }
 
-  // The play control follows the hold of the user only: a hold by pointer or focus does not change it.
-  const play = $('play');
-  const paint = () => {
-    const off = Slop.has('user');
-    play.textContent = off ? 'Play' : 'Pause';
-    play.dataset.state = off ? 'paused' : 'playing';
-  };
-  play.addEventListener('click', () => {
-    if (Slop.has('user')) Slop.release('user'); else Slop.hold('user');
-    paint();
-  });
-  paint();
-
   const timers = new WeakMap();
   for (const button of document.querySelectorAll('.copy')) {
     button.addEventListener('click', async () => {
