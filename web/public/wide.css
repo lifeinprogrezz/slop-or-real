@@ -1,43 +1,45 @@
-/* Wide windows: every level runs from the left margin to the right one.
-   Title: what went in stands left, what came out stands right. Stage: the list takes the width of its lines, the pile takes the rest.
-   Question: the answer fills the space up to the button. */
+/* Wide windows. Title: one compact sentence. The money is large on the left, the rest stands beside it in two small lines.
+   Stage: the list takes the width of its lines, the pile takes the rest. Question: the answer fills the space up to the button.
+   Every level still runs from the left margin to the right one. */
+
+/* the part of a waiting sheet that shows: a registered length, so it is measured on the pile and not on the sheet */
+@property --strip { syntax: "<length>"; inherits: true; initial-value: 14px; }
 
 @media (min-width: 900px) {
-  #title .stack { --u: min(10.9cqw, 18.8dvh); --q: 0.49; }
-  #title .print { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-  #title .l1 { grid-column: 1 / -1; display: flex; justify-content: space-between; }
-  #title .l2, #title .l3 { display: block; font-size: calc(var(--u) * 0.49); }
-  #title .l2 { width: auto; margin-top: 0.14em; }
-  #title .l3 { margin-top: 0.14em; text-align: right; }
-  #title .l3 .by { text-align: left; }
-  #title .l3::after { font-size: min(var(--u) * var(--q), (var(--edge) - 2px) * 1.85); }
+  main { grid-template-columns: minmax(0, 1fr); row-gap: clamp(16px, 4dvh, 48px); }
 
-  main { grid-template-columns: minmax(0, 1fr); row-gap: clamp(14px, 3.2dvh, 40px); }
+  #title .stack { --u: min(7.3cqw, 17dvh); --q: 0.42; font-weight: 800; }
+  #title .print { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: end; column-gap: 3cqw; }
+  #title .l1 { grid-row: 1 / 3; align-self: center; line-height: 0.92; }
+  #title .l1 .s { width: auto; }
+  #title .l1 .to { padding: 0 0 0 0.22em; }
+  #title .l1 > span { display: inline; }
+  #title .l2, #title .l3 { display: block; width: auto; margin: 0; font-size: calc(var(--u) * 0.4); line-height: 1.12; }
+  #title .l3 { align-self: start; }
+  #title .l2 .n, #title .l2 .t { width: auto; margin-right: 0.24em; }
+  #title .l2 .w { margin-right: 0; }
+  #title .l3 .by { width: auto; margin-right: 0.24em; }
+  #title .l3::after { font-size: inherit; }
 
-  .stage { display: flex; align-items: center; column-gap: clamp(32px, 3.6vw, 80px); }
+  .stage { display: flex; align-items: center; column-gap: clamp(32px, 4.4vw, 100px); }
   #pile { flex: 1 1 0; height: 100%; }
-  /* eleven rows; the longest line, in bold, is 18 letters-heights wide */
-  #posts { flex: 0 0 auto; height: 100%; aspect-ratio: 1.12; max-width: 47%; min-width: 0; }
-  #posts .rows { --row: round(down, 100cqh / 11, 1px); font-size: min(0.68 * var(--row), 5.5cqw); }
+  #posts { --f: clamp(13px, 2.6dvh, 40px); flex: 0 0 auto; height: 100%; width: calc(17.6 * var(--f)); max-width: 47%; }
+  #posts .rows { --row: round(down, 100cqh / 11, 1px); font-size: min(0.68 * var(--row), var(--f), 5.6cqw); }
 
   /* a sheet with no post is almost square here: the stamp goes to the free corner */
   #pile .slot:not([data-frame="ready"]) .stamp { left: 73%; top: 72%; font-size: min(15cqw, 18cqh); }
+  #pile [data-len="2"] { --x: 41cqw; }
+  /* the sheets behind say their claim along the edge that shows */
+  #pile .slot { --strip: var(--dx); }
+  #pile .spine { width: var(--strip); padding-top: 0.45em; font-size: clamp(14px, calc(var(--strip) * 0.46), 52px); font-weight: 800; letter-spacing: -0.02em; color: #aab3bc; }
 
-  #ask .what { max-width: none; font-size: clamp(15px, min(1.28vw, 2.6dvh), 32px); }
-  #ask .cta { font-size: clamp(17px, 1.15vw, 28px); padding: 0.8em 1.4em 0.85em; }
+  #ask .what { max-width: none; font-size: clamp(15px, min(1.18vw, 2.4dvh), 30px); line-height: 1.42; }
+  #ask .cta { font-size: clamp(16px, 1.05vw, 26px); padding: 0.8em 1.4em 0.85em; }
   @container deck (min-width: 760px) { #pile .cards { --k: 0.76; } }
   @container deck (min-width: 1000px) { #pile .cards { --k: 0.86; } }
   @container deck (min-width: 1500px) { #pile .cards { --k: 1.2; } }
 }
 @media (min-width: 1200px) {
   #ask .ask-text { grid-template-columns: auto minmax(0, 1fr); }
-  #ask h1 { font-size: clamp(30px, 5.3dvh, 72px); }
-}
-
-/* The sheets behind say their claim in large figures on the part that shows. --strip is that part: a registered length,
-   so it is measured on the pile and not on the sheet. */
-@property --strip { syntax: "<length>"; inherits: true; initial-value: 14px; }
-@media (min-width: 900px) {
-  #pile .slot { --strip: var(--dx); }
-  #pile .spine { width: var(--strip); padding-top: 0.3em; font-size: clamp(14px, calc(var(--strip) * 0.6), 64px); font-weight: 900; letter-spacing: -0.03em; color: #aab3bc; }
+  #ask h1 { font-size: clamp(28px, 4.5dvh, 64px); font-weight: 800; }
 }

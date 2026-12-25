@@ -32,6 +32,12 @@
     clearTimeout(timer); busy = null;
     ask();
   }
+  function drop(slot) {
+    const f = slot.querySelector('.frame');
+    if (f) { frames.delete(f.contentWindow); f.remove(); }
+    delete slot.dataset.frame;
+    if (slot === busy) { clearTimeout(timer); busy = null; }
+  }
   // No answer in time, and no post has come yet: a blocker or the network stops them all. Ask no more, say nothing.
   const late = (slot) => { if (slots.some((s) => s.dataset.frame === 'ready')) settle(slot, 'failed'); else { slot.dataset.frame = 'failed'; dead = true; } };
   // The frame says "initialized" before it has drawn the post: only "rendered" counts.
@@ -45,9 +51,13 @@
     if (call.method === 'twttr.private.no_results') settle(slot, 'failed');
   });
 
-  document.addEventListener('slop:change', ({ detail: { index } }) => {
+  document.addEventListener('slop:change', ({ detail: { index, prev, by } }) => {
     slots.forEach((s, k) => s.classList.toggle('on', k === index));
     cards.forEach((c, k) => { c.tabIndex = k === index ? 0 : -1; if (k === index) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
+    // Each post holds about 45 MB of memory. Keep the one in front and the next one, and the last one if a person is choosing.
+    // The browser cache has the others.
+    const keep = [index, (index + 1) % slots.length, by === 'auto' ? index : prev];
+    slots.forEach((s, k) => { if (s.dataset.frame && !keep.includes(k)) drop(s); });
     ask();
   });
   deck.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') Slop.hold('pile'); });
