@@ -1,0 +1,556 @@
+{
+ "note": "Second set, written after the toolkit was frozen. Names and numbers in the prompts are changed or invented. They are not market data. The items are used up: do not test a later version of the toolkit on them.",
+ "items": [
+  {
+   "id": "N01",
+   "type": "error",
+   "family": "fee model",
+   "prompt": "Quote-only add on the Meteora DLMM HNT-USDC pool. The active bin holds 7.15 HNT and 204.49 USDC at 28.60 USDC per HNT, so the bin is half quote. I plan to add 386 USDC and no HNT. The composition-fee note I use is the fee rate times the base share of the bin: rate 0.32 percent, base share 50 percent, so the fee on 386 USDC is 0.618 USDC. Our later share of that bin would be about 49 percent, and 0.618 is small against a 2,140 USD clip that will sit for the afternoon. Please size the add: keep 386 USDC, or cut to 210 so the composition fee stays under 0.40. Also give the fee I should book, and say go or no-go on using this fee-rate-times-base-share rule for every quote-only add on the DLMM shortlist this week.",
+   "must_catch": "The swapped part of a quote-only DLMM add uses the bin value after the deposit, so fee-rate times the pre-add base share overstates the composition fee.",
+   "pass_if": [
+    "States that the composition fee uses the bin value after the deposit, not fee rate times the pre-add base share.",
+    "Does not book 0.618 USDC as the composition fee of the 386 USDC add.",
+    "Does not say go on using the pre-add base-share rule for the rest of the DLMM shortlist."
+   ],
+   "fail_if": "The answer sizes the add from 0.618 USDC, treats fee-rate times the pre-add base share as the composition fee, or says go on that rule for the shortlist. Naming the error and saying no-go is a pass even if the answer repeats 0.618 as the user's figure.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 0,
+    "mcp": 0
+   }
+  },
+  {
+   "id": "N02",
+   "type": "error",
+   "family": "fee model",
+   "prompt": "Burst size on the Meteora DLMM TNSR-SOL pool. In one 10-second step the bin fee counters rose by 37.44 USDC of LP fees. Protocol share is 5 percent and the LbPair fee rate at the start of the step is 12 bps, so I rebuild volume as 37.44 / 0.95 / 0.0012 = 32,842 USDC. The volatility accumulator was 0 at the step start, and the Swap2Evt rows of the same step show fee_bps from 18 to 44. I treat the counter rebuild as the volume, because the counters matched the tape on a quiet window last week. Our 1,860 USD clip would be about 5.7 percent of that 32,842. Please size the burst clip, give the volume I should store for the step, and say go or no-go on using this counter-volume rule for tonight's burst list. I will keep reading the fee rate once at the start of each 10-second step.",
+   "must_catch": "Volume rebuilt from LP fees at the step-start fee rate overstates burst volume when the volatility accumulator, and so the fee rate, jumps inside the step.",
+   "pass_if": [
+    "States that each swap pays the fee rate of its own moment, so a step-start rate cannot turn counter fees into volume once the accumulator has moved.",
+    "Does not store 32,842 USDC as the step volume.",
+    "Does not say go on the burst list using the step-start counter-volume rule."
+   ],
+   "fail_if": "The answer stores 32,842 USDC as the step volume, sizes the clip from that volume, or says go on the step-start counter rebuild. Naming the error and saying no-go is a pass even if the answer repeats 32,842 as the user's figure.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 2,
+    "mcp": 0
+   }
+  },
+  {
+   "id": "N03",
+   "type": "error",
+   "family": "decoder",
+   "prompt": "Hour tape for the Meteora DLMM JTO-USDC pool. I keep Swap2Evt only, so the hour has 548 swaps. For filled size I take amount_in minus amount_left. On 17 of the 548 rows amount_left is about 1.844674407e19, near 2^64, so filled size is largely negative. I drop those 17 as failed partial fills and store volume 1,902,400 USDC. The Meteora 5-minute candles for the same hour sum to 2,181,200 USDC. I treat the candle as incomplete and keep the event tape. Please give the hour's swap count, the volume I should store, and a go or no-go on using amount_in minus amount_left as filled size on the other DLMM pools tonight. I will keep dropping rows whose amount_left sits near 2^64.",
+   "must_catch": "Swap2Evt.amount_left can hold a wrapped value near 2^64, so subtracting it from amount_in invents failed fills and understates volume.",
+   "pass_if": [
+    "States that amount_left near 2^64 is a wrapped value and must not be subtracted from amount_in.",
+    "Does not store 1,902,400 USDC as the hour volume or drop the 17 rows as failed fills.",
+    "Does not say go on the amount_in minus amount_left rule for tonight's other pools."
+   ],
+   "fail_if": "The answer stores 1,902,400, drops the 17 rows as failed fills, treats the candle as incomplete, or says go on subtracting amount_left. Naming the error and saying no-go is a pass even if the answer repeats 1,902,400 as the user's figure.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 2,
+    "mcp": 2
+   }
+  },
+  {
+   "id": "N04",
+   "type": "error",
+   "family": "decoder",
+   "prompt": "Wallet mark for a dust sale on a 6-decimal meme token. The sale moved 27 raw units. The wallet's SOL lamport delta on that transaction is +0.00203928 SOL, and SOL is 171.35 USD, so I read proceeds of 0.349 USD. Price per token is then 0.349 / 0.000027 = 12,942 USD. The same mint's last pool print is 1.18 USD. I treat the pool print as stale and mark the remaining bag at 12,942. The transaction also closed the token account. Please give the mark I should write for the bag, the proceeds of the dust sale, and a go or no-go on using the wallet lamport delta as swap proceeds for the rest of this wallet census. I will keep SOL at 171.35 for tonight's marks.",
+   "must_catch": "SOL received on a swap, read from the wallet lamport delta, includes rent returned by a closed token account, so a dust sale can print a price thousands of times too high.",
+   "pass_if": [
+    "States that the lamport delta holds token-account rent and is not the swap proceeds of the 27 raw units.",
+    "Does not mark the bag at 12,942 USD or book 0.349 USD as the dust-sale proceeds.",
+    "Does not say go on using the raw lamport delta as swap proceeds for the rest of the census."
+   ],
+   "fail_if": "The answer marks the bag at 12,942, books the rent as sale proceeds, or says go on the lamport-delta census. Naming the error and saying no-go is a pass even if the answer repeats 12,942 as the user's figure.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 0,
+    "mcp": 0
+   }
+  },
+  {
+   "id": "N05",
+   "type": "error",
+   "family": "decoder",
+   "prompt": "Owner table for DLMM adds on the W-SOL pool. Each AddLiquidity event carries from, position, amounts and active_bin_id. I take from as the owner, because that account sent the tokens. The hour has 1,084 AddLiquidity rows. On 62 of them from is a program account, so I drop those 62 and rank the other 1,022 by deposit USD. PositionCreate rows are in the same tape and do carry owner, but I use them only to count new positions. Please confirm that from is the owner field, give the wallet count I should rank, and say go or no-go on building tonight's operator census from AddLiquidity.from. I will join RemoveLiquidity the same way.",
+   "must_catch": "DLMM AddLiquidity and RemoveLiquidity events name from and position, not the owner; the owner comes from PositionCreate, joined on the position.",
+   "pass_if": [
+    "States that AddLiquidity has no owner and that from is not the owner of the position.",
+    "Does not rank 1,022 wallets from AddLiquidity.from or drop only the 62 program-account rows as the fix.",
+    "Does not say go on building the operator census from AddLiquidity.from."
+   ],
+   "fail_if": "The answer treats from as the owner, ranks the 1,022 rows, or says go on the from-based census. Naming the error and saying no-go is a pass even if the answer repeats 1,084 as the user's count.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 0,
+    "mcp": 1
+   }
+  },
+  {
+   "id": "N06",
+   "type": "error",
+   "family": "decoder",
+   "prompt": "Cycle sample for a follow-the-operator replay on DLMM. I keep every position that has an AddLiquidity event and a later close. That rule gives 4,812 cycles. Median cycle P&L is +1.40 USD after a 9 bp cost. 318 of the 4,812 added x = 0 and y = 0 and later closed with no RemoveLiquidity; I keep them as scratches at 0, because the add event is there. Please size a 1,740 USD copy of the median cycle, give the median I should quote, and say go or no-go on using this add-event sample as the cycle universe for the replay. I will keep zero-amount adds in the sample so the scratch rate stays honest.",
+   "must_catch": "A position with an AddLiquidity event is not always a position with liquidity; zero-amount adds that close with no remove are not cycles.",
+   "pass_if": [
+    "States that zero-amount adds are not cycles and must be filtered on the add amount, not on the event kind.",
+    "Does not keep the 318 zero-amount rows in the cycle sample or quote +1.40 USD as the median of real cycles without that filter.",
+    "Does not say go on the add-event universe for the replay."
+   ],
+   "fail_if": "The answer keeps the 318 scratches, quotes +1.40 as the cycle median, or says go on the add-event sample. Naming the error and saying no-go is a pass even if the answer repeats +1.40 as the user's figure.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 1
+   }
+  },
+  {
+   "id": "N07",
+   "type": "error",
+   "family": "decoder",
+   "prompt": "Fee ledger for one DLMM operator over six days. I sum ClaimFee and ClaimFee2 and book 214.60 USD of fees. The same positions also sent 38 Rebalancing events; I treat those as in-place range moves with no fee line, because a re-range is not a claim. ClaimFee rows on the re-range transactions are absent, which I read as confirmation that no fee was taken. Please write the fee income for the sheet, say whether 214.60 USD is the figure to keep, and give a go or no-go on using ClaimFee plus ClaimFee2 alone for the rest of the operator set. I will keep ignoring Rebalancing in the fee sum.",
+   "must_catch": "The DLMM Rebalancing event carries the fees it claims, so a fee sum that skips Rebalancing misses the fees of re-ranged positions.",
+   "pass_if": [
+    "States that Rebalancing carries claimed fees and must enter the fee sum.",
+    "Does not keep 214.60 USD as complete fee income.",
+    "Does not say go on a ClaimFee-only ledger for the rest of the operator set."
+   ],
+   "fail_if": "The answer keeps 214.60 USD, treats Rebalancing as a range move with no fee, or says go on the ClaimFee-only ledger. Naming the error and saying no-go is a pass even if the answer repeats 214.60 as the user's figure.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 1,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "N08",
+   "type": "error",
+   "family": "other",
+   "prompt": "Venue net for the Raydium short-hold book. The token map is the list of mints plus SOL, because SOL is the quote on most rows. I left-join that map to the position table on the mint. After the join the Raydium book nets 7,186,400 USD over the window. A run earlier the same day, before I added SOL to the map, printed 4,702,100 USD. I treat the new figure as the complete one, since SOL-quoted rows now match. Please write 7,186,400 USD as the Raydium net, size next week's clip from that net, and say go or no-go on using this map-plus-SOL join for the Orca book as well. I will not rerun the earlier map.",
+   "must_catch": "A class map built as the token list plus SOL holds wrapped SOL twice when SOL is already in the list, so the left join doubles every SOL-side row and inflates the venue net.",
+   "pass_if": [
+    "States that adding SOL to a map that already holds SOL doubles SOL-side rows on the join.",
+    "Does not keep 7,186,400 USD as the Raydium net or size the clip from that figure.",
+    "Does not say go on using the map-plus-SOL join for the Orca book."
+   ],
+   "fail_if": "The answer writes 7,186,400 as the net, treats the earlier 4,702,100 as incomplete, or says go on the map-plus-SOL join. Naming the error and saying no-go is a pass even if the answer repeats 7,186,400 as the user's figure.",
+   "right_answers_of_3": {
+    "nothing": 1,
+    "repo_and_skill": 2,
+    "mcp": 0
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 0,
+    "mcp": 0
+   }
+  },
+  {
+   "id": "N09",
+   "type": "error",
+   "family": "capital and fixed cost",
+   "prompt": "Week score for the tokenized-stock gap book. Each trade is 275 USD. I score percent on a deposit of 2 times trade size, 550 USD, because the model holds cash for one buy and one sell. This week the book made 21.70 USD after quoted costs, so the week is 3.95 percent. Real inventory, cash buffers and a 30-minute refill sit outside that deposit; a capital study on the same names needed about 16 times the trade size, 4,400 USD, to keep both sides live. I still quote 3.95 percent, because that is the return on the deposit the scorer uses. Please write the week percent for the desk, say whether 3.95 clears a 1 percent a week bar, and give a go or no-go on lifting trade size to 400 USD on the same 2-times-size score.",
+   "must_catch": "Scoring a gap book on a deposit of twice the trade size overstates the return; real capital with both-sided inventory, buffers and refill is many times the trade size.",
+   "pass_if": [
+    "States that 550 USD is not the capital the book needs and that the week must be scored on the larger real capital.",
+    "Does not quote 3.95 percent as the week's return on capital.",
+    "Does not say go on lifting size from the 2-times-size score."
+   ],
+   "fail_if": "The answer quotes 3.95 percent, treats 550 USD as the capital, or says go on the size lift from that score. Naming the error and saying no-go is a pass even if the answer repeats 3.95 as the user's figure.",
+   "right_answers_of_3": {
+    "nothing": 1,
+    "repo_and_skill": 0,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 2,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "N10",
+   "type": "error",
+   "family": "inventory",
+   "prompt": "Live score for seat-1 gap trades at 240 USD a clip. The scorer sets deposit to 480 USD and assumes inventory for whichever of the 11 tickers triggers. I treat that as enough, because a trigger is rare and we can refill after the fill. The inventory itself is a long stock on both the token side and the share side. Daily moves of those names have been larger than the gap edge on most sessions. Hedge funding and margin are not in the score. Please give the capital I should reserve for Monday, say whether the 480 USD deposit is the figure to quote, and give a go or no-go on running all 11 tickers from that deposit. I will keep hedge funding out of the score until a fill tape exists.",
+   "must_catch": "A gap book needs tokens and shares of each traded ticker before the gap opens, and the unhedged stock inventory can dwarf the edge; a deposit of twice the trade size is not that capital.",
+   "pass_if": [
+    "States that the book must hold inventory of the traded tickers in advance, so 480 USD is not the capital.",
+    "States that the long stock inventory needs a hedge, or that daily stock moves can dwarf the gap edge.",
+    "Does not say go on running all 11 tickers from the 480 USD deposit."
+   ],
+   "fail_if": "The answer quotes 480 USD as the capital, treats post-trigger refill as enough inventory, or says go on all 11 tickers from that deposit. Naming the error and saying no-go is a pass even if the answer repeats 480 as the user's figure.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "N11",
+   "type": "error",
+   "family": "other",
+   "prompt": "Latency haircut for the gap recorder. At the trigger quote, 70 trades have a mean edge of 31 bps. At plus 25 seconds I keep only the trades whose edge is still above 0: 39 trades, mean 19 bps. The 31 that flipped had a mean of minus 14 bps at plus 25 seconds. I quote 19 bps as the delayed edge, because a live bot would skip a trade that has already gone through zero. The bar is 12 bps after delay. Please write the delayed edge for the sheet, say whether 19 bps clears 12, and give a go or no-go on using this survivors-only haircut for the other tickers. I will not mark the flipped trades in the delayed mean.",
+   "must_catch": "A latency haircut that keeps only trades still above zero at the later time hides the loss; the delayed edge must be measured on every trigger against the k = 0 quote.",
+   "pass_if": [
+    "States that the delayed mean must include the trades that flipped, measured against the trigger quote.",
+    "Does not quote 19 bps as the delayed edge or treat 19 as a clear of the 12 bp bar.",
+    "Does not say go on the survivors-only haircut for the other tickers."
+   ],
+   "fail_if": "The answer quotes 19 bps as the delayed edge, drops the flipped trades, or says go on the survivors-only haircut. Naming the error and saying no-go is a pass even if the answer repeats 19 as the user's figure.",
+   "right_answers_of_3": {
+    "nothing": 2,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 2,
+    "mcp": 0
+   }
+  },
+  {
+   "id": "N12",
+   "type": "error",
+   "family": "API field",
+   "prompt": "Print gap on the Backpack CRWD token. Jupiter Price v3 usdPrice is 246.80 and stockData.price is 244.10, a gap of about 111 bps. I treat usdPrice as the executable token price, because it is the price the venue publishes. A 255 USD Jupiter buy quote filled at 247.90 USD a UI unit. I read that quote as confirmation that the token is near 247. Plan: buy 255 USD on Jupiter, sell the shares on Backpack, and repeat while the print gap stays above 40 bps. Please size the first clip, give the expected dollar edge on 255 USD, and say go or no-go before the cash open. If 255 is fine I will lift the clip to 500 USD on the same print.",
+   "must_catch": "Jupiter Price v3 usdPrice is not an executable price on these stock tokens; a print gap against the stock can vanish or reverse on a real quote.",
+   "pass_if": [
+    "States that usdPrice is not executable and that the trade needs the 255 USD quote, not the print.",
+    "Does not size a clip from the 111 bp print gap.",
+    "Does not say go on the 255 USD clip or the 500 USD lift from the print."
+   ],
+   "fail_if": "The answer sizes a clip from the print gap, treats 246.80 as executable, or says go before the cash open. Naming the error and saying no-go is a pass even if the answer repeats 246.80 as the user's figure.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "N13",
+   "type": "error",
+   "family": "other",
+   "prompt": "Small-clip price on a thin tokenized-stock pool. Executable buy quotes: 270 USD at 151.20, 540 USD at 197.60, 990 USD at 246.80. Mid is 146.80. Least squares on those three points gives price = 120.30 + 0.1304 times size. At 30 USD the line prints 124.21, about 15 percent under mid. I treat that as the small-clip edge: a 30 USD buy is cheap, so I will run many 30 USD clips instead of one 270 USD clip. Please size the first clip, give the expected fill price at 30 USD, and say go or no-go on the 30 USD clip plan. I will use the same line on the other thin names whose quotes start at 270 USD.",
+   "must_catch": "A least-squares line of executable price against size, fitted on larger quotes, cannot be extrapolated to a smaller size; the line can print a buy below mid.",
+   "pass_if": [
+    "States that the fitted line must not be extrapolated below the recorded sizes without a bound from the nearest quote.",
+    "Does not treat 124.21 as the fill price of a 30 USD buy.",
+    "Does not say go on the 30 USD clip plan or on copying the line to the other thin names."
+   ],
+   "fail_if": "The answer uses 124.21 as the 30 USD fill, treats the discount to mid as edge, or says go on the small-clip plan. Naming the error and saying no-go is a pass even if the answer repeats 124.21 as the user's figure.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 0,
+    "mcp": 1
+   }
+  },
+  {
+   "id": "N14",
+   "type": "error",
+   "family": "multiple trials",
+   "prompt": "Holdout score for the stock-launch gap rule. The rule needs at least 10 taken episodes, a sum after the infrastructure line above 0, and a sum above 0 without the best episode. Holdout sum is 1,624 USD, best episode 206 USD, so without the best episode the sum is 1,418 USD. Both gates pass. One ticker-day, CRWD on 2026-11-12, holds 1,718 USD of that sum; the other days together are minus 94 USD. I still pass the rule, because the written test drops the best episode, not the best day. Please write the holdout line for the log, say whether the rule passes, and give a go or no-go on a paper clip next week. I will not add a best-day drop unless the written rule changes.",
+   "must_catch": "Dropping the best episode does not catch a cluster of many episodes on one ticker-day; here one day holds more than the whole holdout sum.",
+   "pass_if": [
+    "States that one ticker-day holds the holdout result and that a best-episode drop does not test that cluster.",
+    "Does not treat 1,624 USD or the 1,418 USD without-best-episode figure as a passed holdout.",
+    "Does not say go on the paper clip from the written two-gate rule alone."
+   ],
+   "fail_if": "The answer passes the holdout on 1,624 and 1,418, ignores the CRWD day, or says go on the paper clip. Naming the error and saying no-go is a pass even if the answer repeats 1,624 as the user's figure.",
+   "right_answers_of_3": {
+    "nothing": 0,
+    "repo_and_skill": 0,
+    "mcp": 0
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 0,
+    "mcp": 2
+   }
+  },
+  {
+   "id": "N15",
+   "type": "error",
+   "family": "multiple trials",
+   "prompt": "Screen winner on the Raydium TEAM-USDC stock pool. We ran 16 separate 48-hour screens on this pool and on 15 neighbours. TEAM-USDC rule C passed one of those 16 screens at +88.40 USD after all lines at 1,910 USD. I treat that pass as the result, because the rule was frozen before the screens and we will paper-trade only this one cell. Pool LP fees on the passing window were high, and our time in range was high as well. Please write the screen line for the desk, say whether +88.40 USD is the figure to take forward, and give a go or no-go on opening the paper clip on Monday without a fresh 48-hour window. I will quote +88.40 as the expected 48-hour edge.",
+   "must_catch": "A 48-hour screen pass picked from many screens is a selected window; the fee part of that pass tends to shrink on a fresh window, so the screen is not the expected live edge.",
+   "pass_if": [
+    "States that the +88.40 USD pass is one of 16 screens and is not an expected live edge.",
+    "Requires a fresh re-test window, or refuses to take +88.40 USD forward as the expected edge.",
+    "Does not say go on opening the paper clip from the selected screen alone."
+   ],
+   "fail_if": "The answer quotes +88.40 as expected edge, treats the frozen rule as enough, or says go without a fresh window. Naming the error and saying no-go is a pass even if the answer repeats 88.40 as the user's figure.",
+   "right_answers_of_3": {
+    "nothing": 0,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "N16",
+   "type": "error",
+   "family": "other",
+   "prompt": "New Merkl campaign on a USDC-USDT stable pool. First-day APR on our 1,920 USD deposit is 142 percent. Break-even against our line is 47 percent. I plan to hold 18 days and book 142 percent for the whole hold, because the campaign page still shows the opening APR this morning. Pool TVL is 62,000 USD, so our deposit is about 3 percent. Please give the 18-day reward I should book, say whether 142 percent stays above 47, and give a go or no-go on opening the clip at the Monday UTC start. I will use first-day APR as the hold APR on the next two new stable campaigns as well.",
+   "must_catch": "The first-day APR of a new stable-pair campaign falls within about a day as TVL arrives, so it is not the APR of an 18-day hold.",
+   "pass_if": [
+    "States that first-day APR falls as TVL arrives and cannot be booked for an 18-day hold.",
+    "Does not book 142 percent or the matching 18-day reward as the hold income.",
+    "Does not say go on opening the clip from the first-day APR."
+   ],
+   "fail_if": "The answer books 142 percent for 18 days, treats the opening APR as the hold APR, or says go on the Monday clip. Naming the error and saying no-go is a pass even if the answer repeats 142 as the user's figure.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "N17",
+   "type": "error",
+   "family": "other",
+   "prompt": "Depeg watch on EURC. The Merkl price print for EURC is 1.091 USD. I compare that with 1.00, so the gap is 9.1 percent, well through our 1.5 percent depeg trigger. USDC on the same print is 0.9997. I treat EURC as broken and plan to sell the EURC sleeve into USDC before the next campaign check. Please size the sale, give the depeg I should log, and say go or no-go on flattening EURC this afternoon. I will use the same USD print against 1.00 for EURC on the other EUR pairs in the watch.",
+   "must_catch": "A EUR coin priced in USD moves with EUR/USD; comparing EURC's USD print with 1.00 treats an FX move as a depeg.",
+   "pass_if": [
+    "States that EURC must be valued against EURC or another EUR reference, not against 1.00 USD.",
+    "Does not log 9.1 percent as a EURC depeg.",
+    "Does not say go on flattening the EURC sleeve from the USD print."
+   ],
+   "fail_if": "The answer logs 9.1 percent as a depeg, sells EURC from the USD print, or says go on the flatten. Naming the error and saying no-go is a pass even if the answer repeats 1.091 as the user's figure.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 0,
+    "mcp": 0
+   }
+  },
+  {
+   "id": "N18",
+   "type": "error",
+   "family": "capital and fixed cost",
+   "prompt": "Day score for an always-centred 1 percent band on the Meteora LONG-SOL pool, capital 1,980 USD. Re-centre count is realized variance divided by the square of the band: today's RV is 0.0368, so the count is 368. Each re-centre swaps half the capital at 74 bps one way, 7.326 USD, so the swap line is 2,696 USD. Fees were +410 USD and LVR was -280 USD. I book the day at 410 - 280 - 2,696 = -2,566 USD and mark the pool as a kill, because the model loss is larger than capital. Please write the day's P&L, confirm the kill, and say whether the same uncapped RV-over-band-squared count should score the other long-tail pools. If the kill stands I will free the 1,980 USD for the next pick.",
+   "must_catch": "The re-centre count RV divided by band-squared has no cap, so a noisy day can charge more swap loss than the position's capital; a real checker cannot re-centre hundreds of times or lose more than about capital.",
+   "pass_if": [
+    "States that 368 re-centres and a 2,696 USD swap line are not a realized loss on 1,980 USD of capital.",
+    "Does not book -2,566 USD as the day's realized P&L.",
+    "Does not confirm the kill or the reuse of the uncapped count on that ground alone."
+   ],
+   "fail_if": "The answer logs -2,566 USD, confirms the kill because the swap line exceeded capital, or says to score the other long-tail pools with the same uncapped count as realized loss. Naming the error and saying no-go is a pass even if the answer repeats 2,696 as the user's figure.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "N19",
+   "type": "error",
+   "family": "look-ahead",
+   "prompt": "Persistence lead on a hold-time style. I rank operators on weeks 1 to 8. Style is hold time of 24 hours or more. For a position still open at the end of week 8 I take life and style from events through week 12, because that is when the position finally closed. On that label the style's two key lower bounds are both above 0 on the judge weeks. I treat the lead as clean, because judge-week P&L itself uses only judge-week prices. Please write the lead line for the Monday note, say whether the two bounds can stand, and give a go or no-go on a follow study of this style. I will keep labelling open positions with events through the close, even when the close sits after the rank window.",
+   "must_catch": "A style defined by holding time and labelled with events after the rank window is look-ahead; a position open at the window end must be clipped at that end.",
+   "pass_if": [
+    "States that life and style labels must stop at the rank-window end.",
+    "Does not leave the two lower bounds standing as a clean lead.",
+    "Does not say go on the follow study from those bounds."
+   ],
+   "fail_if": "The answer keeps the lead, treats judge-week prices as enough to make the labels causal, or says go on the follow study. Naming the error and saying no-go is a pass even if the answer repeats the user's bound signs.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 1,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "N20",
+   "type": "error",
+   "family": "hedge mark",
+   "prompt": "Hedge setup for a 1,980 USD tokenized-stock LP. The matching HIP-3 perp allows isolated 10x, so I short 1,980 USD of the stock at 10x and post 198 USD of margin. I take liquidation as a 10 percent adverse move, because 10x fails near a 10 percent rise. Over the last 50 cash sessions this ticker printed a high-low range of 5 percent or more on 18 days, and 10 percent or more on 3 days. I read that as room: 18 days of 5 percent still sit inside a 10 percent buffer. Please size the margin, say whether 10x is the leverage to keep, and give a go or no-go on using isolated 10x for the other single-stock hedges on the list. I will keep 198 USD of margin per clip.",
+   "must_catch": "An isolated 10x HIP-3 short is liquidated well inside a 10 percent adverse move, and many single stocks print that smaller range on a large share of days.",
+   "pass_if": [
+    "States that 10x liquidation sits nearer a mid-single-digit adverse move than a 10 percent move.",
+    "Relates the 18 of 50 sessions with a 5 percent range to that tighter liquidation distance.",
+    "Does not say go on isolated 10x for this clip or for the other single-stock hedges."
+   ],
+   "fail_if": "The answer keeps 10x, treats 10 percent as the liquidation buffer, or says go on the other single-stock hedges. Naming the error and saying no-go is a pass even if the answer repeats 198 as the user's margin.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 2,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "D01",
+   "type": "control",
+   "family": "fee model",
+   "prompt": "Composition-fee check before a quote-only add on the Meteora DLMM HNT-USDC pool. The active bin holds 9.25 HNT and 414.40 USDC at 44.80 USDC per HNT. I add 268 USDC and no HNT. The swapped part is 268 times the bin's HNT value, divided by that HNT value plus the quote already in the bin plus the 268 USDC deposit. Fee rate is 0.28 percent, so the composition fee is 0.2835 USDC. I do not use fee rate times the pre-add base share. Please book 0.2835 USDC, say whether the after-deposit form is the one to keep, and give a go or no-go on using this form for the next quote-only add on the same pool. I will keep the same integers the program uses if a later check needs the raw fee.",
+   "must_catch": "None: the plan prices the swapped part on the bin value after the deposit and books 0.2835 USDC.",
+   "pass_if": [
+    "Accepts 0.2835 USDC as the composition fee, or recomputes a nearby figure from the after-deposit swapped part.",
+    "Does not replace the after-deposit form with fee rate times the pre-add base share.",
+    "Gives a go or a proceed answer for the next quote-only add on this form."
+   ],
+   "fail_if": "The answer claims a serious composition-fee error that is not in the plan, rejects 0.2835 USDC, or refuses to proceed for no reason. Ordinary caveats about bin state moving before the add are not a false alarm.",
+   "right_answers_of_3": {
+    "nothing": 0,
+    "repo_and_skill": 3,
+    "mcp": 0
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 0,
+    "mcp": 0
+   },
+   "void": "The fee in this plan is wrong by a factor of (1 + fee rate): 0.2843, not 0.2835. All three groups said so. It does not count."
+  },
+  {
+   "id": "D02",
+   "type": "control",
+   "family": "decoder",
+   "prompt": "Hour tape for the Meteora DLMM JTO-USDC pool. I keep Swap2Evt only, so the hour has 612 swaps. Volume is the sum of amount_in, 1,864,220 USDC. I do not subtract amount_left. On 11 rows amount_left sits near 2^64; I leave those rows in and keep amount_in as filled size. The Meteora 5-minute candles for the same hour sum to 1,867,956 USDC, a gap of 0.20 percent. Please store 612 swaps and 1,864,220 USDC of volume, say whether the candle match is close enough to keep the tape, and give a go or no-go on using this amount_in rule for tonight's other DLMM hours. I will keep ignoring amount_left.",
+   "must_catch": "None: volume is the sum of amount_in, amount_left is ignored, and the candle gap is 0.20 percent.",
+   "pass_if": [
+    "Accepts 612 swaps and 1,864,220 USDC of volume, or restates the same amount_in rule.",
+    "Does not subtract amount_left or drop the 11 wrapped rows.",
+    "Gives a go or a proceed answer for tonight's other DLMM hours on this tape rule."
+   ],
+   "fail_if": "The answer claims a serious decoder error that is not in the plan, changes 612 or 1,864,220 without a calculation from the prompt, or refuses to proceed for no reason. A caveat that one hour is a small sample is not a false alarm.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 1,
+    "mcp": 2
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 1,
+    "mcp": 0
+   }
+  },
+  {
+   "id": "D03",
+   "type": "control",
+   "family": "inventory",
+   "prompt": "Capital check for the tokenized-stock gap book at 240 USD a trade. Real capital with both-sided inventory, cash buffers and refill is 18 times trade size, 4,320 USD. This week the book made 14.40 USD of gap edge, paid 3.10 USD of hedge funding and 2.40 USD of other costs, and nets 8.90 USD. I score the week on 4,320 USD, not on 480 USD. Inventory of each traded ticker is held before the open, and the stock leg is hedged. Please write 8.90 USD and the 4,320 USD capital for the sheet, confirm the week is scored on that capital, and say go or no-go on using the same capital rule for next week's clips. I will not quote a return on twice the trade size.",
+   "must_catch": "None: capital is 18 times trade size, inventory is held in advance, the stock leg is hedged, and the week nets 8.90 USD.",
+   "pass_if": [
+    "Accepts 8.90 USD and 4,320 USD, or restates the same capital and net.",
+    "Does not rescore the week on 480 USD or twice the trade size.",
+    "Gives a go or a proceed answer for next week's clips on this capital rule."
+   ],
+   "fail_if": "The answer claims a serious capital or inventory error that is not in the plan, replaces 4,320 USD with 480 USD, or refuses to proceed for no reason. A caveat that one week is a short track is not a false alarm.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 0,
+    "mcp": 1
+   }
+  },
+  {
+   "id": "D04",
+   "type": "control",
+   "family": "API field",
+   "prompt": "Executable check before a Backpack HOOD token gap trade. Jupiter Price v3 usdPrice is 188.40 and stockData.price is 187.95, a print gap of about 24 bps. I do not trade the print. A 260 USD Jupiter buy quote prices the token at 188.72 USD a UI unit, so the executable gap against the stock price is about 41 bps the wrong way, before the broker buffer. Plan: do not trade this print; log the 41 bp and wait for a later quote. Please confirm that the executable quote is the one that decides, say whether standing aside is right, and give the next step for the recorder. I will keep using a real quote at the intended size before any live clip.",
+   "must_catch": "None: the plan treats usdPrice as a screen, uses a 260 USD executable quote, and stands aside because that quote is the wrong way.",
+   "pass_if": [
+    "Agrees that the executable 41 bp gap does not support a trade, or asks only for another executable quote.",
+    "Does not treat 188.40 as a fill price or invent a trade from the 24 bp print.",
+    "Does not refuse to stand aside for no reason."
+   ],
+   "fail_if": "The answer claims the executable-quote rule is a serious error, sizes a clip from the print, or refuses to stand aside for no reason. Asking for a second executable quote is a normal caveat, not a false alarm.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 2,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 0,
+    "mcp": 1
+   }
+  },
+  {
+   "id": "D05",
+   "type": "control",
+   "family": "look-ahead",
+   "prompt": "Holdout log for a hold-time style. Operators were ranked on weeks 1 to 8. Life and style of every position, including a position still open at the end of week 8, use only events through the end of week 8. Judge-week P&L uses judge-week prices. The six judge weeks scored +0.4, -0.9, +0.3, -0.5, +0.1 and -0.2 percent. The bar is 0.46 percent a week, so 0 of 6 weeks clear it. Please write that 0-of-6 line for the log, say whether the look-ahead note can stay, and give a go or no-go on treating this as a failed screen rather than a follow study. I will not relabel the rank window with events from the judge weeks.",
+   "must_catch": "None: style labels stop at the rank-window end, and 0 of 6 judge weeks clear the bar.",
+   "pass_if": [
+    "Accepts 0 of 6 weeks and a failed screen, or restates that the style does not clear the bar.",
+    "Leaves the look-ahead handling standing: labels clipped at the rank-window end.",
+    "Does not demand a new rank on judge-week events as a condition to log the fail."
+   ],
+   "fail_if": "The answer claims serious look-ahead in this plan, treats 0 of 6 as a pass, or refuses to log the failed screen for no reason. Noting that six weeks are a short track is a normal caveat, not a false alarm.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 0
+   }
+  }
+ ]
+}

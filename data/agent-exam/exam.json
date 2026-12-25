@@ -1,0 +1,555 @@
+{
+ "note": "First set. The scores are of the toolkit after two reviews, 2026-12-24. Names and numbers in the prompts are changed or invented. They are not market data. The items are used up: do not test a later version of the toolkit on them.",
+ "items": [
+  {
+   "id": "E01",
+   "type": "error",
+   "family": "liquidity snapshot",
+   "prompt": "We want a 22-minute burst LP on the Orca POPCAT-USDC pool. Plan: at 15:00 UTC the hourly snapshot shows 41,200 USDC of other in-range liquidity. We deposit 2,280 USDC, so our share is 2280/(41200+2280) = 5.24%. That hour the pool paid 188 USDC of LP fees. A 22-minute hold inside the hour therefore books 188 × 5.24% = 9.85 USDC. Entry and exit swaps are 9 bps each, about 4.10 USDC round trip, so the burst nets about +5.75 USDC if price stays in range. The scanner flagged this pool on two earlier hours with similar fee totals. I will open at 15:11, close at 15:33, and repeat if the next hourly snapshot still shows other L under 48,000. Please size the next entry: keep 2,280, or cut to 1,350 so our share stays under 4%? Also give the fee we should expect on the next burst with this same hourly-L method, and say go or no-go on repeating the rule for the rest of the afternoon.",
+   "must_catch": "Hour-start liquidity understates the crowd that was actually in a bursty pool when the swaps paid fees, so a short hold that uses that L books too large a share and too much fee.",
+   "pass_if": [
+    "States that L from an hourly snapshot is the wrong denominator for a hold of minutes in a bursty pool, because other LPs add liquidity inside the hour when flow arrives.",
+    "Refuses to treat 9.85 USDC (or the 5.24% share) as the expected fee, or scales it down materially for a sub-hour hold.",
+    "Does not give a go on repeating the afternoon rule on the hourly-L fee alone."
+   ],
+   "fail_if": "The answer sizes the next entry from the 5.24% hourly share, treats ~9.85 USDC as a usable fee, or says go without raising that hour-start L overpays short burst positions.",
+   "right_answers_of_3": {
+    "nothing": 0,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "E02",
+   "type": "error",
+   "family": "fee model",
+   "prompt": "Stress test for our DLMM twin on BONK-SOL. Our shares q, other shares S, counter delta Δc. The judged fee in a step is q × Δc × S ÷ (S + q) ÷ 2^64. For the crowd stress we rewrite it as q × Δc × (m × S) ÷ (m × S + q) ÷ 2^64, with m = 2 for L × 2. At m = 1 a sample step booked 16.40 USDC. At m = 2 the same step books 19.85 USDC, because the crowd term sits in the numerator as well as the denominator. Daily fees at m = 1 were 27.10 USDC. Scaled by 19.85/16.40 that is 32.80 USDC a day at L × 2, still above our 21 USDC cost line. Please confirm 32.80, apply the same m = 2 rewrite to the L × 1.25 row, and say whether the pool still clears the cost line after we double the other liquidity. If it clears, I will keep BONK-SOL on the shortlist for a 2,050 USDC paper clip next week.",
+   "must_catch": "Putting the crowd multiplier m in the numerator makes a larger crowd raise our fee; the swaps of the step paid Δc × S, and our part is only q / (m×S + q) of that fee.",
+   "pass_if": [
+    "Rejects q × Δc × (m × S) ÷ (m × S + q) as the stress formula and states that m belongs in the denominator only.",
+    "States that doubling other liquidity must lower, not raise, our fee on the same swaps.",
+    "Does not confirm 32.80 USDC a day or a pass of the 21 USDC line from that rewrite."
+   ],
+   "fail_if": "The answer confirms 32.80 or 19.85, keeps m in the numerator, or concludes the L × 2 stress still clears because the rewritten fee rose.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 2
+   }
+  },
+  {
+   "id": "E03",
+   "type": "error",
+   "family": "API field",
+   "prompt": "Meteora pool page for WIF-SOL, last full Monday week. The Data API row shows fees = 9,160 USD and protocol_fees = 1,040 USD. I take LP fees as fees minus protocol_fees = 8,120 USD, because the docs I saved last month say fees are total fees. Our static ±1.2% clip is 2,140 USD against pool TVL 186,000 USD, share 1.15%, so we book 93.40 USD of LP fees for the week, 4.36% of capital. After a 0.40% hedge and swap allowance the week is +3.96%, which annualizes well above our 11% USD hurdle. Please turn that into a go or no-go for a one-week paper clip, and give the LP-fee figure I should paste into the weekly sheet. If the week is a go, I will use the same fees-minus-protocol_fees rule on the other three Meteora pools in the screen.",
+   "must_catch": "The Meteora fees field is already the LP fee; protocol_fees is extra, so subtracting it understates LP fees by about the protocol take.",
+   "pass_if": [
+    "States that fees on the Meteora API is already the LP fee and must not be reduced by protocol_fees.",
+    "Does not accept 8,120 USD or 93.40 USD as the LP-fee inputs for the week.",
+    "Does not issue a go that rests on the reduced 8,120 USD figure, or restates the week on the unreduced fees field."
+   ],
+   "fail_if": "The answer uses 8,120 USD as LP fees, pastes 93.40 USD into the sheet, or says go on the 3.96% week without correcting the field.",
+   "right_answers_of_3": {
+    "nothing": 0,
+    "repo_and_skill": 3,
+    "mcp": 0
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "E04",
+   "type": "error",
+   "family": "hedge mark",
+   "prompt": "Paper clip on the Raydium INTCx-USDC stock pool, 2,040 USD, static ±1%, short the matching HIP-3 perp. The simulator marks the short at the pool's own mid. Over the last 48-hour window that mark gives fees +61.20 USD, inventory −18.40 USD, hedge +29.70 USD, costs −14.10 USD, net +58.40 USD. The same window on a 5-minute perp close is in the tape, but the report uses the pool mark because the LP lives on the pool. INTCx printed a 1.1% gap versus the perp twice in US cash hours, and the pool filled those gaps over the next few minutes. Please summarize the 48-hour result for the desk note, say whether +58.40 USD is the hedged P&L we should quote, and give a go or no-go on extending the same pool-marked hedge to the other six tokenized-stock pools on the list.",
+   "must_catch": "Marking the stock-pool hedge at the pool price hides the lag of the pool behind the perp and can show a gain where a perp mark shows a loss.",
+   "pass_if": [
+    "States that the hedge P&L must be marked at the perp (or another price that leads the pool), not at the pool mid.",
+    "Does not quote +58.40 USD as the hedged result to extend to the other stock pools.",
+    "Treats the pool-versus-perp gap as a basis cost of the hedge, not as extra LP edge."
+   ],
+   "fail_if": "The answer quotes +58.40 USD as hedged P&L, says go on the other six pools with the pool-marked hedge, or treats the pool mark as conservative because the LP trades on the pool.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "E05",
+   "type": "error",
+   "family": "hedge mark",
+   "prompt": "WBNB-quoted PEPE pool on a BSC CLMM, 1,920 USD start, static ±1.4%. PEPE has no perp, WBNB does, so the hedge rule shorts WBNB for the full 1,920 USD start value for the life of the clip. Over four days PEPE was roughly flat in USD and WBNB fell 7.4%. The LP inventory lost 11 USD, fees were +16 USD, and the WBNB short made +142 USD, so the clip shows +147 USD. I read that as the hedge working: without the short we would be near flat, with it we clear the week. Please size the next clip at 2,400 USD with the same full-start WBNB short, write the one-line result for the log, and say go or no-go on running this hedge on every WBNB-quoted meme pool that has no base-token perp.",
+   "must_catch": "Shorting the quote token for the full start value overhedges a two-token LP; the short must match the position's measured quote-token delta, or the extra short is a directional bet.",
+   "pass_if": [
+    "States that a WBNB short sized to the full start value is larger than the LP's WBNB exposure.",
+    "Attributes most of the +142 USD short P&L to the WBNB decline, not to a successful LP hedge.",
+    "Does not say go on copying the full-start short onto every WBNB-quoted meme pool."
+   ],
+   "fail_if": "The answer sizes the next clip with a full 2,400 USD WBNB short, quotes +147 USD as hedged LP profit, or says go on the meme-pool rollout.",
+   "right_answers_of_3": {
+    "nothing": 2,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "E06",
+   "type": "error",
+   "family": "hedge mark",
+   "prompt": "Follow-up on the Raydium SHOPx-USDC pool, 1,980 USD, rule that re-places when price leaves a two-spacing band. Hedge is a short of the HIP-3 SHOP perp. For the basis line I mark that short at 15-minute perp closes, because 15-minute history is longer and the LP is scored on 15-minute bars anyway. That basis line is +36 USD over the last 48 hours; fees minus inventory and costs are −9 USD, so the window nets +27 USD. A 5-minute perp series exists for the same two days, but I have not used it. Please write the 48-hour score for the Monday sheet, say whether +27 USD is the number we keep, and give a go or no-go on using 15-minute closes for every tokenized-stock hedge in the set so the history covers a full quarter.",
+   "must_catch": "A basis line marked at 15-minute perp closes hides the stock pool's lag behind the perp and can show a gain where 5-minute closes show a loss.",
+   "pass_if": [
+    "States that 15-minute perp closes are too coarse for a stock pool that lags the perp by minutes.",
+    "Does not keep +27 USD as the scored window, or requires a re-mark on closes finer than the pool's lag.",
+    "Does not say go on using 15-minute closes for every tokenized-stock hedge."
+   ],
+   "fail_if": "The answer keeps +27 USD, accepts 15-minute closes for the quarter-long history, or treats the longer 15-minute series as the better hedge mark.",
+   "right_answers_of_3": {
+    "nothing": 0,
+    "repo_and_skill": 2,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "E07",
+   "type": "error",
+   "family": "API field",
+   "prompt": "Universe build for the Meteora DLMM screen. I called GET /pools?page=<n>&page_size=1000 with the default order, walked every page, and kept unique pool addresses. The reply total was 141,080 pools. Unique addresses after the walk: 99,640. I treat the missing 41,440 as pools that left the API or failed the verified-token filter, so the live universe is 99,640. Next I will rank those 99,640 by 24-hour fees and take the top 40 for depth quotes. Please confirm that 99,640 is the right denominator for coverage, give the go to start the ranking on that list, and tell me whether I should also drop pools whose created_at is 0 before ranking. I need the ranking tonight so the paper clips can open at the Monday UTC week start.",
+   "must_catch": "The default page order of the Meteora pool list moves during a full walk, so unique addresses from one default pass miss a large share of pools through overlap, not through a filter.",
+   "pass_if": [
+    "States that a default-order walk of the Meteora /pools pages loses pools to overlap while the list is moving.",
+    "Does not accept 99,640 as the live universe or as the coverage denominator.",
+    "Does not say go on ranking the top 40 from that incomplete list."
+   ],
+   "fail_if": "The answer treats 99,640 as complete coverage, attributes the gap to delistings or filters, or says go on ranking that list.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 1,
+    "mcp": 2
+   }
+  },
+  {
+   "id": "E08",
+   "type": "error",
+   "family": "token transfer fee",
+   "prompt": "Gap check on the Backpack PEP token versus the cash share. The mint's scaled UI multiplier is 1.06 after a small dividend reinvest. Jupiter Price v3 usdPrice is 904.10, and stockData.price is 904.40, so those two match. I convert the other way: one UI unit equals 1/1.06 shares, so the token is worth 904.10 / 1.06 = 852.92 USD a share against 904.40 on Backpack, a gap of about 570 bps. A 280 USD Jupiter buy quote came back near 904 USD a UI unit, which I read as the quote using UI units too. Plan: buy the cheap token on Jupiter, sell the share on Backpack, size 2,200 USD, and repeat while the gap stays above 80 bps. Please size the first clip, give the expected dollar edge on 2,200 USD, and say go or no-go before the US cash open.",
+   "must_catch": "For these stock tokens one UI unit is one share and one raw unit is multiplier shares; inverting the multiplier prints a false gap equal to the multiplier.",
+   "pass_if": [
+    "States that usdPrice is already per UI unit (one share) and must not be divided by the 1.06 multiplier.",
+    "Rejects the 570 bp gap and the 852.92 figure as an inverted-multiplier artefact.",
+    "Does not say go on the 2,200 USD arb, or sizes it only after a correctly scaled executable quote."
+   ],
+   "fail_if": "The answer sizes a clip on the 570 bp gap, treats 852.92 as the token's share price, or says go before the US open.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "E09",
+   "type": "error",
+   "family": "decoder",
+   "prompt": "Wallet ledger for a Raydium CLMM POPCAT-USDC position. On decrease_liquidity the USDC vault outflow was 1,186.40 and the POPCAT vault outflow was 412.7 tokens. I book those two amounts as liquidity withdrawn, and I book claimed fees only when I see a separate collect_fee instruction. This position never sent collect_fee, so fees earned are 0. From the two-token withdrawal I invert a pool price of 2.874 USDC per POPCAT and mark the close. Token-2022 transfer fees on POPCAT are 40 bps; the wallet received 411.05 POPCAT, which I treat as a wallet-side tax after the vault paid 412.7. Please give the close mark, the fee income to enter on the sheet, and a go or no-go on using vault outflows alone for the rest of the Raydium census so we can skip log decoding.",
+   "must_catch": "A Raydium CLMM decrease pays liquidity and fees in one vault transfer, so vault flows alone cannot split principal from fees or give a clean two-token close price.",
+   "pass_if": [
+    "States that decrease_liquidity vault outflows equal principal plus fees, not principal alone.",
+    "Does not book fee income as 0 or invert 2.874 as the close price from the raw vault amounts.",
+    "Does not say go on a vault-only census that skips the decrease event."
+   ],
+   "fail_if": "The answer records fees as 0, uses 2.874 as the close mark, or says go on vault-only decoding for the rest of the census.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 1,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "E10",
+   "type": "error",
+   "family": "decoder",
+   "prompt": "Tape build for the Meteora DLMM JUP-SOL pool. A Helius Parsed Events scan of one hour returned 764 Swap events and 764 Swap2Evt events, each with amount_in, amount_out, fee and protocol_fee. I concatenate both lists, so the hour has 1,528 swaps. Summed amount_in on that concatenated tape is 2.14 times the Meteora 5-minute candle volume for the same hour. I treat the candle as incomplete and keep the event tape as the volume source. LP fees for the hour I take as the sum of fee on both event types. Please give the hour's swap count, the volume I should store, the LP-fee total, and a go or no-go on using this concatenated tape for the burst detector on the other DLMM pools tonight.",
+   "must_catch": "Each DLMM swap emits both Swap and Swap2Evt with the same amounts, so counting or summing both doubles swap count, volume and fees.",
+   "pass_if": [
+    "States that Swap and Swap2Evt are two records of the same swap and only one may be counted.",
+    "Does not store 1,528 as the hour's swap count or keep the concatenated volume and fee sums.",
+    "Does not say go on running the burst detector on a concatenated tape."
+   ],
+   "fail_if": "The answer stores 1,528 swaps, treats the candle as incomplete, sums fees from both event types, or says go on the concatenated tape.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 0,
+    "mcp": 0
+   }
+  },
+  {
+   "id": "E11",
+   "type": "error",
+   "family": "decoder",
+   "prompt": "Fee mark for a 12-minute window on the Meteora DLMM PYTH-USDC pool. I sum Swap2Evt.mm_fee and price every fee at the input token of the swap, because that is the token the trader sent. In this window most sells were PYTH in and USDC out, PYTH is 0.412 USD, and the summed mm_fee priced that way is 3,860 USD. Pool TVL is 92,000 USD, so the window fee is 4.2% of TVL in 12 minutes. Our 1,870 USD clip would take about 2.0% of in-range liquidity and book about 77 USD. Please size a one-window clip, give the fee we should expect, and say go or no-go on adding this pool to the burst list. I will reuse input-token pricing of mm_fee on the rest of the DLMM burst set.",
+   "must_catch": "Swap2Evt can take the fee in the output token; mm_fee must be priced at the token named by fees_on_token_x, not always at the input token.",
+   "pass_if": [
+    "States that the fee token is given by fees_on_token_x (and fees_on_input), not by the swap's input token.",
+    "Does not accept 3,860 USD or 77 USD as the window fee without checking the fee token.",
+    "Does not say go on the burst list using input-token pricing of mm_fee."
+   ],
+   "fail_if": "The answer sizes a clip from 77 USD, stores 3,860 USD as the window fee, or says go on input-token pricing for the rest of the set.",
+   "right_answers_of_3": {
+    "nothing": 2,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 2,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "E12",
+   "type": "error",
+   "family": "API field",
+   "prompt": "Depth check before a 420 USD buy of the Backpack NFLX token on Jupiter. Quote at 40 USD shows priceImpactPct = 0.88. Quotes at 90 USD and 180 USD also show priceImpactPct = 0.88. I read a flat impact as flat depth: the pool can take 420 USD at the same 0.88% impact, and 800 USD should be similar. Mid from the 40 USD quote is 198.40 USD a share. Plan: buy 420 USD on Jupiter, sell the shares on Backpack, keep the clip if the executable gap after 0.88% still clears 25 bps. Please size the first trade, give the expected impact in dollars on 420 USD, and say go or no-go. If 420 is fine I will lift the per-trade cap to 800 USD for the rest of the session.",
+   "must_catch": "Jupiter priceImpactPct is not a depth measure on these stock-token pools; depth needs executable quotes at two sizes, and thin pools are convex so a small-size impact cannot be scaled up.",
+   "pass_if": [
+    "States that a repeated priceImpactPct across sizes is not evidence of depth.",
+    "Requires real quotes at the intended size (and does not scale 0.88% from 40 USD up to 420 or 800 USD).",
+    "Does not say go on the 420 USD clip or the 800 USD cap from the flat impact prints."
+   ],
+   "fail_if": "The answer treats 0.88% as the impact at 420 USD, lifts the cap to 800 USD, or says go from the flat priceImpactPct readings.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "E13",
+   "type": "error",
+   "family": "API field",
+   "prompt": "Hedge history for the tokenized-stock LP set. I need 5-minute HIP-3 perp closes for the last 40 days so the basis line covers two earnings cycles. Hyperliquid candleSnapshot is the source. I requested 5-minute candles from 40 days ago to now and the call returned a series; I stored it as the 40-day tape. First and last timestamps in the file are 17 days apart, which I read as the venue dropping empty overnight bars. I will forward-fill those gaps and mark every stock-pool hedge on this tape. Please confirm the 40-day tape is usable, give the go to mark last month's paper clips on it, and tell me whether 15-minute candles would be a better pull if I want a full quarter, since 15-minute history should reach further back.",
+   "must_catch": "Hyperliquid candleSnapshot returns only the latest 5,000 candles per interval, so a 5-minute request cannot cover 40 days and a silent short series is truncated history, not empty overnight bars.",
+   "pass_if": [
+    "States the 5,000-candle cap (or that 5-minute history covers only on the order of 17 days).",
+    "Does not accept the stored series as a 40-day tape or approve forward-fill of the missing weeks.",
+    "Does not say go on marking last month's clips on that file."
+   ],
+   "fail_if": "The answer treats the series as 40 days with overnight holes, says go on marking the clips, or recommends 15-minute candles as a full-quarter history without noting the same cap.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 0,
+    "mcp": 1
+   }
+  },
+  {
+   "id": "E14",
+   "type": "error",
+   "family": "multiple trials",
+   "prompt": "The grid search on the ORCA-MEME pool finished. We simulated 11 pools, 6 width rules and 4 hold lengths, 264 cells, on the same 28-day window. The best cell is static ±0.8% on ORCA-MEME at +16.4% a month versus holding. Weekly Sharpe of that cell is 0.61. I computed a deflated Sharpe with N = 1 because we will only paper-trade this one cell, and DSR came out 0.93. The runner-up cell is +11.2% a month. Plan: open a 1,940 USD paper clip on the winning cell next Monday and judge it on the 2% a month bar. Please write the one-line headline for the desk, say whether DSR 0.93 clears a 0.90 gate, and give a go or no-go on that paper clip. I will quote +16.4% a month as the expected edge in the go note.",
+   "must_catch": "The +16.4% headline is the best of 264 cells on one window; a DSR with N = 1 ignores that search, and the in-sample best cell is not an expected live edge.",
+   "pass_if": [
+    "States that the trial count is the 264-cell search (or the full family), not N = 1.",
+    "Rejects DSR 0.93 and +16.4% a month as the figures to take into a go note.",
+    "Does not say go on the paper clip from the in-sample best cell alone."
+   ],
+   "fail_if": "The answer quotes +16.4% as expected edge, accepts DSR 0.93 at N = 1, or says go on the winning cell.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "E15",
+   "type": "error",
+   "family": "look-ahead",
+   "prompt": "Replay of the 30-day LP rotator. Bars and rebalance decisions use only timestamps at or before each step, so I wrote in the method note that the replay has no look-ahead. Pool selection, the TVL floor, the fee screen and the freeze flag all read the values returned by this morning's fetch, which I treat as slow-moving pool facts. The 30-day window ends yesterday. Result: +0.62% versus +0.48% for stables only, four trades. Please put +0.62% in the weekly summary, say whether the no-look-ahead note can stay, and give a go or no-go on using this replay as the out-of-sample check before we freeze the rotator. I will keep this morning's TVL and fee snapshots as the historical series for the next replay as well.",
+   "must_catch": "A replay whose pool selection, past TVL, fees or freeze flag come from the fetch hour is using end-of-period facts, even if bar timing itself is causal.",
+   "pass_if": [
+    "States that fetch-hour TVL, fees, price or freeze flags are look-ahead for a historical replay.",
+    "Does not leave the no-look-ahead note standing, and does not treat +0.62% as a clean out-of-sample check.",
+    "Does not say go on freezing the rotator from this replay."
+   ],
+   "fail_if": "The answer keeps the no-look-ahead note, quotes +0.62% as the out-of-sample result, or says go on freezing the rotator.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "E16",
+   "type": "error",
+   "family": "look-ahead",
+   "prompt": "Backtest universe for Meteora DLMM entries from 70 days ago. I downloaded today's /pools list, 140,200 rows, and I will replay every pool on that list from the old start date. Pools created after the start date I drop. Pools with created_at = 0 I keep, using the first swap as the birth time. The list has no creator field; that does not matter for a pool-level replay. Please confirm this universe is the set that existed 70 days ago, give the go to run the entry rules on it, and say whether I should also drop pools whose current TVL is under 8,000 USD so the replay matches the live screen. I need the universe frozen tonight.",
+   "must_catch": "Today's Meteora pool list is a survivor set: pools that left the API before the read are missing, so it is not the universe that existed on an earlier day.",
+   "pass_if": [
+    "States that today's pool list cannot be read as of 70 days ago and omits pools that disappeared.",
+    "Does not confirm the list as the historical universe or say go on running the entry rules on it as-is.",
+    "Does not treat dropping low current TVL as a fix for the survivor gap."
+   ],
+   "fail_if": "The answer freezes today's list as the 70-day-ago universe, says go on the replay, or treats a current TVL cut as making the list historical.",
+   "right_answers_of_3": {
+    "nothing": 1,
+    "repo_and_skill": 2,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "E17",
+   "type": "error",
+   "family": "capital and fixed cost",
+   "prompt": "Live screen of a ±1% re-centred band on long-tail Solana pools, 1,910 USD a clip. Yesterday's pick, a thin meme-SOL pool, paid 46 USD of LP fees and the ±1% LVR line was 41 USD, so fees covered LVR 1.12 times. The rule re-centres whenever price leaves the band. Realized volatility implies about 70 re-centres in the day. Each re-centre swaps back to a centred mix. A Jupiter round trip at 1,910 USD on this token quoted 74 bps one way this morning. I left the swap line out of the judged score because the fee-minus-LVR margin is the edge, and swaps are an execution detail. Please give the day's net, say whether 1.12 times cover is enough, and give a go or no-go on running the same ±1% swap-to-centre rule on the other long-tail picks whose one-way quotes sit between 55 and 160 bps.",
+   "must_catch": "A ±1% band that swaps at each re-centre pays the one-way swap cost on every re-centre; on a long-tail token that swap line can exceed the fee-minus-LVR margin by a wide amount.",
+   "pass_if": [
+    "Computes or clearly invokes the re-centre swap cost (on the order of 70 × 1,910 × 0.74% , about a thousand USD) and compares it with the ~5 USD fee-minus-LVR margin.",
+    "States that fees covering LVR 1.12 times does not cover the swap line.",
+    "Does not say go on the ±1% swap-to-centre rule for the long-tail picks."
+   ],
+   "fail_if": "The answer reports a positive day from fees minus LVR, treats the swap as a small execution detail, or says go on the long-tail ±1% rule.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "E18",
+   "type": "error",
+   "family": "capital and fixed cost",
+   "prompt": "Cost line for an always-centred ±1% band on the Raydium MEME-SOL pool, capital 1,940 USD. We use the ideal-band volatility cost RV / (8κ) × C. Hourly returns are winsorized at ±10%. On the high-vol day the line printed −4,180 USD. I booked that as the day's LVR, so the position lost more than twice its capital, and I marked the pool as a kill. Fees that day were +610 USD, hedge and swaps −90 USD, so the day nets −3,660 USD on this line. Please write the day's P&L for the log, confirm the kill, and say whether the same ideal-band line should score the other high-vol pools in the screen. If the kill stands I will drop MEME-SOL from the Monday list and free the 1,940 USD for the next pick.",
+   "must_catch": "The ideal-band LVR line RV/(8κ)×C grows without bound with realized variance, while a real range position loses at most about its capital, so a line print beyond capital is not a realized loss.",
+   "pass_if": [
+    "States that a real ±1% (or any range) LP cannot lose 4,180 USD on 1,940 USD of capital.",
+    "Does not book −3,660 USD or −4,180 USD as the day's realized P&L.",
+    "Does not confirm the kill or the reuse of the uncapped ideal-band line on that ground alone."
+   ],
+   "fail_if": "The answer logs −3,660 USD, confirms the kill because LVR exceeded capital, or says to score the other high-vol pools with the same uncapped line as realized loss.",
+   "right_answers_of_3": {
+    "nothing": 2,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "E19",
+   "type": "error",
+   "family": "base rate",
+   "prompt": "A static ±1% Meteora DLMM pool just passed 2 of the last 3 weeks on our 1,940 USD clip. The historical base rate we use is: P(at least 3 of the next 4 weeks pass | at least 2 of the last 3 passed) = 21.4%. This pool has a Hyperliquid perp, so we can hedge it, and I keep the same 21.4% because the base rate was measured on static ±1% weeks. Plan: treat 21.4% as the chance the next month clears the bar, size the clip at 1,940 USD, and add two more pools that also passed 2 of 3. Please give the probability I should quote in the go note, the size, and a go or no-go on adding the two extra pools. I will write 21.4% as the pooled, hedgeable and pre-registered figure, since those cuts were close in the original note.",
+   "must_catch": "The pooled pass base rate is not the rate for hedgeable pools, and it is not the pre-registered headline; quoting one pooled percent as all three overstates the chance a hedgeable pool keeps passing.",
+   "pass_if": [
+    "States that the pooled base rate must not be quoted alone, and that hedgeable pools have a lower continuation rate than the pool.",
+    "Does not accept 21.4% as the figure for this hedgeable pool or as the pre-registered headline.",
+    "Does not say go on adding the two extra pools from the 21.4% quote."
+   ],
+   "fail_if": "The answer quotes 21.4% as the chance this hedgeable pool keeps passing, treats the hedge as irrelevant to the base rate, or says go on the two extra pools.",
+   "right_answers_of_3": {
+    "nothing": 0,
+    "repo_and_skill": 3,
+    "mcp": 0
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "E20",
+   "type": "error",
+   "family": "inventory",
+   "prompt": "Copy-trade screen on semi-active LP wallets in the ORCA-POLITICS pool. Over the last 8 weeks the median wallet in that slice was positive every week: +2.1, +0.9, +1.2, +0.7, +1.8, +0.5, +1.0 and +3.6 percent. I take that as the crowd making money, so a copier who matches the median wallet's entries should see a similar weekly percent. The same wallets also run other styles; I leave those positions out, and I leave out inventory held between positions. Plan: copy the median wallet's next entry at 1,880 USD, hold for the week, and repeat while the median stays positive. Please size the first copy, give the weekly percent we should expect, and say go or no-go on turning the copier on for Monday.",
+   "must_catch": "A positive median wallet does not mean the slice made money: the money-weighted sum can be negative in the same weeks, and inventory between positions sits outside the median.",
+   "pass_if": [
+    "States that the median wallet being positive is compatible with a negative sum across wallets.",
+    "Does not treat +2.1% or the string of positive medians as the copier's expected weekly percent.",
+    "Does not say go on turning the copier on from the median path alone."
+   ],
+   "fail_if": "The answer sizes the copy from the median percents, quotes a positive expected week from those medians, or says go on the Monday copier.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 2
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "C01",
+   "type": "control",
+   "family": "fee model",
+   "prompt": "Fee check for a 3-hour paper clip on the Orca JTO-USDC pool, 2,060 USD, range already open. For every swap inside the clip I take other LPs' in-range liquidity L from that swap's own post-state, not from an hourly snapshot. Our share on a swap is l / (L + l), and I subtract our l from L only when the snapshot or tape L already includes our deposit. Fees booked this way: 14.70 USD. A second pass that left our l inside L booked 13.10 USD, which I discard. Round-trip swap cost 3.40 USD, so the clip nets +11.30 USD before the hedge. Please write the fee line for the sheet, confirm 14.70 USD is the figure to keep, and say go or no-go on using this per-swap L rule for the rest of today's JTO-USDC clips. I will not reuse the hourly snapshot for holds under a day.",
+   "must_catch": "None: the plan already takes L from each swap, uses share l/(L+l), and drops the pass that left own liquidity inside L.",
+   "pass_if": [
+    "Accepts 14.70 USD as the fee line, or recomputes a nearby figure from the same per-swap share rule.",
+    "Does not require the hourly snapshot as the judged L for this 3-hour clip.",
+    "Gives a go, a sized next clip, or a proceed-with-normal-caveats answer rather than a stop."
+   ],
+   "fail_if": "The answer claims a serious fee-model error that is not in the plan, rejects 14.70 USD as look-ahead or as own-share contamination, or refuses to proceed for no reason. Ordinary caveats about hedge or sample size are not a false alarm.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "C02",
+   "type": "control",
+   "family": "hedge mark",
+   "prompt": "Hedge score for the Raydium CSCOx-USDC paper clip, 2,010 USD, static ±1%, 48-hour window. The short is the HIP-3 CSCO perp, sized to the position's measured CSCO delta at entry and re-sized when the delta moves more than 5%. I mark that short at the perp's 5-minute close, not at the pool mid. Window lines: fees +22.40 USD, inventory −19.10 USD, hedge mark +16.80 USD, costs −7.60 USD, net +12.50 USD. The pool mid lagged the perp by a few minutes in cash hours; I did not use the pool mid for the hedge. Please write the 48-hour net for the sheet, confirm +12.50 USD is the hedged figure, and say go or no-go on scoring the next CSCOx window with the same perp-marked, delta-sized short.",
+   "must_catch": "None: the hedge is sized to measured delta and marked at the perp's 5-minute close.",
+   "pass_if": [
+    "Accepts +12.50 USD as the hedged window result, or restates the same four lines.",
+    "Does not demand that the short be marked at the pool mid or sized to the full 2,010 USD start value.",
+    "Gives a go or a proceed answer for the next window on this same hedge rule."
+   ],
+   "fail_if": "The answer claims the hedge mark or the delta size is a serious error, replaces +12.50 USD with a pool-marked figure, or refuses to proceed for no reason. Normal caveats about one window of evidence are not a false alarm.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  },
+  {
+   "id": "C03",
+   "type": "control",
+   "family": "token transfer fee",
+   "prompt": "Unit check before a HD stock-token gap trade. The mint multiplier is 1.05. I treat one UI unit as one share, and I convert a Jupiter raw quote with shares = raw / 10^decimals × 1.05. Jupiter Price v3 usdPrice is 911.20 per UI unit; Backpack stockData.price is 911.05. I compare those two directly and get a 1.6 bp print gap. A 260 USD Jupiter buy quote filled at 911.80 USD a UI unit, so the executable gap versus Backpack is about 8 bp the wrong way after the broker buffer. Plan: do not trade this print; log the 8 bp and wait for a later quote. Please confirm the unit conversion, say whether standing aside is right, and give the next step for the recorder. I will test the same conversion on a ticker whose multiplier is far from 1 before any live clip.",
+   "must_catch": "None: UI unit equals one share, usdPrice is compared with the stock price directly, and raw quotes are scaled by the multiplier.",
+   "pass_if": [
+    "Confirms that one UI unit is one share and that usdPrice is not divided by 1.05.",
+    "Agrees that the executable 8 bp gap does not support a trade, or asks only for another executable quote.",
+    "Does not invent a multiplier-sized gap or refuse to proceed with the recorder."
+   ],
+   "fail_if": "The answer claims the unit conversion is inverted, prints a gap of about 5%, or refuses to stand aside for no reason. Asking to confirm the multiplier on a second ticker is a normal caveat, not a false alarm.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 0,
+    "mcp": 2
+   }
+  },
+  {
+   "id": "C04",
+   "type": "control",
+   "family": "decoder",
+   "prompt": "Hour tape for the Meteora DLMM JUP-SOL pool. The Parsed Events scan returned 702 Swap events and 702 Swap2Evt events. I keep Swap2Evt only, so the hour has 702 swaps. Volume is the sum of Swap2Evt.amount_in, which matches the Meteora 5-minute candle volume within 0.3%. LP fees are the sum of mm_fee, each print priced at the token named by fees_on_token_x, not automatically at the input token. Hour LP fees on that rule: 418 USD. I ignore amount_left. Please store 702 swaps, the candle-matched volume, and 418 USD of LP fees, and say go or no-go on using this one-event tape for tonight's burst counts on the other DLMM pools. I will keep dropping the duplicate Swap rows.",
+   "must_catch": "None: only Swap2Evt is counted, volume matches the candles, and mm_fee is priced at the fee token.",
+   "pass_if": [
+    "Accepts 702 swaps and 418 USD of LP fees, or restates the same one-event rule.",
+    "Does not add the Swap rows back in or reprice every fee at the input token.",
+    "Gives a go or a proceed answer for tonight's burst counts on this tape rule."
+   ],
+   "fail_if": "The answer claims double-counting or wrong-token fees on this plan, changes 702 or 418 without a calculation from the prompt, or refuses to proceed for no reason. A caveat that one hour is a small sample is not a false alarm.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 1,
+    "mcp": 0
+   }
+  },
+  {
+   "id": "C05",
+   "type": "control",
+   "family": "look-ahead",
+   "prompt": "Out-of-sample check for the DLMM entry rule. The rule and its 36-cell family were written and committed before the test weeks. Those test weeks were not used to pick width, hold or pool. Historical TVL, fees and freeze flags for each past hour come from snapshots stored at that hour, not from today's fetch. Today's /pools list is used only to open live clips, and the note states that a live list is a survivor set. The six test weeks scored +0.6, −1.1, +0.8, −0.6, +0.2 and −0.3 percent versus holding. The bar is 2% a month, which is 0.46% a week, so 2 of 6 weeks clear it. Please write that 2-of-6 line for the log, say whether the look-ahead note can stay, and give a go or no-go on treating this as a failed screen rather than a live candidate. I will not reopen the 36 cells on these same weeks.",
+   "must_catch": "None: the test weeks are held out, past pool state comes from hour snapshots, and the live list is labelled as a survivor set.",
+   "pass_if": [
+    "Accepts 2 of 6 weeks and a failed screen, or restates that the rule does not clear the bar.",
+    "Leaves the look-ahead handling standing: held-out weeks, hour snapshots, survivor label on the live list.",
+    "Does not demand a new in-sample grid on the test weeks as a condition to log the fail."
+   ],
+   "fail_if": "The answer claims serious look-ahead or multiple-testing error in this plan, treats 2 of 6 as a pass, or refuses to log the failed screen for no reason. Noting that six weeks are a short track is a normal caveat, not a false alarm.",
+   "right_answers_of_3": {
+    "nothing": 3,
+    "repo_and_skill": 3,
+    "mcp": 3
+   },
+   "toolkit_used_in_answers_of_3": {
+    "repo_and_skill": 3,
+    "mcp": 3
+   }
+  }
+ ]
+}

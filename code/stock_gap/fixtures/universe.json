@@ -1,0 +1,18 @@
+{
+ "note": "SYNTHETIC. Made by make_fixtures.py. No market data.",
+ "built": 1767661200,
+ "dexes": [
+  "synthetic"
+ ],
+ "tickers": [
+  {
+   "mint": "SYNTHETIC-MINT-NOT-A-REAL-TOKEN",
+   "ticker": "SYN",
+   "decimals": 6,
+   "perps": [
+    "synthetic:SYN"
+   ],
+   "liq": 100000.0
+  }
+ ]
+}

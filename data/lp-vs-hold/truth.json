@@ -1,0 +1,380 @@
+{
+ "bar": "E37 \u00a79: median error <= 5 bps and sum census / sum chain in 0.97-1.03, deposit and withdrawal; sample of the new weeks (slot >= first new slot, <= 480,798,649), seed lpvh-truth-positions, 3,000 a venue",
+ "first_slot": {
+  "dlmm": 472733852,
+  "orca": 464285723,
+  "raydium": 464285723
+ },
+ "flagged_venues": [],
+ "meteora_fee_check": {
+  "covered_sample": {
+   "median_gap": 0.0,
+   "missing": 0,
+   "n": 300,
+   "share_within_1pct": 1.0
+  },
+  "covered_sample_min_claim_slot": 444960000,
+  "eligible": {
+   "covered": 29928,
+   "first": 54519
+  },
+  "first_sample": {
+   "median_gap": 0.0,
+   "missing": 135,
+   "n": 300,
+   "share_within_1pct": 0.55
+  },
+  "folds": "fold2 (lives split, progress note 2026-12-13 15:38 UTC)",
+  "note": "Meteora PnL path refused by the broker (no policy row). Replaced by the chain total of claimed fees of the position at the end of its last claim slot (lpvh.py fee-plan / fee-report), seed lpvh-meteora-check. F only: D and W are in the truth check."
+ },
+ "venues": {
+  "dlmm": {
+   "by_stratum": {
+    "other|1h+": {
+     "dep": {
+      "failed": 0,
+      "median_bps": 4.873958414973673e-05,
+      "pass": true,
+      "ratio": 1.0000061525129598
+     },
+     "n": 500,
+     "pass": true,
+     "wd": {
+      "failed": 0,
+      "median_bps": 3.239761439065587e-05,
+      "pass": true,
+      "ratio": 0.9999999955488749
+     }
+    },
+    "other|under1h": {
+     "dep": {
+      "failed": 0,
+      "median_bps": 0.032491330183416454,
+      "pass": true,
+      "ratio": 0.9999982690857667
+     },
+     "n": 500,
+     "pass": true,
+     "wd": {
+      "failed": 0,
+      "median_bps": 0.0004954891286040573,
+      "pass": true,
+      "ratio": 0.999999999678605
+     }
+    },
+    "sol|1h+": {
+     "dep": {
+      "failed": 0,
+      "median_bps": 0.005581675690652904,
+      "pass": true,
+      "ratio": 0.970997027899257
+     },
+     "n": 500,
+     "pass": true,
+     "wd": {
+      "failed": 0,
+      "median_bps": 2.891970762808026e-05,
+      "pass": true,
+      "ratio": 0.9999998927666559
+     }
+    },
+    "sol|under1h": {
+     "dep": {
+      "failed": 0,
+      "median_bps": 0.0,
+      "pass": true,
+      "ratio": 0.9935541813933825
+     },
+     "n": 500,
+     "pass": true,
+     "wd": {
+      "failed": 0,
+      "median_bps": 1.0138806405271238e-05,
+      "pass": true,
+      "ratio": 0.9999999615204269
+     }
+    },
+    "stable|1h+": {
+     "dep": {
+      "failed": 0,
+      "median_bps": 0.0,
+      "pass": true,
+      "ratio": 0.9990436025054091
+     },
+     "n": 500,
+     "pass": true,
+     "wd": {
+      "failed": 0,
+      "median_bps": 0.0001489879638242976,
+      "pass": true,
+      "ratio": 0.99999987981477
+     }
+    },
+    "stable|under1h": {
+     "dep": {
+      "failed": 0,
+      "median_bps": 0.0,
+      "pass": true,
+      "ratio": 1.0001057129384636
+     },
+     "n": 500,
+     "pass": true,
+     "wd": {
+      "failed": 0,
+      "median_bps": 6.225128109789653e-05,
+      "pass": true,
+      "ratio": 0.9999997391624733
+     }
+    }
+   },
+   "dep": {
+    "failed": 0,
+    "median_bps": 1.8119215859456726e-12,
+    "pass": true,
+    "ratio": 0.999978748430891
+   },
+   "n": 3000,
+   "pass": true,
+   "planned": 3000,
+   "read": 3000,
+   "wd": {
+    "failed": 0,
+    "median_bps": 4.605345051992138e-05,
+    "pass": true,
+    "ratio": 0.9999999941161191
+   }
+  },
+  "orca": {
+   "by_stratum": {
+    "other|1h+": {
+     "dep": {
+      "failed": 3,
+      "median_bps": 7.952733855611156e-05,
+      "pass": true,
+      "ratio": 1.0036947527942515
+     },
+     "n": 500,
+     "pass": true,
+     "wd": {
+      "failed": 4,
+      "median_bps": 0.0002341723027119965,
+      "pass": true,
+      "ratio": 1.0031831120042705
+     }
+    },
+    "other|under1h": {
+     "dep": {
+      "failed": 1,
+      "median_bps": 0.00043823522051577213,
+      "pass": true,
+      "ratio": 1.0009910447462915
+     },
+     "n": 500,
+     "pass": true,
+     "wd": {
+      "failed": 1,
+      "median_bps": 0.0016155607831726268,
+      "pass": true,
+      "ratio": 1.0005330300729995
+     }
+    },
+    "sol|1h+": {
+     "dep": {
+      "failed": 0,
+      "median_bps": 1.4577748976284664e-06,
+      "pass": true,
+      "ratio": 1.0000011727833504
+     },
+     "n": 500,
+     "pass": true,
+     "wd": {
+      "failed": 1,
+      "median_bps": 3.6074544119102357e-06,
+      "pass": true,
+      "ratio": 1.000111197503617
+     }
+    },
+    "sol|under1h": {
+     "dep": {
+      "failed": 0,
+      "median_bps": 1.214272577778666e-06,
+      "pass": true,
+      "ratio": 1.0000001733030484
+     },
+     "n": 500,
+     "pass": true,
+     "wd": {
+      "failed": 0,
+      "median_bps": 0.00010207705876537872,
+      "pass": true,
+      "ratio": 1.0000715815977348
+     }
+    },
+    "stable|1h+": {
+     "dep": {
+      "failed": 0,
+      "median_bps": 1.1524283397607082e-05,
+      "pass": true,
+      "ratio": 1.0000108132201202
+     },
+     "n": 500,
+     "pass": true,
+     "wd": {
+      "failed": 0,
+      "median_bps": 2.564253302893916e-05,
+      "pass": true,
+      "ratio": 1.000315166956181
+     }
+    },
+    "stable|under1h": {
+     "dep": {
+      "failed": 0,
+      "median_bps": 1.219831248026289e-05,
+      "pass": true,
+      "ratio": 1.0085819455823446
+     },
+     "n": 500,
+     "pass": true,
+     "wd": {
+      "failed": 0,
+      "median_bps": 5.241384362740078e-05,
+      "pass": true,
+      "ratio": 1.0085117042371174
+     }
+    }
+   },
+   "dep": {
+    "failed": 4,
+    "median_bps": 7.4764794024928545e-06,
+    "pass": true,
+    "ratio": 1.0006835734424866
+   },
+   "n": 3000,
+   "pass": true,
+   "planned": 3000,
+   "read": 3000,
+   "wd": {
+    "failed": 6,
+    "median_bps": 5.653846404516908e-05,
+    "pass": true,
+    "ratio": 1.0004546592306816
+   }
+  },
+  "raydium": {
+   "by_stratum": {
+    "other|1h+": {
+     "dep": {
+      "failed": 11,
+      "median_bps": 7.237338475758856e-05,
+      "pass": true,
+      "ratio": 1.0005439758308197
+     },
+     "n": 500,
+     "pass": true,
+     "wd": {
+      "failed": 11,
+      "median_bps": 9.928354805665645e-05,
+      "pass": true,
+      "ratio": 1.0000008169487955
+     }
+    },
+    "other|under1h": {
+     "dep": {
+      "failed": 3,
+      "median_bps": 6.014920755826259e-05,
+      "pass": true,
+      "ratio": 1.0004124740602554
+     },
+     "n": 397,
+     "pass": true,
+     "wd": {
+      "failed": 3,
+      "median_bps": 0.0003010250157764498,
+      "pass": true,
+      "ratio": 1.0002613108196554
+     }
+    },
+    "sol|1h+": {
+     "dep": {
+      "failed": 0,
+      "median_bps": 1.4651461403050782e-06,
+      "pass": true,
+      "ratio": 1.0000001219533619
+     },
+     "n": 507,
+     "pass": true,
+     "wd": {
+      "failed": 0,
+      "median_bps": 3.337499508641821e-06,
+      "pass": true,
+      "ratio": 1.0000037106100022
+     }
+    },
+    "sol|under1h": {
+     "dep": {
+      "failed": 0,
+      "median_bps": 6.984895281806666e-07,
+      "pass": true,
+      "ratio": 1.0000920493019032
+     },
+     "n": 523,
+     "pass": true,
+     "wd": {
+      "failed": 0,
+      "median_bps": 2.1194243076470096e-05,
+      "pass": true,
+      "ratio": 1.0000556692033142
+     }
+    },
+    "stable|1h+": {
+     "dep": {
+      "failed": 0,
+      "median_bps": 8.68416906064331e-06,
+      "pass": true,
+      "ratio": 1.000000008690386
+     },
+     "n": 519,
+     "pass": true,
+     "wd": {
+      "failed": 0,
+      "median_bps": 3.1199244759514615e-05,
+      "pass": true,
+      "ratio": 1.0000000435963825
+     }
+    },
+    "stable|under1h": {
+     "dep": {
+      "failed": 0,
+      "median_bps": 8.838515276304165e-06,
+      "pass": true,
+      "ratio": 1.0000005615551093
+     },
+     "n": 554,
+     "pass": true,
+     "wd": {
+      "failed": 0,
+      "median_bps": 7.51063456803976e-05,
+      "pass": true,
+      "ratio": 1.0000003072110901
+     }
+    }
+   },
+   "dep": {
+    "failed": 14,
+    "median_bps": 6.627667341451472e-06,
+    "pass": true,
+    "ratio": 1.000033022940309
+   },
+   "n": 3000,
+   "pass": true,
+   "planned": 3000,
+   "read": 3000,
+   "wd": {
+    "failed": 14,
+    "median_bps": 3.790763757520039e-05,
+    "pass": true,
+    "ratio": 1.0000059453939238
+   }
+  }
+ }
+}

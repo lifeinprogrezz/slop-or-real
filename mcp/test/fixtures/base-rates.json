@@ -1,0 +1,17 @@
+{
+  "version": 1, "as_of": "2026-12-12", "period": ["2026-06-01", "2026-12-12"], "kind": "measured",
+  "source": "mcp/EVIDENCE.md#lp-base-rates", "scope": "invented numbers for the unit tests",
+  "floor": { "positions": 1000, "wallets": 100, "max_wallet_share": 0.25 },
+  "caveats": ["Test data."],
+  "tables": {
+    "all": [{ "n_positions": 20000, "n_wallets": 2000, "share_below_holding_pct": 31 }],
+    "venue": [{ "venue": "dlmm", "n_positions": 9000, "n_wallets": 900, "share_below_holding_pct": 30 }],
+    "venue_month": [{ "venue": "dlmm", "month": "2026-11", "n_positions": 2000, "n_wallets": 300, "share_below_holding_pct": 33 }],
+    "venue_life": [
+      { "venue": "dlmm", "life": "under_1h", "n_positions": 4000, "n_wallets": 500, "share_below_holding_pct": 22 },
+      { "venue": "orca", "life": "under_1h", "n_positions": 990, "n_wallets": 500, "share_below_holding_pct": 40 }
+    ],
+    "venue_deposit": [{ "venue": "dlmm", "deposit_bucket": "1k_to_10k", "n_positions": 1500, "n_wallets": 200, "share_below_holding_pct": 28 }],
+    "venue_life_deposit": []
+  }
+}

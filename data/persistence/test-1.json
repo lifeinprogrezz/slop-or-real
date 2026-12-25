@@ -1,0 +1,863 @@
+{
+ "S": 4,
+ "k4_level": 0.975,
+ "styles": {
+  "S1": {
+   "A": {
+    "n": 20,
+    "n_top": 2,
+    "status": "not shown"
+   },
+   "B": {
+    "n": 16,
+    "n_top": 2,
+    "status": "not shown"
+   },
+   "C": {
+    "n": 14,
+    "n_top": 2,
+    "status": "not shown"
+   },
+   "K4": "not shown"
+  },
+  "S2": {
+   "A": {
+    "n": 181,
+    "n_top": 19,
+    "status": "not shown"
+   },
+   "B": {
+    "n": 135,
+    "n_top": 14,
+    "status": "not shown"
+   },
+   "C": {
+    "n": 111,
+    "n_top": 12,
+    "status": "not shown"
+   },
+   "K4": "not shown"
+  },
+  "S3": {
+   "A": {
+    "holm": "open: between \u03b1/24 and \u03b1",
+    "k4": {
+     "bootstrap_object": "K4|S3|A|key1",
+     "kill_level": 0.975,
+     "resamples": 99999,
+     "seed_bootstrap": 155411028760511985,
+     "stat": 124.45159902400556,
+     "upper_kill": 294.20217293997837,
+     "upper_kill_boot": 294.20217293997837,
+     "upper_kill_t": 282.15623928097807
+    },
+    "key1": {
+     "bootstrap_object": "E37|S3|A|key1",
+     "fallbacks": {
+      "cell": 25,
+      "no_cluster": 20,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 289,
+     "key": "key1",
+     "lower_95": -7.028170405851682,
+     "lower_95_boot": 8.350888151830977,
+     "lower_95_t": -7.028170405851682,
+     "n_ops": 450,
+     "n_pairs": 45,
+     "n_top": 45,
+     "numpy": "2.5.5",
+     "origin": "A",
+     "p": 0.00953,
+     "permutation_object": "E37|S3|A|key1",
+     "permutations": 99999,
+     "persistence": {
+      "n": 450,
+      "n_rank_neg": 185,
+      "n_rank_pos": 156,
+      "p_pos": 0.23333333333333334,
+      "p_pos_given_neg": 0.1945945945945946,
+      "p_pos_given_pos": 0.4358974358974359
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 12490526052909612864,
+     "seed_permutation": 16793451817413335805,
+     "stat": 124.45159902400556,
+     "style": "S3",
+     "top_present": 29
+    },
+    "key2": {
+     "bootstrap_object": "E37|S3|A|key2",
+     "fallbacks": {
+      "cell": 25,
+      "no_cluster": 20,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 289,
+     "key": "key2",
+     "lower_95": -91.5057699818863,
+     "lower_95_boot": -76.80762202968175,
+     "lower_95_t": -91.5057699818863,
+     "n_ops": 450,
+     "n_pairs": 45,
+     "n_top": 45,
+     "numpy": "2.5.5",
+     "origin": "A",
+     "p": 0.02584,
+     "permutation_object": "E37|S3|A|key2",
+     "permutations": 99999,
+     "persistence": {
+      "n": 450,
+      "n_rank_neg": 185,
+      "n_rank_pos": 156,
+      "p_pos": 0.23555555555555555,
+      "p_pos_given_neg": 0.1891891891891892,
+      "p_pos_given_pos": 0.4358974358974359
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 7161628373482499615,
+     "seed_permutation": 10633252114738216106,
+     "stat": 73.39445644406793,
+     "style": "S3",
+     "top_present": 29
+    },
+    "n": 450,
+    "n_top": 45,
+    "pie_usd_week": 687.2891750434674,
+    "status": "fail"
+   },
+   "B": {
+    "holm": "fail",
+    "k4": {
+     "bootstrap_object": "K4|S3|B|key1",
+     "kill_level": 0.975,
+     "resamples": 99999,
+     "seed_bootstrap": 5424206283738942734,
+     "stat": -1504.1014623287347,
+     "upper_kill": 1731.464967745733,
+     "upper_kill_boot": 177.76150302869547,
+     "upper_kill_t": 1731.464967745733
+    },
+    "key1": {
+     "bootstrap_object": "E37|S3|B|key1",
+     "fallbacks": {
+      "cell": 26,
+      "no_cluster": 10,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 252,
+     "key": "key1",
+     "lower_95": -4682.110379634026,
+     "lower_95_boot": -4682.110379634026,
+     "lower_95_t": -4196.925744968467,
+     "n_ops": 359,
+     "n_pairs": 36,
+     "n_top": 36,
+     "numpy": "2.5.5",
+     "origin": "B",
+     "p": 0.20155,
+     "permutation_object": "E37|S3|B|key1",
+     "permutations": 99999,
+     "persistence": {
+      "n": 359,
+      "n_rank_neg": 147,
+      "n_rank_pos": 120,
+      "p_pos": 0.31197771587743733,
+      "p_pos_given_neg": 0.29931972789115646,
+      "p_pos_given_pos": 0.55
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 150646738006176355,
+     "seed_permutation": 13823527857786771548,
+     "stat": -1504.1014623287347,
+     "style": "S3",
+     "top_present": 27
+    },
+    "key2": {
+     "bootstrap_object": "E37|S3|B|key2",
+     "fallbacks": {
+      "cell": 26,
+      "no_cluster": 10,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 252,
+     "key": "key2",
+     "lower_95": -69.70660712036828,
+     "lower_95_boot": -48.176166552531264,
+     "lower_95_t": -69.70660712036828,
+     "n_ops": 359,
+     "n_pairs": 36,
+     "n_top": 36,
+     "numpy": "2.5.5",
+     "origin": "B",
+     "p": 0.11572,
+     "permutation_object": "E37|S3|B|key2",
+     "permutations": 99999,
+     "persistence": {
+      "n": 359,
+      "n_rank_neg": 147,
+      "n_rank_pos": 120,
+      "p_pos": 0.3203342618384401,
+      "p_pos_given_neg": 0.2857142857142857,
+      "p_pos_given_pos": 0.5833333333333334
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 485436746351154910,
+     "seed_permutation": 14026372651992273841,
+     "stat": 121.29324341142448,
+     "style": "S3",
+     "top_present": 27
+    },
+    "n": 359,
+    "n_top": 36,
+    "pie_usd_week": 4398.259217308498,
+    "status": "fail"
+   },
+   "C": {
+    "n": 181,
+    "n_top": 19,
+    "status": "not shown"
+   },
+   "K4": "not shown"
+  },
+  "S4": {
+   "A": {
+    "holm": "open: between \u03b1/24 and \u03b1",
+    "k4": {
+     "bootstrap_object": "K4|S4|A|key1",
+     "kill_level": 0.975,
+     "resamples": 99999,
+     "seed_bootstrap": 3448097514608330056,
+     "stat": 151.07890080208156,
+     "upper_kill": 791.6347497780615,
+     "upper_kill_boot": 791.6347497780615,
+     "upper_kill_t": 756.8670663176384
+    },
+    "key1": {
+     "bootstrap_object": "E37|S4|A|key1",
+     "fallbacks": {
+      "cell": 1133,
+      "no_cluster": 123,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 8017,
+     "key": "key1",
+     "lower_95": -357.19944048332707,
+     "lower_95_boot": -342.8238360735466,
+     "lower_95_t": -357.19944048332707,
+     "n_ops": 12556,
+     "n_pairs": 1256,
+     "n_top": 1256,
+     "numpy": "2.5.5",
+     "origin": "A",
+     "p": 0.04184,
+     "permutation_object": "E37|S4|A|key1",
+     "permutations": 99999,
+     "persistence": {
+      "n": 12556,
+      "n_rank_neg": 6106,
+      "n_rank_pos": 6313,
+      "p_pos": 0.30989168525007965,
+      "p_pos_given_neg": 0.2718637405830331,
+      "p_pos_given_pos": 0.3529225407888484
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 3339854667310766349,
+     "seed_permutation": 18162204866210776177,
+     "stat": 151.07890080208156,
+     "style": "S4",
+     "top_present": 570
+    },
+    "key2": {
+     "bootstrap_object": "E37|S4|A|key2",
+     "fallbacks": {
+      "cell": 1133,
+      "no_cluster": 123,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 8017,
+     "key": "key2",
+     "lower_95": -1607.5704992522558,
+     "lower_95_boot": -1607.5704992522558,
+     "lower_95_t": -1553.858041513034,
+     "n_ops": 12556,
+     "n_pairs": 1256,
+     "n_top": 1256,
+     "numpy": "2.5.5",
+     "origin": "A",
+     "p": 0.61932,
+     "permutation_object": "E37|S4|A|key2",
+     "permutations": 99999,
+     "persistence": {
+      "n": 12556,
+      "n_rank_neg": 6106,
+      "n_rank_pos": 6313,
+      "p_pos": 0.30909525326537113,
+      "p_pos_given_neg": 0.28119882083196857,
+      "p_pos_given_pos": 0.34246792333280535
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 6219941681783020260,
+     "seed_permutation": 6698730425198899144,
+     "stat": -621.0980439455896,
+     "style": "S4",
+     "top_present": 570
+    },
+    "n": 12556,
+    "n_top": 1256,
+    "pie_usd_week": 37179.93251826245,
+    "status": "fail"
+   },
+   "B": {
+    "holm": "fail",
+    "k4": {
+     "bootstrap_object": "K4|S4|B|key1",
+     "kill_level": 0.975,
+     "resamples": 99999,
+     "seed_bootstrap": 11342826797520999743,
+     "stat": 145.37646070465362,
+     "upper_kill": 1138.017657710918,
+     "upper_kill_boot": 1085.391168732996,
+     "upper_kill_t": 1138.017657710918
+    },
+    "key1": {
+     "bootstrap_object": "E37|S4|B|key1",
+     "fallbacks": {
+      "cell": 927,
+      "no_cluster": 84,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 7613,
+     "key": "key1",
+     "lower_95": -731.7819997557268,
+     "lower_95_boot": -731.7819997557268,
+     "lower_95_t": -687.4398755285592,
+     "n_ops": 10105,
+     "n_pairs": 1011,
+     "n_top": 1011,
+     "numpy": "2.5.5",
+     "origin": "B",
+     "p": 0.19815,
+     "permutation_object": "E37|S4|B|key1",
+     "permutations": 99999,
+     "persistence": {
+      "n": 10105,
+      "n_rank_neg": 4868,
+      "n_rank_pos": 5131,
+      "p_pos": 0.3494309747649678,
+      "p_pos_given_neg": 0.2818405916187346,
+      "p_pos_given_pos": 0.41921652699278894
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 10469856265606236369,
+     "seed_permutation": 5760709706804156292,
+     "stat": 145.37646070465362,
+     "style": "S4",
+     "top_present": 646
+    },
+    "key2": {
+     "bootstrap_object": "E37|S4|B|key2",
+     "fallbacks": {
+      "cell": 927,
+      "no_cluster": 84,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 7613,
+     "key": "key2",
+     "lower_95": -1574.8606194344377,
+     "lower_95_boot": -1574.8606194344377,
+     "lower_95_t": -1516.5660781524111,
+     "n_ops": 10105,
+     "n_pairs": 1011,
+     "n_top": 1011,
+     "numpy": "2.5.5",
+     "origin": "B",
+     "p": 0.54461,
+     "permutation_object": "E37|S4|B|key2",
+     "permutations": 99999,
+     "persistence": {
+      "n": 10105,
+      "n_rank_neg": 4868,
+      "n_rank_pos": 5131,
+      "p_pos": 0.36219693221177635,
+      "p_pos_given_neg": 0.3157354149548069,
+      "p_pos_given_pos": 0.4120054570259209
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 5400738930109895725,
+     "seed_permutation": 16349023177785172370,
+     "stat": -330.93196673796683,
+     "style": "S4",
+     "top_present": 646
+    },
+    "n": 10105,
+    "n_top": 1011,
+    "pie_usd_week": 32686.762472552782,
+    "status": "fail"
+   },
+   "C": {
+    "holm": "fail",
+    "k4": {
+     "bootstrap_object": "K4|S4|C|key1",
+     "kill_level": 0.975,
+     "resamples": 99999,
+     "seed_bootstrap": 1985709272722655957,
+     "stat": 1056.716506166505,
+     "upper_kill": 2410.814136901383,
+     "upper_kill_boot": 2410.814136901383,
+     "upper_kill_t": 2366.514860302469
+    },
+    "key1": {
+     "bootstrap_object": "E37|S4|C|key1",
+     "fallbacks": {
+      "cell": 663,
+      "no_cluster": 46,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 6063,
+     "key": "key1",
+     "lower_95": -42.059516498661424,
+     "lower_95_boot": 3.7850445315060566,
+     "lower_95_t": -42.059516498661424,
+     "n_ops": 7089,
+     "n_pairs": 709,
+     "n_top": 709,
+     "numpy": "2.5.5",
+     "origin": "C",
+     "p": 0.08312,
+     "permutation_object": "E37|S4|C|key1",
+     "permutations": 99999,
+     "persistence": {
+      "n": 7089,
+      "n_rank_neg": 3345,
+      "n_rank_pos": 3679,
+      "p_pos": 0.42135703202144165,
+      "p_pos_given_neg": 0.33721973094170404,
+      "p_pos_given_pos": 0.5044849143789073
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 17647979605718950054,
+     "seed_permutation": 5403547585786564686,
+     "stat": 1056.716506166505,
+     "style": "S4",
+     "top_present": 579
+    },
+    "key2": {
+     "bootstrap_object": "E37|S4|C|key2",
+     "fallbacks": {
+      "cell": 663,
+      "no_cluster": 46,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 6063,
+     "key": "key2",
+     "lower_95": -47.802439114985646,
+     "lower_95_boot": 27.511258157042473,
+     "lower_95_t": -47.802439114985646,
+     "n_ops": 7089,
+     "n_pairs": 709,
+     "n_top": 709,
+     "numpy": "2.5.5",
+     "origin": "C",
+     "p": 0.10979,
+     "permutation_object": "E37|S4|C|key2",
+     "permutations": 99999,
+     "persistence": {
+      "n": 7089,
+      "n_rank_neg": 3345,
+      "n_rank_pos": 3679,
+      "p_pos": 0.4165608689518973,
+      "p_pos_given_neg": 0.3494768310911809,
+      "p_pos_given_pos": 0.4840989399293286
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 8690126799334655952,
+     "seed_permutation": 13113505721127385527,
+     "stat": 1290.75541744459,
+     "style": "S4",
+     "top_present": 579
+    },
+    "n": 7089,
+    "n_top": 709,
+    "pie_usd_week": 119178.87546176196,
+    "status": "fail"
+   },
+   "K4": "not shown"
+  },
+  "S5": {
+   "A": {
+    "n": 269,
+    "n_top": 27,
+    "status": "not run (no census)"
+   },
+   "B": {
+    "n": 225,
+    "n_top": 23,
+    "status": "not shown"
+   },
+   "C": {
+    "n": 185,
+    "n_top": 19,
+    "status": "not shown"
+   }
+  },
+  "S6": {
+   "A": {
+    "n": 1636,
+    "n_top": 164,
+    "status": "not run (no census)"
+   },
+   "B": {
+    "holm": "fail",
+    "key1": {
+     "bootstrap_object": "E37|S6|B|key1",
+     "fallbacks": {
+      "cell": 104,
+      "no_cluster": 28,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 1101,
+     "key": "key1",
+     "lower_95": -31.159513577997238,
+     "lower_95_boot": -27.43443204540378,
+     "lower_95_t": -31.159513577997238,
+     "n_ops": 1312,
+     "n_pairs": 132,
+     "n_top": 132,
+     "numpy": "2.5.5",
+     "origin": "B",
+     "p": 0.41746,
+     "permutation_object": "E37|S6|B|key1",
+     "permutations": 99999,
+     "persistence": {
+      "n": 1312,
+      "n_rank_neg": 700,
+      "n_rank_pos": 539,
+      "p_pos": 0.3429878048780488,
+      "p_pos_given_neg": 0.29285714285714287,
+      "p_pos_given_pos": 0.4489795918367347
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 311424586135204504,
+     "seed_permutation": 14680991428513074874,
+     "stat": 10.87932588989013,
+     "style": "S6",
+     "top_present": 104
+    },
+    "key2": {
+     "bootstrap_object": "E37|S6|B|key2",
+     "fallbacks": {
+      "cell": 104,
+      "no_cluster": 28,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 1101,
+     "key": "key2",
+     "lower_95": -95.79806546117636,
+     "lower_95_boot": -95.79806546117636,
+     "lower_95_t": -94.61668630550155,
+     "n_ops": 1312,
+     "n_pairs": 132,
+     "n_top": 132,
+     "numpy": "2.5.5",
+     "origin": "B",
+     "p": 0.58426,
+     "permutation_object": "E37|S6|B|key2",
+     "permutations": 99999,
+     "persistence": {
+      "n": 1312,
+      "n_rank_neg": 700,
+      "n_rank_pos": 539,
+      "p_pos": 0.34146341463414637,
+      "p_pos_given_neg": 0.3242857142857143,
+      "p_pos_given_pos": 0.40816326530612246
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 2342864708313331229,
+     "seed_permutation": 1713417700158418583,
+     "stat": -8.007247822111564,
+     "style": "S6",
+     "top_present": 104
+    },
+    "n": 1312,
+    "n_top": 132,
+    "pie_usd_week": 38621.45963833781,
+    "status": "fail"
+   },
+   "C": {
+    "holm": "open: between \u03b1/24 and \u03b1",
+    "key1": {
+     "bootstrap_object": "E37|S6|C|key1",
+     "fallbacks": {
+      "cell": 74,
+      "no_cluster": 15,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 810,
+     "key": "key1",
+     "lower_95": 43.217641346102944,
+     "lower_95_boot": 52.33933361329523,
+     "lower_95_t": 43.217641346102944,
+     "n_ops": 889,
+     "n_pairs": 89,
+     "n_top": 89,
+     "numpy": "2.5.5",
+     "origin": "C",
+     "p": 0.02028,
+     "permutation_object": "E37|S6|C|key1",
+     "permutations": 99999,
+     "persistence": {
+      "n": 889,
+      "n_rank_neg": 472,
+      "n_rank_pos": 376,
+      "p_pos": 0.4263217097862767,
+      "p_pos_given_neg": 0.3792372881355932,
+      "p_pos_given_pos": 0.5292553191489362
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 1493352123241326412,
+     "seed_permutation": 9229093419411511419,
+     "stat": 100.84327964329233,
+     "style": "S6",
+     "top_present": 76
+    },
+    "key2": {
+     "bootstrap_object": "E37|S6|C|key2",
+     "fallbacks": {
+      "cell": 74,
+      "no_cluster": 15,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 810,
+     "key": "key2",
+     "lower_95": 55.04201787185782,
+     "lower_95_boot": 62.22906412922157,
+     "lower_95_t": 55.04201787185782,
+     "n_ops": 889,
+     "n_pairs": 89,
+     "n_top": 89,
+     "numpy": "2.5.5",
+     "origin": "C",
+     "p": 0.02047,
+     "permutation_object": "E37|S6|C|key2",
+     "permutations": 99999,
+     "persistence": {
+      "n": 889,
+      "n_rank_neg": 472,
+      "n_rank_pos": 376,
+      "p_pos": 0.4431946006749156,
+      "p_pos_given_neg": 0.4152542372881356,
+      "p_pos_given_pos": 0.5159574468085106
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 7485465281555858847,
+     "seed_permutation": 11579939564857848478,
+     "stat": 124.38315443711596,
+     "style": "S6",
+     "top_present": 76
+    },
+    "n": 889,
+    "n_top": 89,
+    "pie_usd_week": 36367.13982162662,
+    "status": "open"
+   }
+  },
+  "S7": {
+   "A": {
+    "n": 11966,
+    "n_top": 1197,
+    "status": "not run (no census)"
+   },
+   "B": {
+    "holm": "fail",
+    "key1": {
+     "bootstrap_object": "E37|S7|B|key1",
+     "fallbacks": {
+      "cell": 851,
+      "no_cluster": 66,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 8220,
+     "key": "key1",
+     "lower_95": -16.355353938544052,
+     "lower_95_boot": -11.662844801354387,
+     "lower_95_t": -16.355353938544052,
+     "n_ops": 9168,
+     "n_pairs": 917,
+     "n_top": 917,
+     "numpy": "2.5.5",
+     "origin": "B",
+     "p": 0.11092,
+     "permutation_object": "E37|S7|B|key1",
+     "permutations": 99999,
+     "persistence": {
+      "n": 9168,
+      "n_rank_neg": 5511,
+      "n_rank_pos": 3432,
+      "p_pos": 0.36594677137870857,
+      "p_pos_given_neg": 0.3021230266739249,
+      "p_pos_given_pos": 0.49038461538461536
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 11064889574349417945,
+     "seed_permutation": 3800193818707184186,
+     "stat": 22.344740448083027,
+     "style": "S7",
+     "top_present": 758
+    },
+    "key2": {
+     "bootstrap_object": "E37|S7|B|key2",
+     "fallbacks": {
+      "cell": 851,
+      "no_cluster": 66,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 8220,
+     "key": "key2",
+     "lower_95": -22.87253175860187,
+     "lower_95_boot": -20.75612924707912,
+     "lower_95_t": -22.87253175860187,
+     "n_ops": 9168,
+     "n_pairs": 917,
+     "n_top": 917,
+     "numpy": "2.5.5",
+     "origin": "B",
+     "p": 0.22363,
+     "permutation_object": "E37|S7|B|key2",
+     "permutations": 99999,
+     "persistence": {
+      "n": 9168,
+      "n_rank_neg": 5511,
+      "n_rank_pos": 3432,
+      "p_pos": 0.43346422338568935,
+      "p_pos_given_neg": 0.4324079114498276,
+      "p_pos_given_pos": 0.4621212121212121
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 5413832894555987340,
+     "seed_permutation": 14318838802075832653,
+     "stat": 22.113685321546335,
+     "style": "S7",
+     "top_present": 758
+    },
+    "n": 9168,
+    "n_top": 917,
+    "pie_usd_week": 83223.90239568258,
+    "status": "fail"
+   },
+   "C": {
+    "holm": "open: between \u03b1/24 and \u03b1",
+    "key1": {
+     "bootstrap_object": "E37|S7|C|key1",
+     "fallbacks": {
+      "cell": 459,
+      "no_cluster": 41,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 4691,
+     "key": "key1",
+     "lower_95": -315.7858887662744,
+     "lower_95_boot": 5.864874032682867,
+     "lower_95_t": -315.7858887662744,
+     "n_ops": 5000,
+     "n_pairs": 500,
+     "n_top": 500,
+     "numpy": "2.5.5",
+     "origin": "C",
+     "p": 0.00228,
+     "permutation_object": "E37|S7|C|key1",
+     "permutations": 99999,
+     "persistence": {
+      "n": 5000,
+      "n_rank_neg": 2701,
+      "n_rank_pos": 2174,
+      "p_pos": 0.4146,
+      "p_pos_given_neg": 0.36504998148833767,
+      "p_pos_given_pos": 0.49770009199632015
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 1535611188279931115,
+     "seed_permutation": 12094764404302726031,
+     "stat": 582.9414301833057,
+     "style": "S7",
+     "top_present": 445
+    },
+    "key2": {
+     "bootstrap_object": "E37|S7|C|key2",
+     "fallbacks": {
+      "cell": 459,
+      "no_cluster": 41,
+      "style": 0,
+      "unmatched": 0
+     },
+     "generator": "numpy.random.PCG64",
+     "judge_present": 4691,
+     "key": "key2",
+     "lower_95": -363.68246291826256,
+     "lower_95_boot": -91.78749723846535,
+     "lower_95_t": -363.68246291826256,
+     "n_ops": 5000,
+     "n_pairs": 500,
+     "n_top": 500,
+     "numpy": "2.5.5",
+     "origin": "C",
+     "p": 0.00645,
+     "permutation_object": "E37|S7|C|key2",
+     "permutations": 99999,
+     "persistence": {
+      "n": 5000,
+      "n_rank_neg": 2701,
+      "n_rank_pos": 2174,
+      "p_pos": 0.444,
+      "p_pos_given_neg": 0.4250277674935209,
+      "p_pos_given_pos": 0.48850045998160074
+     },
+     "resamples": 9999,
+     "seed_bootstrap": 8352122967988312788,
+     "seed_permutation": 17234529151154684202,
+     "stat": 542.9988352694439,
+     "style": "S7",
+     "top_present": 445
+    },
+    "n": 5000,
+    "n_top": 500,
+    "pie_usd_week": 71791.47050176459,
+    "status": "fail"
+   }
+  }
+ }
+}

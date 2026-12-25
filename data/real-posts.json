@@ -1,0 +1,248 @@
+{
+ "read_on": "2026-12-25",
+ "how": "Public X posts from 27 November to 24 December 2026 that say an AI agent traded with a start amount, an end amount, a count of trades and wins. We searched for these four numbers, so it is no random sample. Only the numbers are here, not the text. The links have no name. We read the text of each post, not its video, replies or linked article.",
+ "posts": [
+  {
+   "id": "2126288856253075521",
+   "url": "https://x.com/i/status/2126288856253075521",
+   "date": "2026-11-27",
+   "views": 103497,
+   "agent": "Grok Bot",
+   "start_usd": 100,
+   "end_usd": 11205.6,
+   "trades": 318,
+   "wins": 219,
+   "period": "20.5 hours",
+   "note": null,
+   "check": {
+    "mechanism": "an AI agent trades crypto",
+    "start_usd": 100,
+    "end_usd": 11205.6,
+    "n_trades": 318,
+    "win_rate_pct": 68.9,
+    "period_days": 0.854
+   },
+   "verdict": "not_shown"
+  },
+  {
+   "id": "2127476552925327558",
+   "url": "https://x.com/i/status/2127476552925327558",
+   "date": "2026-11-30",
+   "views": 327230,
+   "agent": "Fable 5.2",
+   "start_usd": 300,
+   "end_usd": 5150,
+   "trades": 156,
+   "wins": 104,
+   "period": "one session",
+   "note": null,
+   "check": {
+    "mechanism": "an AI agent trades crypto",
+    "start_usd": 300,
+    "end_usd": 5150,
+    "n_trades": 156,
+    "win_rate_pct": 66.7
+   },
+   "verdict": "not_shown"
+  },
+  {
+   "id": "2127795168103235831",
+   "url": "https://x.com/i/status/2127795168103235831",
+   "date": "2026-12-01",
+   "views": 39991,
+   "agent": "Fable 5.2",
+   "start_usd": 250,
+   "end_usd": 5184.37,
+   "trades": 148,
+   "wins": 101,
+   "period": "14 hours",
+   "note": null,
+   "check": {
+    "mechanism": "an AI agent trades crypto",
+    "start_usd": 250,
+    "end_usd": 5184.37,
+    "n_trades": 148,
+    "win_rate_pct": 68.2,
+    "period_days": 0.583
+   },
+   "verdict": "not_shown"
+  },
+  {
+   "id": "2127855103835271201",
+   "url": "https://x.com/i/status/2127855103835271201",
+   "date": "2026-12-01",
+   "views": 263886,
+   "agent": "Fable 5.2",
+   "start_usd": 120,
+   "end_usd": 3958,
+   "trades": 149,
+   "wins": 97,
+   "period": "one session",
+   "note": null,
+   "check": {
+    "mechanism": "an AI agent trades crypto",
+    "start_usd": 120,
+    "end_usd": 3958,
+    "n_trades": 149,
+    "win_rate_pct": 65.1
+   },
+   "verdict": "not_shown"
+  },
+  {
+   "id": "2131397127548911997",
+   "url": "https://x.com/i/status/2131397127548911997",
+   "date": "2026-12-11",
+   "views": 649410,
+   "agent": "Grok Bot",
+   "start_usd": 50,
+   "end_usd": 3103,
+   "trades": 112,
+   "wins": 76,
+   "period": "8 hours",
+   "note": null,
+   "check": {
+    "mechanism": "an AI agent trades crypto",
+    "start_usd": 50,
+    "end_usd": 3103,
+    "n_trades": 112,
+    "win_rate_pct": 67.9,
+    "period_days": 0.333
+   },
+   "verdict": "not_shown"
+  },
+  {
+   "id": "2133218190905815270",
+   "url": "https://x.com/i/status/2133218190905815270",
+   "date": "2026-12-16",
+   "views": 301711,
+   "agent": "Grok Bot",
+   "start_usd": 64,
+   "end_usd": 3917.48,
+   "trades": 24,
+   "wins": 22,
+   "period": "one night",
+   "note": "The last line of the post says that this run is simulated.",
+   "check": {
+    "mechanism": "an AI agent trades crypto",
+    "start_usd": 64,
+    "end_usd": 3917.48,
+    "n_trades": 24,
+    "win_rate_pct": 91.7,
+    "period_days": 0.5,
+    "result_type": "paper"
+   },
+   "verdict": "not_shown"
+  },
+  {
+   "id": "2133610140209467711",
+   "url": "https://x.com/i/status/2133610140209467711",
+   "date": "2026-12-17",
+   "views": 78517,
+   "agent": "Grok Bot",
+   "start_usd": 250,
+   "end_usd": 6340,
+   "trades": 132,
+   "wins": 92,
+   "period": "one night",
+   "note": null,
+   "check": {
+    "mechanism": "an AI agent trades crypto",
+    "start_usd": 250,
+    "end_usd": 6340,
+    "n_trades": 132,
+    "win_rate_pct": 69.7,
+    "period_days": 0.5
+   },
+   "verdict": "not_shown"
+  },
+  {
+   "id": "2134745445771440334",
+   "url": "https://x.com/i/status/2134745445771440334",
+   "date": "2026-12-20",
+   "views": 11798,
+   "agent": "Grok Bot",
+   "start_usd": 100,
+   "end_usd": 4173.28,
+   "trades": 144,
+   "wins": 125,
+   "period": "11 hours",
+   "note": "The wallet in the post belongs to another trader.",
+   "check": {
+    "mechanism": "an AI agent trades crypto",
+    "start_usd": 100,
+    "end_usd": 4173.28,
+    "n_trades": 144,
+    "win_rate_pct": 86.8,
+    "period_days": 0.458
+   },
+   "verdict": "not_shown"
+  },
+  {
+   "id": "2135790597419958693",
+   "url": "https://x.com/i/status/2135790597419958693",
+   "date": "2026-12-23",
+   "views": 81004,
+   "agent": "Opus 5.6",
+   "start_usd": 150,
+   "end_usd": 4928,
+   "trades": 42,
+   "wins": 33,
+   "period": "one night",
+   "note": null,
+   "check": {
+    "mechanism": "an AI agent trades crypto",
+    "start_usd": 150,
+    "end_usd": 4928,
+    "n_trades": 42,
+    "win_rate_pct": 78.6,
+    "period_days": 0.5,
+    "result_type": "live_money"
+   },
+   "verdict": "not_shown"
+  },
+  {
+   "id": "2136009880607551611",
+   "url": "https://x.com/i/status/2136009880607551611",
+   "date": "2026-12-24",
+   "views": 12367,
+   "agent": "Astra 6.3",
+   "start_usd": 80,
+   "end_usd": 93684.27,
+   "trades": 93,
+   "wins": 74,
+   "period": "12 hours",
+   "note": null,
+   "check": {
+    "mechanism": "an AI agent trades crypto",
+    "start_usd": 80,
+    "end_usd": 93684.27,
+    "n_trades": 93,
+    "win_rate_pct": 79.6,
+    "period_days": 0.5
+   },
+   "verdict": "not_shown"
+  },
+  {
+   "id": "2136147871757930757",
+   "url": "https://x.com/i/status/2136147871757930757",
+   "date": "2026-12-24",
+   "views": 28669,
+   "agent": "Opus 5.6",
+   "start_usd": 250,
+   "end_usd": 5849,
+   "trades": 74,
+   "wins": 54,
+   "period": null,
+   "note": "The post says that fees are in the result.",
+   "check": {
+    "mechanism": "an AI agent trades crypto",
+    "start_usd": 250,
+    "end_usd": 5849,
+    "n_trades": 74,
+    "win_rate_pct": 73.0,
+    "costs": "included"
+   },
+   "verdict": "not_shown"
+  }
+ ]
+}

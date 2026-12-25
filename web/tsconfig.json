@@ -1,0 +1,5 @@
+{
+  "extends": "../mcp/tsconfig.json",
+  "compilerOptions": { "typeRoots": ["../mcp/node_modules/@types"] },
+  "include": ["*.ts", "api", "test"]
+}
