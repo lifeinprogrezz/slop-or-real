@@ -19,7 +19,6 @@
   #title .l2 .n, #title .l2 .t { width: auto; margin-right: 0.24em; }
   #title .l2 .w { margin-right: 0; }
   #title .l3 .by { width: auto; margin-right: 0.24em; }
-  #title .l3::after { font-size: inherit; }
 
   .stage { display: flex; align-items: center; column-gap: clamp(32px, 4.4vw, 100px); }
   #pile { flex: 1 1 0; height: 100%; }
@@ -34,13 +33,20 @@
   #pile .slot { --strip: var(--dx); }
   #pile .spine { width: var(--strip); padding-top: 0.45em; font-size: clamp(14px, calc(var(--strip) * 0.46), 52px); font-weight: 800; letter-spacing: -0.02em; color: #aab3bc; }
 
-  #ask .what { max-width: none; font-size: clamp(15px, min(1.18vw, 2.4dvh), 30px); line-height: 1.42; }
-  #ask .cta { font-size: clamp(16px, 1.05vw, 26px); padding: 0.8em 1.4em 0.85em; }
+  /* The answer takes two even lines: 105.8 em of text, so 54.5 em for a line. The button stands at the middle of those two lines. */
+  #ask { --w: calc(100vw - 2 * var(--edge)); --b: clamp(16px, 1.05vw, 26px); --g: clamp(24px, 2.6vw, 64px); grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--g); row-gap: 0.5em; }
+  #ask .ask-text { display: contents; }
+  #ask h1 { grid-column: 1 / -1; }
+  #ask .what { max-width: none; margin: 0; font-size: clamp(14px, calc((var(--w) - 12.6 * var(--b) - var(--g)) / 54.5), 19px); line-height: 1.45; text-wrap: balance; }
+  #ask .cta { font-size: var(--b); padding: 0.8em 1.4em 0.85em; }
   @container deck (min-width: 760px) { #pile .cards { --k: 0.76; } }
   @container deck (min-width: 1000px) { #pile .cards { --k: 0.86; } }
   @container deck (min-width: 1500px) { #pile .cards { --k: 1.2; } }
 }
-@media (min-width: 1200px) {
-  #ask .ask-text { grid-template-columns: auto minmax(0, 1fr); }
-  #ask h1 { font-size: clamp(28px, 4.5dvh, 64px); font-weight: 800; }
+/* Below 1500 px the question goes above the answer, so that the answer keeps a good size. */
+@media (min-width: 1200px) and (max-width: 1499px) { #ask h1 span + span { display: inline-block; } }
+@media (min-width: 1500px) {
+  #ask { --h: clamp(28px, 4.5dvh, 64px); grid-template-columns: auto minmax(0, 1fr) auto; }
+  #ask h1 { grid-column: auto; font-size: var(--h); font-weight: 800; }
+  #ask .what { font-size: clamp(14px, calc((var(--w) - 7.7 * var(--h) - 12.6 * var(--b) - 2 * var(--g)) / 54.5), 30px); }
 }

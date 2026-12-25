@@ -47,8 +47,6 @@
    The first one is never wider than the margin. */
 #title .stack { --q: 0.42; position: relative; }
 #title .stack::before, #title .l3::after { font-size: calc(var(--u) * var(--q)); line-height: 1; position: absolute; }
-#title .stack::before { content: "\201C"; right: 100%; top: 0.04em; margin-right: 0.02em; font-size: min(var(--u) * var(--q), (var(--edge) - 2px) * 1.85); }
-#title .l3::after { content: "\201D"; margin-left: 0.04em; }
 @media (min-width: 600px) { #title .stack { --q: 0.505; } }
 
 /* forced colors give every print one color: show only the current one */
