@@ -23,8 +23,9 @@
 
   .stage { display: flex; align-items: center; column-gap: clamp(32px, 4.4vw, 100px); }
   #pile { flex: 1 1 0; height: 100%; }
-  #posts { --f: clamp(13px, 2.6dvh, 40px); flex: 0 0 auto; height: 100%; width: calc(17.6 * var(--f)); max-width: 47%; }
-  #posts .rows { --row: round(down, 100cqh / 11, 1px); font-size: min(0.68 * var(--row), var(--f), 5.6cqw); }
+  #posts { --f: clamp(13px, 2.6dvh, 40px); flex: 0 0 auto; height: 100%; width: calc(18.6 * var(--f)); max-width: 47%; }
+  #posts .rows { --row: round(down, 100cqh / 11, 1px); font-size: min(0.68 * var(--row), var(--f), 5.35cqw); }
+  #posts tbody tr { white-space: nowrap; }
 
   /* a sheet with no post is almost square here: the stamp goes to the free corner */
   #pile .slot:not([data-frame="ready"]) .stamp { left: 73%; top: 72%; font-size: min(15cqw, 18cqh); }
