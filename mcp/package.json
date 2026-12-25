@@ -1,11 +1,11 @@
 {
-  "name": "talked-out-of-it-mcp",
+  "name": "slop-or-real-mcp",
   "version": "0.1.0",
   "private": true,
   "description": "Read-only MCP server and CLI: measured gaps between a liquidity backtest and the chain.",
   "type": "module",
   "engines": { "node": ">=22.18" },
-  "bin": { "talked-out-of-it-mcp": "src/server.ts" },
+  "bin": { "slop-or-real-mcp": "src/server.ts" },
   "scripts": {
     "start": "node src/server.ts",
     "test": "node --test \"test/*.test.ts\"",

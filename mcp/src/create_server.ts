@@ -11,7 +11,7 @@ const INSTRUCTIONS = 'Read-only evidence from a closed DeFi research project, Ju
 let tools: Promise<Tool[]> | undefined;
 
 export async function createServer(): Promise<McpServer> {
-  const server = new McpServer({ name: 'talked-out-of-it', version: '0.1.0' }, { instructions: INSTRUCTIONS });
+  const server = new McpServer({ name: 'slop-or-real', version: '0.1.0' }, { instructions: INSTRUCTIONS });
   for (const tool of await (tools ??= Promise.all(TOOL_NAMES.map((name) => loadTool(name))))) {
     server.registerTool(tool.name, {
       title: tool.title, description: tool.description, inputSchema: tool.inputSchema,

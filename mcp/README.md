@@ -15,7 +15,7 @@ You need Node 22.18 or later. Run the command from the root of this repo.
 **Claude Code:**
 
 ```sh
-npm ci --prefix mcp && claude mcp add --scope user talked-out-of-it -- node "$PWD/mcp/src/server.ts"
+npm ci --prefix mcp && claude mcp add --scope user slop-or-real -- node "$PWD/mcp/src/server.ts"
 ```
 
 **Any other MCP client:** run `npm ci --prefix mcp`, then add this to the configuration of the client. Use the full path of your copy.
@@ -23,7 +23,7 @@ npm ci --prefix mcp && claude mcp add --scope user talked-out-of-it -- node "$PW
 ```json
 {
   "mcpServers": {
-    "talked-out-of-it": { "command": "node", "args": ["<full path of this repo>/mcp/src/server.ts"] }
+    "slop-or-real": { "command": "node", "args": ["<full path of this repo>/mcp/src/server.ts"] }
   }
 }
 ```
