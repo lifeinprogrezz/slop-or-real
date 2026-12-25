@@ -50,7 +50,7 @@ html:not(.js) #pile .slot:not(:last-child) :is(.ours, .stamp) { opacity: 0; }
   font-variant-numeric: tabular-nums lining-nums; transition: opacity var(--t-fade) linear; }
 #pile .spine.l { left: 0; }
 #pile .spine.r { right: 0; }
-.js #pile .slot.on .spine, html:not(.js) #pile .slot:last-child .spine { opacity: 0; }
+.js #pile .slot.on .spine, html:not(.js) #pile .slot:last-child .spine { opacity: 0; transition: none; }
 
 /* The stamp: big, in the middle, below the name line of the post. Letters in outline with a thin wash of ink,
    so the post stays readable through it on white text and on a dark video. */
