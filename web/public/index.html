@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Slop or real? Ask your agent.</title>
 <meta name="description" content="Eleven real posts say that an AI agent turned a little money into a lot. Ask your agent to check a post like these, or your own strategy idea. Free, read only, MIT.">
-<meta name="theme-color" content="#f6f8f4">
+<meta name="theme-color" content="#ffffff">
 <!-- The two addresses below are the public address of this page. The connect panel and llms.txt hold it too. Change them together. -->
 <meta property="og:url" content="https://slop-or-real.vercel.app/">
 <meta property="og:image" content="https://slop-or-real.vercel.app/og.png">
@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="pile.css">
 <link rel="stylesheet" href="table.css">
 <link rel="stylesheet" href="bottom.css">
+<link rel="stylesheet" href="wide.css">
 <script src="state.js" defer></script>
 <script src="title.js" defer></script>
 <script src="pile.js" defer></script>
@@ -74,20 +75,19 @@
             <thead><tr><th scope="col">Multiplied by</th><th scope="col">In</th><th scope="col" class="v">Views on X</th></tr></thead>
             <caption class="sr">The eleven posts: how many times the money, in what time, views on X</caption>
             <tbody>
-              <tr data-n="1"><th scope="row"><button type="button" class="pull" data-n="1" aria-label="112× the money, $100 to $11,206">112×</button></th><td class="t">20.5 hours</td><td class="v">103,497</td></tr>
-              <tr data-n="2"><th scope="row"><button type="button" class="pull" data-n="2" aria-label="17× the money, $300 to $5,150">17×</button></th><td class="t">one session</td><td class="v">327,230</td></tr>
-              <tr data-n="3"><th scope="row"><button type="button" class="pull" data-n="3" aria-label="21× the money, $250 to $5,184">21×</button></th><td class="t">14 hours</td><td class="v">39,991</td></tr>
-              <tr data-n="4"><th scope="row"><button type="button" class="pull" data-n="4" aria-label="33× the money, $120 to $3,958">33×</button></th><td class="t">one session</td><td class="v">263,886</td></tr>
-              <tr data-n="5"><th scope="row"><button type="button" class="pull" data-n="5" aria-label="62× the money, $50 to $3,103">62×</button></th><td class="t">8 hours</td><td class="v">649,410</td></tr>
-              <tr data-n="6"><th scope="row"><button type="button" class="pull" data-n="6" aria-label="61× the money, $64 to $3,917">61×</button></th><td class="t">one night</td><td class="v">301,711</td></tr>
-              <tr data-n="7"><th scope="row"><button type="button" class="pull" data-n="7" aria-label="25× the money, $250 to $6,340">25×</button></th><td class="t">one night</td><td class="v">78,517</td></tr>
-              <tr data-n="8"><th scope="row"><button type="button" class="pull" data-n="8" aria-label="42× the money, $100 to $4,173">42×</button></th><td class="t">11 hours</td><td class="v">11,798</td></tr>
-              <tr data-n="9"><th scope="row"><button type="button" class="pull" data-n="9" aria-label="33× the money, $150 to $4,928">33×</button></th><td class="t">one night</td><td class="v">81,004</td></tr>
-              <tr data-n="10"><th scope="row"><button type="button" class="pull" data-n="10" aria-label="1,171× the money, $80 to $93,684">1,171×</button></th><td class="t">12 hours</td><td class="v">12,367</td></tr>
-              <tr data-n="11"><th scope="row"><button type="button" class="pull" data-n="11" aria-label="23× the money, $250 to $5,849">23×</button></th><td class="t">not said</td><td class="v">28,669</td></tr>
+              <tr data-n="1"><th scope="row"><button type="button" class="pull" data-n="1" aria-label="112× the money, $100 to $11,206">112×</button></th><td class="t"><span class="w">in </span>20.5 hours<span class="c">,</span></td><td class="v">103,497<span class="w"> views</span></td></tr>
+              <tr data-n="2"><th scope="row"><button type="button" class="pull" data-n="2" aria-label="17× the money, $300 to $5,150">17×</button></th><td class="t"><span class="w">in </span>one session<span class="c">,</span></td><td class="v">327,230<span class="w"> views</span></td></tr>
+              <tr data-n="3"><th scope="row"><button type="button" class="pull" data-n="3" aria-label="21× the money, $250 to $5,184">21×</button></th><td class="t"><span class="w">in </span>14 hours<span class="c">,</span></td><td class="v">39,991<span class="w"> views</span></td></tr>
+              <tr data-n="4"><th scope="row"><button type="button" class="pull" data-n="4" aria-label="33× the money, $120 to $3,958">33×</button></th><td class="t"><span class="w">in </span>one session<span class="c">,</span></td><td class="v">263,886<span class="w"> views</span></td></tr>
+              <tr data-n="5"><th scope="row"><button type="button" class="pull" data-n="5" aria-label="62× the money, $50 to $3,103">62×</button></th><td class="t"><span class="w">in </span>8 hours<span class="c">,</span></td><td class="v">649,410<span class="w"> views</span></td></tr>
+              <tr data-n="6"><th scope="row"><button type="button" class="pull" data-n="6" aria-label="61× the money, $64 to $3,917">61×</button></th><td class="t"><span class="w">in </span>one night<span class="c">,</span></td><td class="v">301,711<span class="w"> views</span></td></tr>
+              <tr data-n="7"><th scope="row"><button type="button" class="pull" data-n="7" aria-label="25× the money, $250 to $6,340">25×</button></th><td class="t"><span class="w">in </span>one night<span class="c">,</span></td><td class="v">78,517<span class="w"> views</span></td></tr>
+              <tr data-n="8"><th scope="row"><button type="button" class="pull" data-n="8" aria-label="42× the money, $100 to $4,173">42×</button></th><td class="t"><span class="w">in </span>11 hours<span class="c">,</span></td><td class="v">11,798<span class="w"> views</span></td></tr>
+              <tr data-n="9"><th scope="row"><button type="button" class="pull" data-n="9" aria-label="33× the money, $150 to $4,928">33×</button></th><td class="t"><span class="w">in </span>one night<span class="c">,</span></td><td class="v">81,004<span class="w"> views</span></td></tr>
+              <tr data-n="10"><th scope="row"><button type="button" class="pull" data-n="10" aria-label="1,171× the money, $80 to $93,684">1,171×</button></th><td class="t"><span class="w">in </span>12 hours<span class="c">,</span></td><td class="v">12,367<span class="w"> views</span></td></tr>
+              <tr data-n="11"><th scope="row"><button type="button" class="pull" data-n="11" aria-label="23× the money, $250 to $5,849">23×</button></th><td class="t">time not said<span class="c">,</span></td><td class="v">28,669<span class="w"> views</span></td></tr>
             </tbody>
           </table>
-          <span class="bar" aria-hidden="true"></span>
         </div>
         <p class="now"></p>
       </section>

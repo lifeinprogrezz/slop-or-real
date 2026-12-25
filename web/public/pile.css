@@ -17,9 +17,9 @@
 #pile .slot:nth-child(4n) { --r: 0.8deg; }
 
 #pile .sheet { position: absolute; inset: 0; container-type: size; overflow: hidden; background: #fff;
-  border: 1px solid var(--ink); border-radius: 3px; box-shadow: var(--lift-1); rotate: var(--r);
+  box-shadow: var(--lift-1); rotate: var(--r);
   transition: rotate var(--t-lift) var(--ease-out), translate var(--t-lift) var(--ease-out), box-shadow var(--t-lift) var(--ease-out); pointer-events: none; }
-#pile .card { position: absolute; inset: 0; z-index: 1; border-radius: 3px; cursor: pointer; }
+#pile .card { position: absolute; inset: 0; z-index: 1; cursor: pointer; }
 #pile .slot.on .sheet { rotate: 0deg; translate: 0 -6px; box-shadow: var(--lift-2); }
 .js #pile .slot:not(.on) .sheet::after { content: ""; position: absolute; inset: 0; z-index: 4; background: rgb(0 0 0 / 0.045); }
 

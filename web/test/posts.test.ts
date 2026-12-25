@@ -18,7 +18,7 @@ test('the title, the sheet and the row of each post have the numbers of the data
   posts.forEach((p, k) => {
     const wins = Math.round((100 * p.wins) / p.trades), s = n0(p.start_usd), e = n0(p.end_usd), x = n0(p.end_usd / p.start_usd);
     assert.equal(prints[k]!.replace(/[“”]/g, '').replace(/\s+/g, ' ').trim(), `$ ${s} to $ ${e} ${p.trades} trades, ${wins} % wins by ${p.agent}`);
-    for (const part of [`aria-label="${x}× the money, $${s} to $${e}"`, `>${x}×<`, `>${p.period ?? 'not said'}<`, `>${n0(p.views)}<`]) {
+    for (const part of [`aria-label="${x}× the money, $${s} to $${e}"`, `>${x}×<`, p.period ? `</span>${p.period}<` : '>time not said<', `>${n0(p.views)}<`]) {
       assert.ok(rows[k]!.includes(part), `${p.id}: ${part}`);
     }
     for (const part of [`data-id="${p.id}"`, `href="${p.url}"`, `>${x}<i>×</i>`, `>${n0(p.views)} views<`, p.period ? `the money<br>in ${p.period}<` : 'the money<']) {

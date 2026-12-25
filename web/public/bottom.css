@@ -4,10 +4,10 @@
   justify-items: start;
 }
 #ask h1 {
-  font-size: 25px;
+  font-size: 26px;
   line-height: 1.04;
-  font-weight: 800;
-  letter-spacing: -0.028em;
+  font-weight: 900;
+  letter-spacing: -0.012em;
 }
 #ask h1 span { display: inline-block; }
 @media (max-width: 899px) {
@@ -23,7 +23,6 @@
   line-height: 1.2;
   font-weight: 700;
   text-decoration: none;
-  border-radius: 3px;
 }
 #ask .cta:hover { background: var(--ink-2); }
 
@@ -59,7 +58,7 @@
 }
 
 @media (min-width: 380px) and (min-height: 800px) {
-  #ask h1 { font-size: 27px; }
+  #ask h1 { font-size: 28px; }
 }
 
 @media (min-width: 900px) {
@@ -69,8 +68,15 @@
     column-gap: 48px;
   }
   #ask h1 { font-size: clamp(28px, 4.7dvh, 44px); }
-  #ask .what { max-width: 60em; margin-top: 0.5em; }
+  #ask .what { max-width: 37em; margin-top: 0.5em; }
   #ask .cta { font-size: 18px; }
+}
+/* Wide: the question stands on two lines, the answer beside it in a column that reads well (about 70 letters). */
+@media (min-width: 1200px) {
+  #ask .ask-text { display: grid; grid-template-columns: auto minmax(0, 35em); column-gap: clamp(40px, 4.5vw, 80px); align-items: center; }
+  #ask h1 { font-size: clamp(30px, 5.3dvh, 50px); line-height: 0.98; }
+  #ask h1 span + span { display: block; }
+  #ask .what { margin-top: 0; }
 }
 
 #connect {
@@ -84,18 +90,17 @@
   font-family: var(--face);
   font-size: 15px;
   line-height: 1.45;
-  border-radius: 6px;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2), 0 24px 60px -20px rgb(0 0 0 / 0.55);
+  box-shadow: 0 0 0 1px var(--ink), 3px 5px 6px rgb(15 20 25 / 0.35);
   overflow: auto;
 }
-#connect::backdrop { background: rgb(0 0 0 / 0.5); }
+#connect::backdrop { background: rgb(15 20 25 / 0.55); }
 #connect:target:not([open]) {
   display: block;
   position: fixed;
   inset: 0;
   z-index: 30;
   height: fit-content;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2), 0 0 0 100vmax rgb(0 0 0 / 0.5);
+  box-shadow: 0 0 0 1px var(--ink), 0 0 0 100vmax rgb(15 20 25 / 0.55);
 }
 #connect .sheet {
   position: static;
@@ -126,8 +131,8 @@
 #connect h2 {
   font-size: 22px;
   line-height: 1.2;
-  font-weight: 800;
-  letter-spacing: -0.015em;
+  font-weight: 900;
+  letter-spacing: -0.01em;
 }
 #connect .close { font-size: 14px; padding: 4px 2px; }
 
@@ -135,7 +140,6 @@
   display: flex;
   align-items: stretch;
   border: 1px solid var(--ink);
-  border-radius: 3px;
   background: #fff;
 }
 #connect .copyrow pre {
@@ -155,14 +159,13 @@
   padding: 0 12px;
   border: 0;
   border-left: 1px solid var(--ink);
-  border-radius: 0 2px 2px 0;
   background: var(--ink);
   color: var(--paper);
   font: 700 14px/1 var(--face);
   cursor: pointer;
 }
 #connect .copy:hover { background: var(--ink-2); }
-#connect .copy.done { background: var(--c); color: var(--ink); }
+#connect .copy.done { background: var(--paper); color: var(--ink); }
 #connect .how { margin: 16px 0 7px; font-size: 16px; }
 #connect .sheet-top + .how { margin-top: 0; }
 html:not(.js) #connect .copy { display: none; }
@@ -176,4 +179,3 @@ html:not(.js) #connect .copy { display: none; }
   #connect .sheet-top { margin-bottom: 6px; }
   #connect .sheet-foot { margin-top: 8px; }
 }
-@media (min-width: 900px) and (max-width: 1599px) { #ask .what { max-width: 54em; } }

@@ -1,0 +1,35 @@
+/* Wide windows: every level runs from the left margin to the right one.
+   Title: what went in stands left, what came out stands right. Stage: the list takes the width of its lines, the pile takes the rest.
+   Question: the answer fills the space up to the button. */
+
+@media (min-width: 900px) {
+  #title .stack { --u: min(11.7cqw, 21dvh); --q: 0.55; }
+  #title .print { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  #title .l1 { grid-column: 1 / -1; display: flex; justify-content: space-between; }
+  #title .l2, #title .l3 { display: block; font-size: calc(var(--u) * 0.55); }
+  #title .l2 { width: auto; margin-top: 0.14em; }
+  #title .l3 { margin-top: 0.14em; text-align: right; }
+  #title .l3 .by { text-align: left; }
+  #title .l3::after { font-size: min(var(--u) * var(--q), (var(--edge) - 2px) * 1.85); }
+
+  main { grid-template-columns: minmax(0, 1fr); }
+
+  .stage { display: flex; align-items: center; column-gap: clamp(32px, 3.6vw, 80px); }
+  #pile { flex: 1 1 0; height: 100%; }
+  /* eleven rows; the longest line, in bold, is 18 letters-heights wide */
+  #posts { flex: 0 0 auto; height: 100%; aspect-ratio: 1.12; max-width: 47%; min-width: 0; }
+  #posts .rows { --row: round(down, 100cqh / 11, 1px); font-size: min(0.68 * var(--row), 5.5cqw); }
+
+  /* a sheet with no post is almost square here: the stamp goes to the free corner */
+  #pile .slot:not([data-frame="ready"]) .stamp { left: 73%; top: 72%; font-size: min(15cqw, 18cqh); }
+
+  #ask .what { max-width: none; font-size: clamp(15px, min(1.28vw, 2.6dvh), 32px); }
+  #ask .cta { font-size: clamp(17px, 1.15vw, 28px); padding: 0.8em 1.4em 0.85em; }
+  @container deck (min-width: 760px) { #pile .cards { --k: 0.76; } }
+  @container deck (min-width: 1000px) { #pile .cards { --k: 0.86; } }
+  @container deck (min-width: 1500px) { #pile .cards { --k: 1.2; } }
+}
+@media (min-width: 1200px) {
+  #ask .ask-text { grid-template-columns: auto minmax(0, 1fr); }
+  #ask h1 { font-size: clamp(30px, 5.3dvh, 72px); }
+}

@@ -7,10 +7,10 @@
   document.addEventListener('slop:change', ({ detail: { index } }) => {
     pulls.forEach((b, k) => { b.tabIndex = k === index ? 0 : -1; if (k === index) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     trs.forEach((tr, k) => tr.classList.toggle('on', k === index));
-    // Phone: one line with the numbers of the current post, under the chart.
-    const tr = trs[index], time = cell(tr, '.t');
+    // Phone: the line of the current post, under the eleven marks.
+    const tr = trs[index];
     const b = document.createElement('b'); b.textContent = pulls[index].textContent;
-    now.replaceChildren(b, ...[time === 'not said' ? 'time not said' : `in ${time}`, `${cell(tr, '.v')} views`].map((t) => { const s = document.createElement('span'); s.textContent = t; return s; }));
+    now.replaceChildren(b, ` ${cell(tr, '.t')} ${cell(tr, '.v')}`);
   });
   const rows = box.querySelector('.rows');
   rows.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') Slop.hold('table'); });

@@ -1,24 +1,26 @@
 /* Landing v2, shared part: the font, the tokens, the page grid. Each zone has its own file: title, pile, table, bottom.
-   Color means one of two things: the ink of an old claim (title only) or our stamp. */
+   Three inks. --ink is the text color of an X post, so the page and the posts share one black. --dry is the same ink
+   after it dried: a claim that is not on stage (title ghosts, the other ten lines of the list). --mark is our stamp. */
 
 @font-face { font-family: "Franklin"; src: url("fonts/franklin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
 
 :root {
-  --paper: #f6f8f4; --ink: #0c2f25; --ink-2: #1c4a3c; --soft: #48605a; --hair: #cfd9d1;
-  --c: #6fbf9b; --m: #97c9a6; --y: #bccd8c;
-  --mark: #c8341c; --heavy: 800;
+  --paper: #fff; --ink: #0f1419; --ink-2: #333c45; --soft: #5d6873; --hair: #84909b;
+  --dry: #8d98a3;
+  --mark: #c8341c; --heavy: 900;
   --face: "Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --edge: 16px; --gap: 8px;
   --body: 14.5px; --small: 12.5px;
-  --t-swap: 360ms; --t-land: 220ms; --t-step: 45ms; --t-dry: 3000ms;
+  --t-swap: 360ms; --t-land: 220ms; --t-step: 45ms; --t-dry: 900ms;
   --t-lift: 320ms; --t-bar: 240ms; --t-hit: 140ms; --t-hit-wait: 440ms; --t-frame: 240ms; --t-fade: 120ms;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-slide: cubic-bezier(0.3, 0, 0.1, 1);
   --ease-hit: cubic-bezier(0.5, 0, 0.9, 0.4);
   --ease-dry: cubic-bezier(0.1, 0.8, 0.3, 1);
-  --lift-1: 0 1px 1px rgb(0 0 0 / 0.35), 0 8px 16px -10px rgb(0 0 0 / 0.5);
-  --lift-2: 0 2px 2px rgb(0 0 0 / 0.4), 0 24px 36px -16px rgb(0 0 0 / 0.6);
+  /* a sheet of paper: its edge, and a short shadow where it lies on the sheet below. Light from the upper left. */
+  --lift-1: 0 0 0 1px rgb(15 20 25 / 0.42), 1px 2px 2px rgb(15 20 25 / 0.14);
+  --lift-2: 0 0 0 1px rgb(15 20 25 / 0.75), 2px 3px 3px rgb(15 20 25 / 0.2), 5px 9px 8px -2px rgb(15 20 25 / 0.3);
 }
 
 /* shared maps: the place of an element (--p) and the current post (--i), both from 0 */
@@ -36,7 +38,7 @@ ol { padding: 0; list-style: none; }
 body { background: var(--paper); color: var(--ink); font-family: var(--face); font-size: var(--body); line-height: 1.36; }
 a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
 .page { height: 100dvh; min-height: 700px; display: grid; grid-template-rows: minmax(0, 1fr) auto; row-gap: 6px; padding: 10px var(--edge) 8px; }

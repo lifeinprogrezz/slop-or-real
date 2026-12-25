@@ -1,19 +1,20 @@
 #title { container-type: inline-size; }
-#title .stack { --u: min(22cqw, 9.9dvh); display: grid; isolation: isolate; font-weight: var(--heavy); letter-spacing: -0.035em; font-variant-numeric: tabular-nums lining-nums; user-select: none; }
-#title .print { grid-area: 1 / 1; white-space: nowrap; mix-blend-mode: multiply; color: var(--c); }
-#title .print:nth-child(3n + 2) { color: var(--m); translate: 0.35cqw 0.12cqw; }
-#title .print:nth-child(3n) { color: var(--y); translate: -0.2cqw 0.3cqw; }
+#title .stack { --u: min(22cqw, 9.9dvh); display: grid; isolation: isolate; font-weight: var(--heavy); letter-spacing: -0.03em; user-select: none; }
+#title .print { grid-area: 1 / 1; white-space: nowrap; mix-blend-mode: multiply; color: var(--dry); }
+#title .print:nth-child(3n + 2) { translate: 0.35cqw 0.12cqw; }
+#title .print:nth-child(3n) { translate: -0.2cqw 0.3cqw; }
 #title .print i { font-style: normal; display: inline-block; white-space: pre; }
 #title .l1 { font-size: var(--u); line-height: 0.86; }
 #title .l1 > span { display: block; }
-#title .l1 .s { width: 2.16em; }
+#title .l1 .s { width: 2.2em; }
 #title .l1 .to { padding-left: 0.1em; }
-#title .l2, #title .l3 { font-size: calc(var(--u) * 0.42); line-height: 1.02; }
+/* the money is loud, what stands behind it is said in a plain voice */
+#title .l2, #title .l3 { font-size: calc(var(--u) * 0.42); line-height: 1.02; font-weight: 400; letter-spacing: -0.02em; }
 #title .l2 { margin-top: 0.24em; }
-#title .l2 .n { width: 2.16em; }
-#title .l2 .w { width: 1.33em; }
-#title .l2 .t { width: 3.68em; }
-#title .l3 .by { width: 1.36em; }
+#title .l2 .n { width: 1.93em; }
+#title .l2 .w { width: 1.33em; text-align: right; }
+#title .l2 .t { width: 3.3em; }
+#title .l3 .by { width: 1.27em; }
 #title .s { --slot: 0; }
 #title .e { --slot: 1; }
 #title .n { --slot: 2; }
@@ -22,8 +23,8 @@
 
 .js #title .print { opacity: 0; }
 .js #title .print[data-age] { transition: opacity var(--t-dry) var(--ease-dry), color var(--t-swap) var(--ease-out), translate var(--t-swap) var(--ease-out); }
-.js #title .print[data-age="1"] { opacity: 0.46; }
-.js #title .print[data-age="2"] { opacity: 0.2; }
+.js #title .print[data-age="1"] { opacity: 0.15; }
+.js #title .print[data-age="2"] { opacity: 0.06; }
 .js #title .print[data-age="3"] { opacity: 0; }
 .js #title .print.on { opacity: 1; color: var(--ink); translate: none; transition: none; }
 .js #title.live .print.on .v { animation: title-land var(--t-land) var(--ease-out) backwards; animation-delay: calc(var(--slot) * var(--t-step)); }
@@ -37,7 +38,7 @@
   #title .stack { --u: min(11.4cqw, 17.6dvh); }
   #title .l1 > span { display: inline-block; }
   #title .l2, #title .l3 { display: inline-block; font-size: calc(var(--u) * 0.505); }
-  #title .l2 { width: 10.82em; }
+  #title .l2 { width: 9.9em; }
 }
 
 /* quotation marks: the title is what the post says, not what we say. They hang in the page margin, so no size is lost.
