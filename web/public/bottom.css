@@ -56,7 +56,7 @@
 }
 
 #connect {
-  width: min(33rem, calc(100vw - 20px));
+  width: min(40.5rem, calc(100vw - 20px));
   max-height: calc(100dvh - 20px);
   margin: auto;
   padding: 0;
@@ -95,7 +95,7 @@
 #connect .sheet-top {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 1em;
   margin-bottom: 10px;
   position: sticky;
@@ -110,7 +110,9 @@
   font-weight: 900;
   letter-spacing: -0.01em;
 }
-#connect .close { font-size: 14px; padding: 4px 2px; }
+#connect .close { flex: none; margin: -10px -12px -10px 0; padding: 12px; color: var(--ink); }
+#connect .close:hover { color: var(--soft); }
+#connect .close svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; }
 
 #connect .copyrow {
   display: flex;
@@ -145,12 +147,15 @@
 #connect .how { margin: 16px 0 7px; font-size: 16px; }
 #connect .sheet-top + .how { margin-top: 0; }
 html:not(.js) #connect .copy { display: none; }
-#connect .sheet-foot { margin-top: 12px; font-size: 13px; color: var(--soft); }
+#connect .app { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
+#connect .app code { font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere; }
+/* The second way is quiet: a word to press, not a second black button. */
+#connect .app .copy { min-width: 4em; padding: 6px 4px; border: 0; background: none; color: var(--ink); text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+#connect .app .copy.done { text-decoration: none; }
 
 #connect:focus-visible { outline: none; }
 @media (max-width: 420px) {
   #connect { max-height: calc(100dvh - 8px); }
   #connect .sheet { padding: 12px 14px 10px; }
   #connect .sheet-top { margin-bottom: 6px; }
-  #connect .sheet-foot { margin-top: 8px; }
 }

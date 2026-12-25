@@ -113,16 +113,16 @@
   <div class="sheet">
     <div class="sheet-top">
       <h2 id="connect-title">Connect your agent</h2>
-      <a class="close" id="close-connect" href="#">Close</a>
+      <a class="close" id="close-connect" href="#" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></a>
     </div>
 
-    <p class="how" id="how-agent">Paste this to your agent. It does the rest.</p>
-    <div class="copyrow"><pre><code>Connect yourself to this MCP server: https://slop-or-real.vercel.app/mcp (HTTP, no login). The steps are in https://slop-or-real.vercel.app/llms.txt</code></pre><button type="button" class="copy" autofocus aria-describedby="how-agent">Copy</button></div>
+    <p class="how" id="how-agent">Paste this to your agent:</p>
+    <div class="copyrow"><pre><code>Connect to this MCP server: https://slop-or-real.vercel.app/mcp
+Steps: https://slop-or-real.vercel.app/llms.txt</code></pre><button type="button" class="copy" autofocus aria-describedby="how-agent">Copy</button></div>
 
-    <p class="how" id="how-app">In the Claude or ChatGPT app, add this address as a custom connector.</p>
-    <div class="copyrow"><pre><code>https://slop-or-real.vercel.app/mcp</code></pre><button type="button" class="copy" aria-describedby="how-app">Copy</button></div>
+    <!-- "https://" is not shown, but it is copied: the apps ask for the full address. -->
+    <p class="app"><span id="how-app">Claude or ChatGPT app? Add <code><span class="sr">https://</span>slop-or-real.vercel.app/mcp</code> as a connector.</span> <button type="button" class="copy" aria-describedby="how-app">Copy</button></p>
 
-    <p class="sheet-foot">Free, no login, no keys. Not financial advice.</p>
     <p class="sr" id="copy-status" role="status"></p>
   </div>
 </dialog>
