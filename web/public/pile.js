@@ -4,11 +4,12 @@
   const pile = document.getElementById('pile'), slots = [...pile.querySelectorAll('.slot')], cards = slots.map((s) => s.querySelector('.card'));
   const deck = pile.querySelector('.deck');
 
-  // The posts. A frame is asked for the post in front and the two after it, one at a time: all eleven cost about 21 MB.
+  // The posts. A frame is asked for the post in front and the next one, one at a time. X fetches about 1 MB of video for each,
+  // played or not, so a visitor pays only for the posts that they stay for. Data saver or a 2G line: our numbers, no posts.
   const SRC = (id) => `https://platform.twitter.com/embed/Tweet.html?id=${id}&theme=light&dnt=true&hideThread=true&lang=en`;
-  const WAIT = 10000, AHEAD = 2;
+  const WAIT = 10000, AHEAD = 1, line = navigator.connection;
   const frames = new Map();                     // contentWindow -> slot
-  let busy = null, timer = 0, dead = false;
+  let busy = null, timer = 0, dead = Boolean(line?.saveData || /2g/.test(line?.effectiveType));
   const ask = () => {
     if (busy || dead) return;
     const slot = Array.from({ length: AHEAD + 1 }, (_, k) => slots[(Slop.index + k) % slots.length]).find((s) => !s.dataset.frame);
