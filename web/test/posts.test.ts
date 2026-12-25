@@ -32,7 +32,8 @@ test('the checker gives the verdict of the data file, and the page names no auth
     assert.equal(checkClaim(p.check).verdict, p.verdict, p.id);
     assert.match(p.url, /^https:\/\/x\.com\/i\/status\/\d+$/);
   }
-  assert.doesNotMatch(html, /x\.com\/(?!i\/status\/|en\/privacy)/);
+  // No author of a post is named. The one profile on the page is that of its maker.
+  assert.doesNotMatch(html, /x\.com\/(?!i\/status\/|en\/privacy|lifeinprogrezz\")/);
 });
 
 test('the page itself holds no frame and no address of X: the script adds the posts one by one', () => {

@@ -26,12 +26,13 @@
 }
 #ask .cta:hover { background: var(--ink-2); }
 
-.foot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: var(--small);
-}
+.foot { display: flex; justify-content: flex-end; }
+/* The link is larger than its logo, for a finger. The last logo ends at the margin of the page. */
+.foot .mark { --logo: 20px; --pad: 10px; display: block; padding: var(--pad); color: var(--ink); }
+.foot .mark:last-child { margin-right: calc(-1 * var(--pad)); }
+.foot .mark:hover { color: var(--soft); }
+.foot svg { display: block; width: var(--logo); height: var(--logo); fill: currentColor; }
+#x-link svg { scale: 0.9; }
 @media (min-width: 380px) and (min-height: 800px) {
   #ask h1 { font-size: 28px; }
 }
@@ -147,7 +148,6 @@ html:not(.js) #connect .copy { display: none; }
 #connect .sheet-foot { margin-top: 12px; font-size: 13px; color: var(--soft); }
 
 #connect:focus-visible { outline: none; }
-.foot .repo { margin-left: auto; }
 @media (max-width: 420px) {
   #connect { max-height: calc(100dvh - 8px); }
   #connect .sheet { padding: 12px 14px 10px; }
