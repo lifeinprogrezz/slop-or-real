@@ -1,61 +1,244 @@
-/* Landing v2, shared part: the font, the tokens, the page grid. Each zone has its own file: title, pile, table, bottom.
-   Three inks. --ink is the text color of an X post, so the page and the posts share one black. --dry is the same ink
-   after it dried: a claim that is not on stage (title ghosts, the other ten lines of the list). --mark is our stamp. */
-
-@font-face { font-family: "Franklin"; src: url("fonts/franklin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+/* Slop or real?  One ground, one light from the upper left, one object. Lines: A = left margin, B = 55 %, C = right margin. */
+@font-face { font-family: "Special Gothic"; src: url(fonts/special-gothic.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 
 :root {
-  --paper: #fff; --ink: #0f1419; --ink-2: #333c45; --soft: #5d6873; --hair: #84909b;
-  --dry: #8d98a3;
-  --mark: #c8341c; --heavy: 900;
-  --face: "Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --edge: 16px; --gap: 8px;
-  --body: 14.5px; --small: 12.5px;
-  --t-swap: 360ms; --t-land: 220ms; --t-step: 45ms; --t-dry: 900ms;
-  --t-lift: 320ms; --t-bar: 120ms; --t-hit: 140ms; --t-hit-wait: 440ms; --t-frame: 240ms; --t-fade: 120ms;
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --ease-slide: cubic-bezier(0.3, 0, 0.1, 1);
-  --ease-hit: cubic-bezier(0.5, 0, 0.9, 0.4);
-  --ease-dry: cubic-bezier(0.1, 0.8, 0.3, 1);
-  /* a sheet of paper: its edge, and a short shadow where it lies on the sheet below. Light from the upper left. */
-  --lift-1: 0 0 0 1px rgb(15 20 25 / 0.42), 1px 2px 2px rgb(15 20 25 / 0.14);
-  --lift-2: 0 0 0 1px rgb(15 20 25 / 0.75), 2px 3px 3px rgb(15 20 25 / 0.2), 5px 9px 8px -2px rgb(15 20 25 / 0.3);
+  --ground: #ebebeb; --ink: #1d2023; --quiet: #5b6067; --paper: #fff; --red: #ee3f2a;
+  --h: max(100svh, 560px);
+  --u: min(1vw, .016 * var(--h));                      /* one unit for type and margins: 14.4 px at 1440x900 */
+  --m: clamp(28px, 2.8 * var(--u), 80px);              /* the one margin: 40 */
+  --text: clamp(16px, 1.25 * var(--u), 28px);          /* 18 */
+  --read: clamp(18px, 1.53 * var(--u), 34px);          /* 22 */
+  --claim: clamp(30px, 2.8 * var(--u), 64px);          /* 40 */
+  --ch: clamp(380px, max(.72 * var(--h) - 48px, .56 * var(--h) + 96px), 800px);   /* the card. A low window gives it more of its height */
+  --cw: min(550px, .79 * var(--ch));                   /* 550: the widest X frame. .79: the play button of the longest post stays whole */
+  --top: calc((var(--h) - var(--ch)) * .36);
+  --r: calc(100cqw * 12 / 550);                        /* inside a card: the corner of the X frame */
+  --b: .55;                                            /* where line B stands in the content */
+  --column: calc((100cqw - 2 * var(--m)) * (1 - var(--b)));
+  --tick: calc(1.9 * var(--u)); --hair: 1px;
+  --push: calc(3 * var(--read));                       /* the height of the button */
+  --edge: calc(18px * var(--k, 1) - 1px);              /* inside a card: from the sheet to the picture of the post */
+  --soft: cubic-bezier(.2, .7, .2, 1);
+  --corner: 10px;                                      /* button, field, dialog */
+  --near:
+    .5px .6px 1px rgb(27 28 34 / .16), 1.6px 2px 2.6px -.4px rgb(27 28 34 / .12),
+    4px 5px 7px -1px rgb(27 28 34 / .08);
+  --far:
+    9px 12px 14px -2px rgb(27 28 34 / .09), 20px 26px 30px -4px rgb(27 28 34 / .10),
+    42px 54px 64px -8px rgb(27 28 34 / .13);
+}
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--ground); color: var(--ink); -webkit-text-size-adjust: 100%; scrollbar-color: #b9bbbe var(--ground); }
+body { font: 400 var(--text)/1.22 "Special Gothic", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ol { list-style: none; }
+svg { fill: currentColor; }
+::selection { background: var(--ink); color: var(--ground); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+main { container-type: inline-size; position: relative; }
+
+/* Picture 1 */
+.index, .head { opacity: var(--foot, 1); }
+.away :is(.index, .head) { pointer-events: none; }     /* still there for the Tab key, which brings the picture back */
+.stage { position: relative; height: var(--h); overflow: clip; touch-action: pan-y pinch-zoom; }
+.head { position: absolute; z-index: 20; inset: var(--m) var(--m) auto; }
+.head, .foot-line { display: flex; justify-content: space-between; align-items: center; height: 1.12em; line-height: 1.12em; }
+.name, .early { translate: -.04em -.02em; }
+.early { position: relative; margin-right: -.06em; transition: color .2s; }
+.links { display: flex; gap: 26px; }
+.links a { position: relative; display: block; transition: color .2s; }
+.links a::before, .early::before { content: ""; position: absolute; inset: -13px; }        /* 44 px and more to hit */
+.links a:hover, .early:hover { color: var(--quiet); }
+.links svg { display: block; width: 1.12em; height: 1.12em; }
+.links a + a svg { width: 1em; height: 1em; margin: .06em 0; }
+
+.deck { position: absolute; top: var(--top); left: calc(50% - var(--cw) / 2); width: var(--cw); height: var(--ch); }
+.slot { position: absolute; inset: 0; container-type: size; visibility: hidden; user-select: none; -webkit-user-select: none; }
+.slot:first-child { visibility: visible; }
+.body, .far, .near, .paper, .shade, .veil, .card { position: absolute; inset: 0; border-radius: var(--r); }
+.card { z-index: 5; }
+.drag * { cursor: grabbing !important; }
+.far { box-shadow: var(--far); background: rgb(27 28 34 / .24); will-change: opacity, transform; }       /* filled: the shadow moves away from the sheet when the sheet rises */
+.near { box-shadow: var(--near); }
+.paper { background: var(--paper); overflow: hidden; }
+/* The lit edge and the dark edge of the sheet. They stand above the frame of X. */
+.paper::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset .5px .5px 0 #fff, inset -.5px -.5px 0 rgb(27 28 34 / .14), inset 0 0 0 .5px rgb(27 28 34 / .04); }
+/* The post stops before the foot of the sheet. Its picture gets the same margin and the same corners below as above.
+   On the right the cut goes .6 px into the picture: the video of X has a black ground, and its edge must not show beside a white picture. On the left it stays 1.5 px away: the letters of the post start there. */
+.window { position: absolute; z-index: 1; inset: 0; clip-path: inset(0 calc(var(--edge) + .6px) var(--end, var(--edge)) calc(var(--edge) - 1.5px) round 0 0 2.4cqw 2.4cqw); }
+.frame { position: absolute; top: -1px; left: -1px; width: var(--frame, 550px); border: 0; transform-origin: 0 0; transform: scale(var(--k, 1)); pointer-events: none; background: #fff; opacity: 0; transition: opacity .4s .15s linear; }
+[data-shown] .frame { opacity: 1; }
+/* The shade of the stamp on the way down: over the white of the text as well as over the picture. */
+.shade { z-index: 2; opacity: 0; inset: 16% 2% 4%; border-radius: 12cqw; background: rgb(27 28 34 / .22); filter: blur(7cqw); }
+/* A post at the side is paper: a little lighter than the ground, and with no color of its own (stage.js takes it out of .window). */
+.veil { z-index: 4; background: rgb(240 240 240 / .88); opacity: 0; transition: background-color .3s; will-change: opacity; }
+.slot:not(.front):has(.card:hover) .veil { background-color: rgb(240 240 240 / .76); }
+
+/* Our own numbers: when a post is slow, and everywhere when X is blocked. The first post finds a white sheet and has time. */
+.ours { position: absolute; inset: 0; padding: 8cqw 7cqw 5.6cqw; display: flex; flex-direction: column; justify-content: space-between; opacity: 0; transition: opacity .15s linear; font-variant-numeric: tabular-nums; }
+[data-slow] .ours, .begun .front .ours, [data-x="off"] .ours, [data-frame="failed"] .ours { opacity: 1; transition-duration: .3s; }
+.begun .front .ours { transition-delay: .7s; }                       /* most posts are faster than this */
+.deck [data-shown] .ours { opacity: 0; transition: opacity .15s linear; }
+.said { display: none; }
+.ours .x { font-size: 38cqw; line-height: .74; letter-spacing: -.045em; margin-left: -.03em; font-variant-numeric: normal; }
+.ours .x[data-long] { font-size: 30cqw; line-height: .9; }
+.ours .foot { font-size: 4.9cqw; line-height: 1.24; }
+
+/* The stamp. .ink is lifted by the scroll, .stamp falls. Each post has its own hit: angle, height and one of two prints.
+   On our numbers it stands between them. On a post it takes the free part of the picture: its right bar ends before the label
+   "Watch on X", its lower bar above the play button. --w, --x and --play come from stage.js, because they depend on the X frame. */
+.ink { position: absolute; z-index: 3; left: 50cqw; top: 59%; width: 82cqw; aspect-ratio: 1000 / 480; translate: -50% -50%; pointer-events: none; opacity: 0; }
+[data-ink="post"] .ink { left: calc(var(--x) * 1cqw); width: calc(var(--w) * 1cqw); top: min(var(--play) - 22.6cqw - var(--dy, 0cqw), 100cqh - var(--w) * .315cqw - var(--end)); }
+.stamp { position: absolute; inset: 0; background: var(--red); opacity: .95; transform: rotate(var(--tilt)); -webkit-mask: var(--print) 0 0 / 100% 100%; mask: var(--print) 0 0 / 100% 100%; }
+.slot { --tilt: -8deg; --print: url(stamp.png); }
+.slot:nth-child(2n) { --print: url(stamp-2.png); }
+.slot:nth-child(2) { --tilt: -5.5deg; --dy: 1cqw; }
+.slot:nth-child(3) { --tilt: -10deg; }
+.slot:nth-child(4) { --tilt: -7deg; --dy: 2cqw; }
+.slot:nth-child(5) { --tilt: -9.5deg; }
+.slot:nth-child(6) { --tilt: -6deg; --dy: 1.5cqw; }
+.slot:nth-child(7) { --tilt: -10.5deg; }
+.slot:nth-child(8) { --tilt: -7.5deg; --dy: 1cqw; }
+.slot:nth-child(9) { --tilt: -5deg; --dy: 2cqw; }
+.slot:nth-child(10) { --tilt: -9deg; }
+.slot:nth-child(11) { --tilt: -6.5deg; --dy: 1.5cqw; }
+
+/* The foot of picture 1: the claim on A, the index from B to C. Two rows share their lines: money and numbers, trades and the foot of the marks.
+   .145em is the place of the baseline in a line of height 1 (from the font), and .035em the last half pixel. */
+.claims { opacity: var(--said, 1); position: absolute; left: var(--m); bottom: var(--m); display: grid; font-variant-numeric: tabular-nums; }
+.claim { grid-area: 1 / 1; opacity: 0; transition: opacity .1s linear; }
+.told :is(.claim, .fact) { transition: none; }         /* a person chose: the answer is there at once */
+.claim:first-child, .fact:first-child { opacity: 1; }
+.claim span { display: block; white-space: nowrap; }
+.money { font-size: var(--claim); line-height: 1; letter-spacing: -.02em; margin-left: -.03em; }
+.how { color: var(--quiet); line-height: 1; margin: calc(var(--tick) - .175em - .145 * var(--claim)) 0 -.18em; }
+.index { position: absolute; right: var(--m); bottom: var(--m); width: var(--column); }
+.facts { display: grid; justify-items: start; font-variant-numeric: tabular-nums; margin-bottom: .5em; }
+.fact { grid-area: 1 / 1; line-height: 1; white-space: nowrap; opacity: 0; transition: opacity .1s linear; }
+.ticks { display: flex; justify-content: space-between; height: var(--tick); touch-action: pan-y pinch-zoom; }
+/* One tick is a hair of ink. The button around it is as wide as the step and reaches over and under the line. */
+.tick { position: relative; width: var(--hair); height: 100%; }
+.tick::before { content: ""; position: absolute; inset: -14px calc(var(--column) / -20); }
+.tick i { position: absolute; inset: 0; background: currentColor; transform-origin: 50% 100%; transform: scaleY(.5); opacity: .7; }
+.tick i::after { content: ""; position: absolute; inset: 0 -1px; background: currentColor; opacity: var(--on, 0); }
+.tick:first-child i { transform: none; opacity: 1; }
+.tick:focus-visible { outline-width: 1.5px; outline-offset: 5px; }
+
+/* Picture 2, flat: the question on A, the answer on B. */
+.ask { position: relative; padding: clamp(96px, 20svh, 192px) var(--m) var(--m); }
+.column { display: grid; grid-template-columns: calc(var(--b) * 100%) 1fr; }
+h1 { font-weight: 400; font-size: calc(var(--column) / 5.87); line-height: .98; letter-spacing: -.035em; margin-left: -.03em; }
+h1 span { display: block; white-space: nowrap; }
+.what { font-size: var(--read); line-height: 1.42; text-wrap: pretty; }
+/* The button is ink on the ground. Only the post has a body. */
+.cta { display: inline-block; margin-top: 1.45em; padding: 0 1.5em; background: var(--ink); color: #fff; font-size: var(--read); line-height: var(--push); border-radius: var(--corner); transition: background-color .2s; }
+.cta:hover, .copy:hover { background: #33383d; }
+.cta:active { transform: translateY(1px); }
+/* The last line: the two logos end on C, in the middle of the button. */
+.foot-line { position: absolute; right: var(--m); bottom: calc(var(--below, var(--m)) + var(--push) / 2 - .56em); }
+
+/* Without stage.js (it did not load, or an old browser stopped at it): one post, our numbers on it, and the question below. */
+@media (scripting: enabled) { :root:not(.on) .ours { animation: there .3s 4s forwards; } }
+@keyframes there { to { opacity: 1; } }
+
+/* Picture 2 with the passage: the stage stays, the question comes over it. stage.js reads "sticky" and moves the card. */
+@media (min-height: 560px) {
+  .on .stage { position: sticky; top: 0; }
+  .on .ask { --below: (100svh - var(--ch)) / 2; z-index: 30; height: 100svh; padding-block: 0; pointer-events: none; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding-left: calc(100cqw - var(--m) - var(--column)); }
+  .on .column { height: var(--ch); display: flex; flex-direction: column; justify-content: space-between; }
+  .on :is(.column > *, .foot-line) { pointer-events: auto; }
+  .on h1 { margin-top: -.116em; }
+  .on .what { text-wrap: balance; }
 }
 
-/* shared maps: the place of an element (--p) and the current post (--i), both from 0 */
-[data-n="1"] { --p: 0 } [data-n="2"] { --p: 1 } [data-n="3"] { --p: 2 } [data-n="4"] { --p: 3 }
-[data-n="5"] { --p: 4 } [data-n="6"] { --p: 5 } [data-n="7"] { --p: 6 } [data-n="8"] { --p: 7 }
-[data-n="9"] { --p: 8 } [data-n="10"] { --p: 9 } [data-n="11"] { --p: 10 }
-[data-post="1"] { --i: 0 } [data-post="2"] { --i: 1 } [data-post="3"] { --i: 2 } [data-post="4"] { --i: 3 }
-[data-post="5"] { --i: 4 } [data-post="6"] { --i: 5 } [data-post="7"] { --i: 6 } [data-post="8"] { --i: 7 }
-[data-post="9"] { --i: 8 } [data-post="10"] { --i: 9 } [data-post="11"] { --i: 10 }
+/* Upright: tablet and phone. At the end the whole post stands small on line A, over the question. */
+@media (max-aspect-ratio: 1/1), (max-width: 699px) {
+  :root { --m: 20px; --text: 16px; --read: 18px; --claim: 32px; --b: 0; --tick: 26px; --top: 68px; --push: 56px; --cw: min(100cqw - 2 * var(--m), 550px, var(--h) - 240px); --ch: min(1.52 * var(--cw), var(--h) - 256px); }
+  .claims { bottom: calc(var(--m) + 76px); }
+  .how { margin: .5em 0 -.22em; }
+  .tick::before { inset-block: -20px -18px; }
+  .ask, .on .ask { --below: var(--m); display: block; height: auto; padding: 40px var(--m) var(--m); }
+  .column, .on .column { display: block; height: auto; }
+  h1 { font-size: min(calc(var(--column) / 5.87), 132px); }
+  .what, .on .what { margin-top: 20px; max-width: 34em; line-height: 1.4; text-wrap: pretty; }
+  .cta { font-size: 19px; margin-top: 26px; }
+}
+@media (max-aspect-ratio: 1/1) and (min-width: 700px) {
+  :root { --m: 32px; --text: 18px; --read: 22px; --claim: 40px; --top: 100px; --push: 64px; --ch: min(1.45 * var(--cw), var(--h) - 280px); }
+  .claims { bottom: var(--m); }
+  .how { margin: calc(var(--tick) - .175em - .145 * var(--claim)) 0 -.18em; }
+  :root { --index: min(440px, 100cqw - 2 * var(--m) - 316px); }          /* 44 px for each mark */
+  .index { width: var(--index); }
+  .tick::before { inset-inline: calc(var(--index) / -20); }
+  .what, .on .what { margin-top: 32px; }
+  .cta { font-size: 22px; margin-top: 36px; }
+}
+@media (min-width: 1800px) and (min-resolution: 1.5dppx) { :root { --hair: 1.5px; } }
+@media (min-width: 2400px) { :root { --hair: 2px; } }
 
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body, h1, h2, p, ol, figure, pre { margin: 0; }
-ol { padding: 0; list-style: none; }
-body { background: var(--paper); color: var(--ink); font-family: var(--face); font-size: var(--body); line-height: 1.36; }
-a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-button { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
-.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-
-.page { height: 100dvh; min-height: 700px; display: grid; grid-template-rows: minmax(0, 1fr) auto; row-gap: 6px; padding: 10px var(--edge) 8px; }
-main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; row-gap: var(--gap); min-height: 0; }
-.stage { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 62px; row-gap: 6px; min-height: 0; }
-
-@media (min-width: 380px) and (min-height: 800px) {
-  :root { --gap: 12px; --body: 15px; }
-  .page { padding-top: 14px; padding-bottom: 10px; }
+/* No script: the eleven cards are a row that scrolls sideways. */
+@media (scripting: none) {
+  .stage { height: auto; min-height: 0; padding-top: var(--top); }
+  .deck { position: static; width: auto; height: auto; display: flex; gap: 48px; overflow-x: auto; padding: 0 var(--m) 160px calc(50% - var(--cw) / 2); scroll-snap-type: x mandatory; }
+  .slot { position: relative; inset: auto; flex: none; width: var(--cw); height: var(--ch); visibility: visible; scroll-snap-align: center; }
+  .ours, .ink { opacity: 1; }
+  .said { display: inline; }
+  .ink { top: 53%; }
+  .sheet .copyrow { grid-template-columns: 1fr; }
+  .claims, .index, .copyrow .copy { display: none; }
+  .ask { padding-top: 64px; }
+  /* The link #connect opens the sheet without a script. */
+  dialog:target { display: block; position: fixed; inset: 0; z-index: 40; height: fit-content; box-shadow: var(--near), var(--far), 0 0 0 100vmax var(--ground) !important; }
 }
 
-@media (min-width: 900px) {
-  :root { --edge: clamp(32px, 3.4vw, 64px); --gap: clamp(12px, 2.2dvh, 24px); --body: clamp(15px, 2.05dvh, 18px); --small: clamp(12.5px, 1.62dvh, 14.5px); }
-  .page { min-height: 620px; padding-top: clamp(12px, 2.2dvh, 24px); padding-bottom: clamp(8px, 1.4dvh, 14px); row-gap: clamp(6px, 1.2dvh, 12px); }
-  .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); column-gap: clamp(36px, 5vw, 90px); }
+/* The dialog: a second sheet under the same light, alone on the ground. Two rows on one grid: what to give, and its Copy on the right. */
+dialog { width: min(calc(33em + 64px), 100vw - 32px); margin: auto; border: 0; border-radius: var(--corner); background: var(--paper); color: var(--ink); box-shadow: var(--near), var(--far); max-height: calc(100dvh - 32px); overflow: auto; }
+dialog:focus-visible { outline: 0; }
+dialog::backdrop { background: var(--ground); }
+.sheet { padding: 1.8em; }
+.sheet-top { display: flex; justify-content: space-between; align-items: center; }
+.sheet h2 { font-size: var(--claim); line-height: 1; font-weight: 400; letter-spacing: -.02em; margin-left: -.03em; }
+.close { margin: -14px calc(-14px - .23em) -14px -14px; translate: 0 .06em; padding: 14px; transition: color .2s; }        /* the ink of the cross ends on the edge of the text */
+.close:hover { color: var(--quiet); }
+.close:focus-visible { outline-offset: -8px; }
+.close svg { display: block; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.sheet .how { margin: 2em 0 .7em; color: var(--ink); }
+.copyrow { display: grid; grid-template-columns: 1fr 5.4em; column-gap: .7em; align-items: end; }
+.copyrow pre { grid-area: 1 / 1 / 2 / 3; min-width: 0; padding: 1.05em 1.1em; border-radius: var(--corner); background: #f1f1f1; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre, code { font: inherit; }
+.url { display: inline-block; max-width: 100%; }
+pre .url { width: 100%; }
+/* The main button is the corner of the field that it copies. The other one is quiet. */
+.copy { grid-area: 1 / 2; height: max(44px, 2.6em); border-radius: var(--corner); background: var(--ink); color: #fff; transition: background-color .2s; }
+.copy:active { background: #000; }
+.app .copy { background: #f1f1f1; color: var(--ink); }
+.app .copy:hover { background: #e4e4e4; }
+.app { margin-top: 1.6em; color: var(--quiet); line-height: 1.45; text-wrap: balance; }
+.app code { color: var(--ink); }
+@media (max-width: 599px) {
+  .sheet { padding: 24px 20px; }
+  .copyrow { grid-template-columns: 1fr; gap: 12px; }
+  .copyrow pre, .copy { grid-area: auto; }
+  .copy { height: 48px; }
+  .copyrow pre { padding: 14px 12px; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: sheet .45s var(--soft); }
+  dialog[open]::backdrop { animation: veil .25s linear; }
+}
+@keyframes sheet { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+@keyframes veil { from { opacity: 0; } }
+@media (max-width: 699px) {
+  /* A smaller sheet throws a shorter shadow. */
+  :root { --far: 6px 8px 10px -2px rgb(27 28 34 / .09), 14px 18px 22px -4px rgb(27 28 34 / .10), 26px 34px 42px -8px rgb(27 28 34 / .13); }
+}
+/* High contrast: the system takes the colors away. The marks, the stamp and the edge of the sheet must stay. */
+@media (forced-colors: active) {
+  .tick i, .tick i::after { background: CanvasText; }
+  .cta, .copy, .app .copy { color: Canvas; background: CanvasText; forced-color-adjust: none; }
+  .stamp, .veil { forced-color-adjust: none; }
+  .paper { border: 1px solid CanvasText; }
 }

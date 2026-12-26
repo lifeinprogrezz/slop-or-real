@@ -33,7 +33,7 @@ The content security policy allows files from `public/` and the inline script an
 npm run csp
 ```
 
-This writes the new hashes to `vercel.json`. The deploy stops if they are old. The policy blocks `style="..."` and `onclick="..."` attributes and every request to another site. The local server sends the same policy, so you see a problem before the deploy.
+This writes the new hashes to `vercel.json`. The deploy stops if they are old. The policy blocks `style="..."` and `onclick="..."` attributes and every request to another site. The frames of the X posts are the one exception. The local server sends the same policy, so you see a problem before the deploy.
 
 ## Limits
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Slop or real?</title>
 <meta name="description" content="Eleven real posts say that an AI agent turned a little money into a lot. Check a post like these, or your own strategy idea. Free, read only, MIT.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ebebeb">
 <!-- The two addresses below are the public address of this page. The connect panel and llms.txt hold it too. Change them together. -->
 <meta property="og:url" content="https://slop-or-real.vercel.app/">
 <meta property="og:image" content="https://slop-or-real.vercel.app/og.png">
@@ -14,100 +14,97 @@
 <meta property="og:description" content="Check a post that says agents made money, or your own strategy idea before you spend weeks or money on it. Free, read only, MIT.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The claim of one post in black, on the ink of the posts before it.">
+<meta property="og:image:alt" content="The question beside a card that says 112 times the money, stamped Slop.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" href="llms.txt" type="text/plain" title="Steps for an AI agent">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="title.css">
-<link rel="stylesheet" href="pile.css">
-<link rel="stylesheet" href="table.css">
-<link rel="stylesheet" href="bottom.css">
-<link rel="stylesheet" href="wide.css">
-<script src="state.js" defer></script>
-<script src="title.js" defer></script>
-<script src="pile.js" defer></script>
-<script src="table.js" defer></script>
-<script src="app.js" defer></script>
+<script src="stage.js" defer></script>
+<script src="posts.js" defer></script>
+<script src="connect.js" defer></script>
 </head>
 <body>
-<div class="page">
-  <main>
-    <figure class="title" id="title" role="img" aria-label="">
-      <div class="stack" id="stack" aria-hidden="true">
-        <div class="print" data-n="1"><p class="l1"><span class="a"><i>$</i><i class="s v">100</i><i class="to">to</i></span> <span class="b"><i>$</i><i class="v e">11,206</i></span></p><p class="l2"><i class="n v">318</i><i class="t">trades,</i><i class="n w v">69</i><i>% wins</i></p><p class="l3"><i class="by">by</i><i class="v g">Grok Bot</i></p></div>
-        <div class="print" data-n="2"><p class="l1"><span class="a"><i>$</i><i class="s v">300</i><i class="to">to</i></span> <span class="b"><i>$</i><i class="v e">5,150</i></span></p><p class="l2"><i class="n v">156</i><i class="t">trades,</i><i class="n w v">67</i><i>% wins</i></p><p class="l3"><i class="by">by</i><i class="v g">Fable 5.2</i></p></div>
-        <div class="print" data-n="3"><p class="l1"><span class="a"><i>$</i><i class="s v">250</i><i class="to">to</i></span> <span class="b"><i>$</i><i class="v e">5,184</i></span></p><p class="l2"><i class="n v">148</i><i class="t">trades,</i><i class="n w v">68</i><i>% wins</i></p><p class="l3"><i class="by">by</i><i class="v g">Fable 5.2</i></p></div>
-        <div class="print" data-n="4"><p class="l1"><span class="a"><i>$</i><i class="s v">120</i><i class="to">to</i></span> <span class="b"><i>$</i><i class="v e">3,958</i></span></p><p class="l2"><i class="n v">149</i><i class="t">trades,</i><i class="n w v">65</i><i>% wins</i></p><p class="l3"><i class="by">by</i><i class="v g">Fable 5.2</i></p></div>
-        <div class="print" data-n="5"><p class="l1"><span class="a"><i>$</i><i class="s v">50</i><i class="to">to</i></span> <span class="b"><i>$</i><i class="v e">3,103</i></span></p><p class="l2"><i class="n v">112</i><i class="t">trades,</i><i class="n w v">68</i><i>% wins</i></p><p class="l3"><i class="by">by</i><i class="v g">Grok Bot</i></p></div>
-        <div class="print" data-n="6"><p class="l1"><span class="a"><i>$</i><i class="s v">64</i><i class="to">to</i></span> <span class="b"><i>$</i><i class="v e">3,917</i></span></p><p class="l2"><i class="n v">24</i><i class="t">trades,</i><i class="n w v">92</i><i>% wins</i></p><p class="l3"><i class="by">by</i><i class="v g">Grok Bot</i></p></div>
-        <div class="print" data-n="7"><p class="l1"><span class="a"><i>$</i><i class="s v">250</i><i class="to">to</i></span> <span class="b"><i>$</i><i class="v e">6,340</i></span></p><p class="l2"><i class="n v">132</i><i class="t">trades,</i><i class="n w v">70</i><i>% wins</i></p><p class="l3"><i class="by">by</i><i class="v g">Grok Bot</i></p></div>
-        <div class="print" data-n="8"><p class="l1"><span class="a"><i>$</i><i class="s v">100</i><i class="to">to</i></span> <span class="b"><i>$</i><i class="v e">4,173</i></span></p><p class="l2"><i class="n v">144</i><i class="t">trades,</i><i class="n w v">87</i><i>% wins</i></p><p class="l3"><i class="by">by</i><i class="v g">Grok Bot</i></p></div>
-        <div class="print" data-n="9"><p class="l1"><span class="a"><i>$</i><i class="s v">150</i><i class="to">to</i></span> <span class="b"><i>$</i><i class="v e">4,928</i></span></p><p class="l2"><i class="n v">42</i><i class="t">trades,</i><i class="n w v">79</i><i>% wins</i></p><p class="l3"><i class="by">by</i><i class="v g">Opus 5.6</i></p></div>
-        <div class="print" data-n="10"><p class="l1"><span class="a"><i>$</i><i class="s v">80</i><i class="to">to</i></span> <span class="b"><i>$</i><i class="v e">93,684</i></span></p><p class="l2"><i class="n v">93</i><i class="t">trades,</i><i class="n w v">80</i><i>% wins</i></p><p class="l3"><i class="by">by</i><i class="v g">Astra 6.3</i></p></div>
-        <div class="print" data-n="11"><p class="l1"><span class="a"><i>$</i><i class="s v">250</i><i class="to">to</i></span> <span class="b"><i>$</i><i class="v e">5,849</i></span></p><p class="l2"><i class="n v">74</i><i class="t">trades,</i><i class="n w v">73</i><i>% wins</i></p><p class="l3"><i class="by">by</i><i class="v g">Opus 5.6</i></p></div>
+<main>
+  <!-- Picture 1: one post, the claim, the index. It stays in place while the question comes. -->
+  <div class="stage" id="stage">
+    <header class="head">
+      <p class="name">Slop or real?</p>
+      <a class="early" href="#connect">Connect your agent</a>
+    </header>
+    <section class="posts" aria-label="The eleven posts">
+      <ol class="deck" id="deck">
+        <li class="slot" data-n="1" data-id="2126288856253075521"><div class="body"><i class="far"></i><i class="near"></i><div class="paper"><div class="ours"><p class="x">112×</p><p class="foot">the money in 20.5 hours<br>103,497 views<span class="said"><br>$100 to $11,206<br>318 trades, 69% wins by Grok Bot</span></p></div><div class="window"></div><i class="shade"></i></div><b class="ink" aria-hidden="true"><b class="stamp"></b></b><i class="veil"></i></div><a class="card" href="https://x.com/i/status/2126288856253075521" target="_blank" rel="noopener" draggable="false" aria-label="Post 1 of 11 on X, stamped Slop: 112 times the money in 20.5 hours. Open it on X."></a></li>
+        <li class="slot" data-n="2" data-id="2127476552925327558"><div class="body"><i class="far"></i><i class="near"></i><div class="paper"><div class="ours"><p class="x">17×</p><p class="foot">the money in one session<br>327,230 views<span class="said"><br>$300 to $5,150<br>156 trades, 67% wins by Fable 5.2</span></p></div><div class="window"></div><i class="shade"></i></div><b class="ink" aria-hidden="true"><b class="stamp"></b></b><i class="veil"></i></div><a class="card" href="https://x.com/i/status/2127476552925327558" target="_blank" rel="noopener" draggable="false" aria-label="Post 2 of 11 on X, stamped Slop: 17 times the money in one session. Open it on X."></a></li>
+        <li class="slot" data-n="3" data-id="2127795168103235831"><div class="body"><i class="far"></i><i class="near"></i><div class="paper"><div class="ours"><p class="x">21×</p><p class="foot">the money in 14 hours<br>39,991 views<span class="said"><br>$250 to $5,184<br>148 trades, 68% wins by Fable 5.2</span></p></div><div class="window"></div><i class="shade"></i></div><b class="ink" aria-hidden="true"><b class="stamp"></b></b><i class="veil"></i></div><a class="card" href="https://x.com/i/status/2127795168103235831" target="_blank" rel="noopener" draggable="false" aria-label="Post 3 of 11 on X, stamped Slop: 21 times the money in 14 hours. Open it on X."></a></li>
+        <li class="slot" data-n="4" data-id="2127855103835271201"><div class="body"><i class="far"></i><i class="near"></i><div class="paper"><div class="ours"><p class="x">33×</p><p class="foot">the money in one session<br>263,886 views<span class="said"><br>$120 to $3,958<br>149 trades, 65% wins by Fable 5.2</span></p></div><div class="window"></div><i class="shade"></i></div><b class="ink" aria-hidden="true"><b class="stamp"></b></b><i class="veil"></i></div><a class="card" href="https://x.com/i/status/2127855103835271201" target="_blank" rel="noopener" draggable="false" aria-label="Post 4 of 11 on X, stamped Slop: 33 times the money in one session. Open it on X."></a></li>
+        <li class="slot" data-n="5" data-id="2131397127548911997"><div class="body"><i class="far"></i><i class="near"></i><div class="paper"><div class="ours"><p class="x">62×</p><p class="foot">the money in 8 hours<br>649,410 views<span class="said"><br>$50 to $3,103<br>112 trades, 68% wins by Grok Bot</span></p></div><div class="window"></div><i class="shade"></i></div><b class="ink" aria-hidden="true"><b class="stamp"></b></b><i class="veil"></i></div><a class="card" href="https://x.com/i/status/2131397127548911997" target="_blank" rel="noopener" draggable="false" aria-label="Post 5 of 11 on X, stamped Slop: 62 times the money in 8 hours. Open it on X."></a></li>
+        <li class="slot" data-n="6" data-id="2133218190905815270"><div class="body"><i class="far"></i><i class="near"></i><div class="paper"><div class="ours"><p class="x">61×</p><p class="foot">the money in one night<br>301,711 views<span class="said"><br>$64 to $3,917<br>24 trades, 92% wins by Grok Bot</span></p></div><div class="window"></div><i class="shade"></i></div><b class="ink" aria-hidden="true"><b class="stamp"></b></b><i class="veil"></i></div><a class="card" href="https://x.com/i/status/2133218190905815270" target="_blank" rel="noopener" draggable="false" aria-label="Post 6 of 11 on X, stamped Slop: 61 times the money in one night. Open it on X."></a></li>
+        <li class="slot" data-n="7" data-id="2133610140209467711"><div class="body"><i class="far"></i><i class="near"></i><div class="paper"><div class="ours"><p class="x">25×</p><p class="foot">the money in one night<br>78,517 views<span class="said"><br>$250 to $6,340<br>132 trades, 70% wins by Grok Bot</span></p></div><div class="window"></div><i class="shade"></i></div><b class="ink" aria-hidden="true"><b class="stamp"></b></b><i class="veil"></i></div><a class="card" href="https://x.com/i/status/2133610140209467711" target="_blank" rel="noopener" draggable="false" aria-label="Post 7 of 11 on X, stamped Slop: 25 times the money in one night. Open it on X."></a></li>
+        <li class="slot" data-n="8" data-id="2134745445771440334"><div class="body"><i class="far"></i><i class="near"></i><div class="paper"><div class="ours"><p class="x">42×</p><p class="foot">the money in 11 hours<br>11,798 views<span class="said"><br>$100 to $4,173<br>144 trades, 87% wins by Grok Bot</span></p></div><div class="window"></div><i class="shade"></i></div><b class="ink" aria-hidden="true"><b class="stamp"></b></b><i class="veil"></i></div><a class="card" href="https://x.com/i/status/2134745445771440334" target="_blank" rel="noopener" draggable="false" aria-label="Post 8 of 11 on X, stamped Slop: 42 times the money in 11 hours. Open it on X."></a></li>
+        <li class="slot" data-n="9" data-id="2135790597419958693"><div class="body"><i class="far"></i><i class="near"></i><div class="paper"><div class="ours"><p class="x">33×</p><p class="foot">the money in one night<br>81,004 views<span class="said"><br>$150 to $4,928<br>42 trades, 79% wins by Opus 5.6</span></p></div><div class="window"></div><i class="shade"></i></div><b class="ink" aria-hidden="true"><b class="stamp"></b></b><i class="veil"></i></div><a class="card" href="https://x.com/i/status/2135790597419958693" target="_blank" rel="noopener" draggable="false" aria-label="Post 9 of 11 on X, stamped Slop: 33 times the money in one night. Open it on X."></a></li>
+        <li class="slot" data-n="10" data-id="2136009880607551611"><div class="body"><i class="far"></i><i class="near"></i><div class="paper"><div class="ours"><p class="x" data-long>1,171×</p><p class="foot">the money in 12 hours<br>12,367 views<span class="said"><br>$80 to $93,684<br>93 trades, 80% wins by Astra 6.3</span></p></div><div class="window"></div><i class="shade"></i></div><b class="ink" aria-hidden="true"><b class="stamp"></b></b><i class="veil"></i></div><a class="card" href="https://x.com/i/status/2136009880607551611" target="_blank" rel="noopener" draggable="false" aria-label="Post 10 of 11 on X, stamped Slop: 1,171 times the money in 12 hours. Open it on X."></a></li>
+        <li class="slot" data-n="11" data-id="2136147871757930757"><div class="body"><i class="far"></i><i class="near"></i><div class="paper"><div class="ours"><p class="x">23×</p><p class="foot">the money<br>28,669 views<span class="said"><br>$250 to $5,849<br>74 trades, 73% wins by Opus 5.6</span></p></div><div class="window"></div><i class="shade"></i></div><b class="ink" aria-hidden="true"><b class="stamp"></b></b><i class="veil"></i></div><a class="card" href="https://x.com/i/status/2136147871757930757" target="_blank" rel="noopener" draggable="false" aria-label="Post 11 of 11 on X, stamped Slop: 23 times the money. Open it on X."></a></li>
+      </ol>
+      <div class="claims" id="claims">
+        <p class="claim"><span class="money">$100 to $11,206</span> <span class="how">318 trades, 69% wins by Grok Bot</span></p>
+        <p class="claim"><span class="money">$300 to $5,150</span> <span class="how">156 trades, 67% wins by Fable 5.2</span></p>
+        <p class="claim"><span class="money">$250 to $5,184</span> <span class="how">148 trades, 68% wins by Fable 5.2</span></p>
+        <p class="claim"><span class="money">$120 to $3,958</span> <span class="how">149 trades, 65% wins by Fable 5.2</span></p>
+        <p class="claim"><span class="money">$50 to $3,103</span> <span class="how">112 trades, 68% wins by Grok Bot</span></p>
+        <p class="claim"><span class="money">$64 to $3,917</span> <span class="how">24 trades, 92% wins by Grok Bot</span></p>
+        <p class="claim"><span class="money">$250 to $6,340</span> <span class="how">132 trades, 70% wins by Grok Bot</span></p>
+        <p class="claim"><span class="money">$100 to $4,173</span> <span class="how">144 trades, 87% wins by Grok Bot</span></p>
+        <p class="claim"><span class="money">$150 to $4,928</span> <span class="how">42 trades, 79% wins by Opus 5.6</span></p>
+        <p class="claim"><span class="money">$80 to $93,684</span> <span class="how">93 trades, 80% wins by Astra 6.3</span></p>
+        <p class="claim"><span class="money">$250 to $5,849</span> <span class="how">74 trades, 73% wins by Opus 5.6</span></p>
       </div>
-    </figure>
-
-    <div class="stage">
-      <section class="pile" id="pile" aria-label="The eleven posts">
-        <div class="deck">
-          <ol class="cards">
-            <li class="slot" data-n="1" data-id="2126288856253075521" data-len="3"><div class="sheet"><div class="ours"><p class="x">112<i>×</i></p><p class="cap">the money<br>in 20.5 hours</p><p class="meta">103,497 views</p></div><p class="spine l" aria-hidden="true">112×</p><p class="spine r" aria-hidden="true">112×</p><b class="stamp" aria-hidden="true">Slop</b></div><a class="card" href="https://x.com/i/status/2126288856253075521" target="_blank" rel="noopener" aria-label="Post 1 of 11 on X, stamped Slop: 112 times the money in 20.5 hours. Open it on X."></a></li>
-            <li class="slot" data-n="2" data-id="2127476552925327558" data-len="2"><div class="sheet"><div class="ours"><p class="x">17<i>×</i></p><p class="cap">the money<br>in one session</p><p class="meta">327,230 views</p></div><p class="spine l" aria-hidden="true">17×</p><p class="spine r" aria-hidden="true">17×</p><b class="stamp" aria-hidden="true">Slop</b></div><a class="card" href="https://x.com/i/status/2127476552925327558" target="_blank" rel="noopener" aria-label="Post 2 of 11 on X, stamped Slop: 17 times the money in one session. Open it on X."></a></li>
-            <li class="slot" data-n="3" data-id="2127795168103235831" data-len="2"><div class="sheet"><div class="ours"><p class="x">21<i>×</i></p><p class="cap">the money<br>in 14 hours</p><p class="meta">39,991 views</p></div><p class="spine l" aria-hidden="true">21×</p><p class="spine r" aria-hidden="true">21×</p><b class="stamp" aria-hidden="true">Slop</b></div><a class="card" href="https://x.com/i/status/2127795168103235831" target="_blank" rel="noopener" aria-label="Post 3 of 11 on X, stamped Slop: 21 times the money in 14 hours. Open it on X."></a></li>
-            <li class="slot" data-n="4" data-id="2127855103835271201" data-len="2"><div class="sheet"><div class="ours"><p class="x">33<i>×</i></p><p class="cap">the money<br>in one session</p><p class="meta">263,886 views</p></div><p class="spine l" aria-hidden="true">33×</p><p class="spine r" aria-hidden="true">33×</p><b class="stamp" aria-hidden="true">Slop</b></div><a class="card" href="https://x.com/i/status/2127855103835271201" target="_blank" rel="noopener" aria-label="Post 4 of 11 on X, stamped Slop: 33 times the money in one session. Open it on X."></a></li>
-            <li class="slot" data-n="5" data-id="2131397127548911997" data-len="2"><div class="sheet"><div class="ours"><p class="x">62<i>×</i></p><p class="cap">the money<br>in 8 hours</p><p class="meta">649,410 views</p></div><p class="spine l" aria-hidden="true">62×</p><p class="spine r" aria-hidden="true">62×</p><b class="stamp" aria-hidden="true">Slop</b></div><a class="card" href="https://x.com/i/status/2131397127548911997" target="_blank" rel="noopener" aria-label="Post 5 of 11 on X, stamped Slop: 62 times the money in 8 hours. Open it on X."></a></li>
-            <li class="slot" data-n="6" data-id="2133218190905815270" data-len="2"><div class="sheet"><div class="ours"><p class="x">61<i>×</i></p><p class="cap">the money<br>in one night</p><p class="meta">301,711 views</p></div><p class="spine l" aria-hidden="true">61×</p><p class="spine r" aria-hidden="true">61×</p><b class="stamp" aria-hidden="true">Slop</b></div><a class="card" href="https://x.com/i/status/2133218190905815270" target="_blank" rel="noopener" aria-label="Post 6 of 11 on X, stamped Slop: 61 times the money in one night. Open it on X."></a></li>
-            <li class="slot" data-n="7" data-id="2133610140209467711" data-len="2"><div class="sheet"><div class="ours"><p class="x">25<i>×</i></p><p class="cap">the money<br>in one night</p><p class="meta">78,517 views</p></div><p class="spine l" aria-hidden="true">25×</p><p class="spine r" aria-hidden="true">25×</p><b class="stamp" aria-hidden="true">Slop</b></div><a class="card" href="https://x.com/i/status/2133610140209467711" target="_blank" rel="noopener" aria-label="Post 7 of 11 on X, stamped Slop: 25 times the money in one night. Open it on X."></a></li>
-            <li class="slot" data-n="8" data-id="2134745445771440334" data-len="2"><div class="sheet"><div class="ours"><p class="x">42<i>×</i></p><p class="cap">the money<br>in 11 hours</p><p class="meta">11,798 views</p></div><p class="spine l" aria-hidden="true">42×</p><p class="spine r" aria-hidden="true">42×</p><b class="stamp" aria-hidden="true">Slop</b></div><a class="card" href="https://x.com/i/status/2134745445771440334" target="_blank" rel="noopener" aria-label="Post 8 of 11 on X, stamped Slop: 42 times the money in 11 hours. Open it on X."></a></li>
-            <li class="slot" data-n="9" data-id="2135790597419958693" data-len="2"><div class="sheet"><div class="ours"><p class="x">33<i>×</i></p><p class="cap">the money<br>in one night</p><p class="meta">81,004 views</p></div><p class="spine l" aria-hidden="true">33×</p><p class="spine r" aria-hidden="true">33×</p><b class="stamp" aria-hidden="true">Slop</b></div><a class="card" href="https://x.com/i/status/2135790597419958693" target="_blank" rel="noopener" aria-label="Post 9 of 11 on X, stamped Slop: 33 times the money in one night. Open it on X."></a></li>
-            <li class="slot" data-n="10" data-id="2136009880607551611" data-len="4"><div class="sheet"><div class="ours"><p class="x">1,171<i>×</i></p><p class="cap">the money<br>in 12 hours</p><p class="meta">12,367 views</p></div><p class="spine l" aria-hidden="true">1,171×</p><p class="spine r" aria-hidden="true">1,171×</p><b class="stamp" aria-hidden="true">Slop</b></div><a class="card" href="https://x.com/i/status/2136009880607551611" target="_blank" rel="noopener" aria-label="Post 10 of 11 on X, stamped Slop: 1,171 times the money in 12 hours. Open it on X."></a></li>
-            <li class="slot" data-n="11" data-id="2136147871757930757" data-len="2"><div class="sheet"><div class="ours"><p class="x">23<i>×</i></p><p class="cap">the money</p><p class="meta">28,669 views</p></div><p class="spine l" aria-hidden="true">23×</p><p class="spine r" aria-hidden="true">23×</p><b class="stamp" aria-hidden="true">Slop</b></div><a class="card" href="https://x.com/i/status/2136147871757930757" target="_blank" rel="noopener" aria-label="Post 11 of 11 on X, stamped Slop: 23 times the money. Open it on X."></a></li>
-          </ol>
+      <div class="index" id="index">
+        <p class="facts" aria-hidden="true">
+          <span class="fact">112× in 20.5 hours, 103,497 views</span>
+          <span class="fact">17× in one session, 327,230 views</span>
+          <span class="fact">21× in 14 hours, 39,991 views</span>
+          <span class="fact">33× in one session, 263,886 views</span>
+          <span class="fact">62× in 8 hours, 649,410 views</span>
+          <span class="fact">61× in one night, 301,711 views</span>
+          <span class="fact">25× in one night, 78,517 views</span>
+          <span class="fact">42× in 11 hours, 11,798 views</span>
+          <span class="fact">33× in one night, 81,004 views</span>
+          <span class="fact">1,171× in 12 hours, 12,367 views</span>
+          <span class="fact">23×, time not said, 28,669 views</span>
+        </p>
+        <div class="ticks" id="ticks" role="group" aria-label="Go to a post">
+          <button type="button" class="tick" aria-label="112× the money, $100 to $11,206, in 20.5 hours, 103,497 views"><i></i></button>
+          <button type="button" class="tick" aria-label="17× the money, $300 to $5,150, in one session, 327,230 views"><i></i></button>
+          <button type="button" class="tick" aria-label="21× the money, $250 to $5,184, in 14 hours, 39,991 views"><i></i></button>
+          <button type="button" class="tick" aria-label="33× the money, $120 to $3,958, in one session, 263,886 views"><i></i></button>
+          <button type="button" class="tick" aria-label="62× the money, $50 to $3,103, in 8 hours, 649,410 views"><i></i></button>
+          <button type="button" class="tick" aria-label="61× the money, $64 to $3,917, in one night, 301,711 views"><i></i></button>
+          <button type="button" class="tick" aria-label="25× the money, $250 to $6,340, in one night, 78,517 views"><i></i></button>
+          <button type="button" class="tick" aria-label="42× the money, $100 to $4,173, in 11 hours, 11,798 views"><i></i></button>
+          <button type="button" class="tick" aria-label="33× the money, $150 to $4,928, in one night, 81,004 views"><i></i></button>
+          <button type="button" class="tick" aria-label="1,171× the money, $80 to $93,684, in 12 hours, 12,367 views"><i></i></button>
+          <button type="button" class="tick" aria-label="23× the money, $250 to $5,849, time not said, 28,669 views"><i></i></button>
         </div>
-      </section>
-
-      <section class="posts" id="posts">
-        <div class="rows">
-          <table>
-            <thead><tr><th scope="col">Multiplied by</th><th scope="col">In</th><th scope="col" class="v">Views on X</th></tr></thead>
-            <caption class="sr">The eleven posts: how many times the money, in what time, views on X</caption>
-            <tbody>
-              <tr data-n="1"><th scope="row"><button type="button" class="pull" data-n="1" aria-label="112× the money, $100 to $11,206">112×</button></th><td class="t"><span class="w">in </span>20.5 hours<span class="c">,</span></td><td class="v">103,497<span class="w"> views</span></td></tr>
-              <tr data-n="2"><th scope="row"><button type="button" class="pull" data-n="2" aria-label="17× the money, $300 to $5,150">17×</button></th><td class="t"><span class="w">in </span>one session<span class="c">,</span></td><td class="v">327,230<span class="w"> views</span></td></tr>
-              <tr data-n="3"><th scope="row"><button type="button" class="pull" data-n="3" aria-label="21× the money, $250 to $5,184">21×</button></th><td class="t"><span class="w">in </span>14 hours<span class="c">,</span></td><td class="v">39,991<span class="w"> views</span></td></tr>
-              <tr data-n="4"><th scope="row"><button type="button" class="pull" data-n="4" aria-label="33× the money, $120 to $3,958">33×</button></th><td class="t"><span class="w">in </span>one session<span class="c">,</span></td><td class="v">263,886<span class="w"> views</span></td></tr>
-              <tr data-n="5"><th scope="row"><button type="button" class="pull" data-n="5" aria-label="62× the money, $50 to $3,103">62×</button></th><td class="t"><span class="w">in </span>8 hours<span class="c">,</span></td><td class="v">649,410<span class="w"> views</span></td></tr>
-              <tr data-n="6"><th scope="row"><button type="button" class="pull" data-n="6" aria-label="61× the money, $64 to $3,917">61×</button></th><td class="t"><span class="w">in </span>one night<span class="c">,</span></td><td class="v">301,711<span class="w"> views</span></td></tr>
-              <tr data-n="7"><th scope="row"><button type="button" class="pull" data-n="7" aria-label="25× the money, $250 to $6,340">25×</button></th><td class="t"><span class="w">in </span>one night<span class="c">,</span></td><td class="v">78,517<span class="w"> views</span></td></tr>
-              <tr data-n="8"><th scope="row"><button type="button" class="pull" data-n="8" aria-label="42× the money, $100 to $4,173">42×</button></th><td class="t"><span class="w">in </span>11 hours<span class="c">,</span></td><td class="v">11,798<span class="w"> views</span></td></tr>
-              <tr data-n="9"><th scope="row"><button type="button" class="pull" data-n="9" aria-label="33× the money, $150 to $4,928">33×</button></th><td class="t"><span class="w">in </span>one night<span class="c">,</span></td><td class="v">81,004<span class="w"> views</span></td></tr>
-              <tr data-n="10"><th scope="row"><button type="button" class="pull" data-n="10" aria-label="1,171× the money, $80 to $93,684">1,171×</button></th><td class="t"><span class="w">in </span>12 hours<span class="c">,</span></td><td class="v">12,367<span class="w"> views</span></td></tr>
-              <tr data-n="11"><th scope="row"><button type="button" class="pull" data-n="11" aria-label="23× the money, $250 to $5,849">23×</button></th><td class="t">time not said<span class="c">,</span></td><td class="v">28,669<span class="w"> views</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="now"></p>
-      </section>
-    </div>
-
-    <section class="ask" id="ask">
-      <div class="ask-text">
-        <h1><span>Slop or real?</span> <span>Ask your agent.</span></h1>
-        <p class="what">Give it a post, article or video that says agents made money, or your own strategy idea before you spend weeks or money on it. It checks the sums, the costs and the luck, says what is missing and looks at what was tried before.</p>
       </div>
-      <a class="cta" id="open-connect" href="#connect">Connect your agent</a>
     </section>
-  </main>
+  </div>
 
-  <!-- The GitHub address. This is the only place. -->
-  <footer class="foot">
-    <a class="mark" id="repo-link" href="https://github.com/lifeinprogrezz/slop-or-real" aria-label="Code on GitHub" title="Code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-    <a class="mark" id="x-link" href="https://x.com/lifeinprogrezz" aria-label="@lifeinprogrezz on X" title="@lifeinprogrezz on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
-  </footer>
-</div>
+  <!-- Picture 2: the question, with the same post beside it. -->
+  <section class="ask" id="ask">
+    <div class="column">
+      <h1><span>Slop or real?</span> <span>Ask your agent.</span></h1>
+      <div class="answer">
+        <p class="what">Give it a post, article or video that says agents made money, or your own strategy idea before you spend weeks or money on it. It checks the sums, the costs and the luck, says what is missing and looks at what was tried before.</p>
+        <a class="cta" id="open-connect" href="#connect">Connect your agent</a>
+      </div>
+    </div>
+    <!-- The last line of the page. The addresses of GitHub and X stand only here. -->
+    <footer class="foot-line">
+      <p class="links"><a id="repo-link" href="https://github.com/lifeinprogrezz/slop-or-real" aria-label="Code on GitHub" title="Code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a id="x-link" href="https://x.com/lifeinprogrezz" aria-label="@lifeinprogrezz on X" title="@lifeinprogrezz on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></p>
+    </footer>
+  </section>
+</main>
 
 <dialog id="connect" aria-labelledby="connect-title">
   <div class="sheet">
@@ -117,11 +114,11 @@
     </div>
 
     <p class="how" id="how-agent">Paste this to your agent:</p>
-    <div class="copyrow"><pre><code>Connect to this MCP server: https://slop-or-real.vercel.app/mcp
-Steps: https://slop-or-real.vercel.app/llms.txt</code></pre><button type="button" class="copy" autofocus aria-describedby="how-agent">Copy</button></div>
+    <div class="copyrow"><pre><code>Connect to this MCP server: <span class="url">https://slop-or-real.vercel.app/mcp</span>
+Steps: <span class="url">https://slop-or-real.vercel.app/llms.txt</span></code></pre><button type="button" class="copy" autofocus aria-describedby="how-agent">Copy</button></div>
 
     <!-- "https://" is not shown, but it is copied: the apps ask for the full address. -->
-    <p class="app"><span id="how-app">Claude or ChatGPT app? Add <code><span class="sr">https://</span>slop-or-real.vercel.app/mcp</code> as a connector.</span> <button type="button" class="copy" aria-describedby="how-app">Copy</button></p>
+    <p class="app copyrow"><span id="how-app">Claude or ChatGPT app? Add <code class="url"><span class="sr">https://</span>slop-or-real.vercel.app/mcp</code> as a connector.</span> <button type="button" class="copy" aria-describedby="how-app">Copy</button></p>
 
     <p class="sr" id="copy-status" role="status"></p>
   </div>

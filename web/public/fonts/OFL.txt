@@ -1,13 +1,8 @@
-fonts/franklin.woff2 is a subset of Libre Franklin (weights 400 to 900).
-fonts/caveat.woff2 is a subset of Caveat (weight 600).
-Both are under the SIL Open Font License 1.1, below.
-
-Copyright 2020 The Libre Franklin Project Authors (https://github.com/googlefonts/Libre-Franklin)
-Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+Copyright 2023 The Special Gothic Project Authors (https://github.com/AlistairMcCready/Special-Gothic/)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
+https://openfontlicense.org
 
 
 -----------------------------------------------------------
