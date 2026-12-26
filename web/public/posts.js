@@ -4,7 +4,7 @@
 (() => {
   const root = document.documentElement, slots = [...document.querySelectorAll('.slot')], COUNT = slots.length, HOST = 'https://platform.twitter.com';
   const SRC = (id) => `${HOST}/embed/Tweet.html?id=${id}&theme=light&dnt=true&hideThread=true&lang=en`;
-  const WAIT = 10000, SILENT = 2500, SLOW = 1400, line = navigator.connection;   // ms: no post after WAIT; no word at all after the frame has loaded; from SLOW on, the sheets that wait show our numbers
+  const WAIT = 10000, SILENT = 4000, SLOW = 1400, line = navigator.connection;   // ms: no post after WAIT; no word at all after the frame has loaded; from SLOW on, the sheets that wait show our numbers
   const frames = new Map();                     // contentWindow -> slot
   let busy = null, timer = 0;                   // data-frame says what X did. stage.js decides when a post that is ready shows itself (data-shown)
   const off = (yes) => { if (yes) root.dataset.x = 'off'; else delete root.dataset.x; };
