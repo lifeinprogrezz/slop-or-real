@@ -1,12 +1,12 @@
-<img src="docs/img/logo.svg" alt="Slop" height="96">
+<img src="docs/img/logo.png" alt="Slop" height="110">
 
 # Slop or real?
 
 "50 agents made me money while I slept." Paste that post to your agent and check it.
 
-This is a free MCP server for AI agents. Give it a post, article or video that says agents made money, or your own strategy idea before you spend weeks or money on it. It checks the sums, the costs and the luck, says what is missing and looks at what was tried before.
+This is a free MCP server for AI agents. Give it a post that says agents made money, or your own idea. It checks the sums, costs and luck, and says what is missing. It also looks at what was tried before.
 
-[![The page: eleven real posts, each with the stamp Slop](web/public/og.png)](https://slop-or-real.vercel.app)
+[![The page: a card that says 112 times the money, stamped Slop, beside the question Slop or real? Ask your agent.](web/public/og.png)](https://slop-or-real.vercel.app)
 
 ## Connect your agent
 
