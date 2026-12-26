@@ -16,11 +16,8 @@
   const LATE = 4000, RESUME = 2500, FADE = 550; // the longest wait for a post before the hit; the rest after a person leaves; how long a post takes to appear
   const CARD = 1.8;                             // the card follows the scroll, but it takes half a second at the least for the whole passage
   const LIFT = .7;                              // the part of the passage where the question is there, and the verdict is taken back
-  // Where the play button of each post stands, in px of the X frame, at the three widths of the frame that we use. The stamp stands over it.
+  // Where the play button of each post stands, in px of the X frame, at the three widths of the frame that we use.
   const PLAY = { 550: [631, 535, 607, 559, 631, 559, 583, 535, 631, 583, 583], 500: [606, 534, 582, 534, 630, 558, 582, 534, 630, 606, 582], 440: [600, 504, 600, 528, 600, 552, 552, 528, 600, 576, 552] };
-  // The stamp, in % of the card: its width, and its middle. It ends before the label "Watch on X", which has the same size in px in each frame.
-  // Third: half the height of the picture, in px of the frame.
-  const INK = { 550: [70, 41, 258], 500: [67, 39.5, 233], 440: [64, 37.5, 203] };
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const cut = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, k) => a + (b - a) * k;
@@ -62,11 +59,10 @@
     const frame = !phone ? 550 : ch / cw < 1.3 ? 500 : 440, k = (cw + 2) / frame;
     root.style.setProperty('--frame', frame + 'px'); root.style.setProperty('--k', String(k));
     slots.forEach((s, i) => {
-      const [wide, middle, half] = INK[frame], play = PLAY[frame][i] * k, disc = 34 * k, edge = 18 * k - 1;
-      // On a low card the picture ends over its play button, not across it, and the stamp is as small as the picture that is left.
+      const play = PLAY[frame][i] * k, disc = 34 * k, edge = 18 * k - 1;
+      // On a low card the picture ends over its play button, not across it.
       const end = play - disc < ch - edge && play + disc + 2 > ch - edge ? ch - play + disc + 5 : edge;
-      const ink = Math.max(52, Math.min(wide, (ch - end - play + half * k) / cw * 100 / .6));
-      for (const [name, v] of [['--play', play.toFixed(1) + 'px'], ['--end', end.toFixed(1) + 'px'], ['--w', ink.toFixed(1)], ['--x', (middle - (wide - ink) / 2).toFixed(1)]]) s.style.setProperty(name, v);
+      s.style.setProperty('--end', end.toFixed(1) + 'px');
     });
     // The numbers touch the mark that they describe: they start on it, and in the right half they end on it. Where the scale is too short
     // for that, they slide from its start to its end with the mark. Each mark starts on a whole pixel of the screen.

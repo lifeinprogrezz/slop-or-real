@@ -56,12 +56,10 @@
         status.textContent = 'Not copied. The text is selected: copy it with your keyboard.';
         return;
       }
-      button.textContent = 'Copied';
       button.classList.add('done');
       status.textContent = 'Copied';
       clearTimeout(timers.get(button));
       timers.set(button, setTimeout(() => {
-        button.textContent = 'Copy';
         button.classList.remove('done');
         status.textContent = '';
       }, 1800));

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Slop or real?</title>
-<meta name="description" content="Eleven real posts say that an AI agent turned a little money into a lot. Check a post like these, or your own strategy idea. Free, read only, MIT.">
+<meta name="description" content="Give it a post that says agents made money, or your own idea. It checks the sums, costs and luck, and says what is missing. Free, read only, MIT.">
 <meta name="theme-color" content="#ebebeb">
 <!-- The two addresses below are the public address of this page. The connect panel and llms.txt hold it too. Change them together. -->
 <meta property="og:url" content="https://slop-or-real.vercel.app/">
 <meta property="og:image" content="https://slop-or-real.vercel.app/og.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Slop or real?">
-<meta property="og:description" content="Check a post that says agents made money, or your own strategy idea before you spend weeks or money on it. Free, read only, MIT.">
+<meta property="og:title" content="Slop or real? Ask your agent.">
+<meta property="og:description" content="Give it a post that says agents made money, or your own idea. It checks the sums, costs and luck, and says what is missing. Free, read only, MIT.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The question beside a card that says 112 times the money, stamped Slop.">
@@ -29,7 +29,7 @@
   <!-- Picture 1: one post, the claim, the index. It stays in place while the question comes. -->
   <div class="stage" id="stage">
     <header class="head">
-      <p class="name">Slop or real?</p>
+      <p class="name"><span class="sr">Slop or real?</span><span aria-hidden="true"><img class="seal" src="favicon.svg" alt="" width="32" height="32">lop or real?</span></p>
       <a class="early" href="#connect">Connect your agent</a>
     </header>
     <section class="posts" aria-label="The eleven posts">
@@ -95,7 +95,7 @@
     <div class="column">
       <h1><span>Slop or real?</span> <span>Ask your agent.</span></h1>
       <div class="answer">
-        <p class="what">Give it a post, article or video that says agents made money, or your own strategy idea before you spend weeks or money on it. It checks the sums, the costs and the luck, says what is missing and looks at what was tried before.</p>
+        <p class="what"><span>Give it a post that says agents made money, or your own idea.</span> <span>It checks the sums, costs and luck, and says what is missing.</span></p>
         <a class="cta" id="open-connect" href="#connect">Connect your agent</a>
       </div>
     </div>
@@ -114,11 +114,11 @@
     </div>
 
     <p class="how" id="how-agent">Paste this to your agent:</p>
-    <div class="copyrow"><pre><code>Connect to this MCP server: <span class="url">https://slop-or-real.vercel.app/mcp</span>
-Steps: <span class="url">https://slop-or-real.vercel.app/llms.txt</span></code></pre><button type="button" class="copy" autofocus aria-describedby="how-agent">Copy</button></div>
+    <div class="field"><pre><code>Connect to this MCP server: <span class="url">https://slop-or-real.vercel.app/mcp</span>
+Steps: <span class="url">https://slop-or-real.vercel.app/llms.txt</span></code></pre><button type="button" class="copy" autofocus aria-label="Copy" aria-describedby="how-agent"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-copy" d="M9 9h11v11H9zM15 9V4H4v11h5"/><path class="i-done" d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
 
-    <!-- "https://" is not shown, but it is copied: the apps ask for the full address. -->
-    <p class="app copyrow"><span id="how-app">Claude or ChatGPT app? Add <code class="url"><span class="sr">https://</span>slop-or-real.vercel.app/mcp</code> as a connector.</span> <button type="button" class="copy" aria-describedby="how-app">Copy</button></p>
+    <p class="how" id="how-app">Claude or ChatGPT app? Add this as a connector:</p>
+    <div class="field"><pre><code>https://slop-or-real.vercel.app/mcp</code></pre><button type="button" class="copy" aria-label="Copy" aria-describedby="how-app"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-copy" d="M9 9h11v11H9zM15 9V4H4v11h5"/><path class="i-done" d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
 
     <p class="sr" id="copy-status" role="status"></p>
   </div>

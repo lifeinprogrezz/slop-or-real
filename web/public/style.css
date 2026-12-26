@@ -47,6 +47,9 @@ main { container-type: inline-size; position: relative; }
 .head { position: absolute; z-index: 20; inset: var(--m) var(--m) auto; }
 .head, .foot-line { display: flex; justify-content: space-between; align-items: center; height: 1.12em; line-height: 1.12em; }
 .name, .early { translate: -.04em -.02em; }
+/* The S of the name is the tab icon. */
+.name { white-space: nowrap; }
+.seal { width: 1.42em; height: 1.42em; vertical-align: -.36em; margin-right: .1em; }
 .early { position: relative; margin-right: -.06em; transition: color .2s; }
 .links { display: flex; gap: 26px; }
 .links a { position: relative; display: block; transition: color .2s; }
@@ -88,23 +91,22 @@ main { container-type: inline-size; position: relative; }
 .ours .foot { font-size: 4.9cqw; line-height: 1.24; }
 
 /* The stamp. .ink is lifted by the scroll, .stamp falls. Each post has its own hit: angle, height and one of two prints.
-   On our numbers it stands between them. On a post it takes the free part of the picture: its right bar ends before the label
-   "Watch on X", its lower bar above the play button. --w, --x and --play come from stage.js, because they depend on the X frame. */
+   On our numbers it stands between them. On a post it stands in the middle of the sheet, as on paper. */
 .ink { position: absolute; z-index: 3; left: 50cqw; top: 59%; width: 82cqw; aspect-ratio: 1000 / 480; translate: -50% -50%; pointer-events: none; opacity: 0; }
-[data-ink="post"] .ink { left: calc(var(--x) * 1cqw); width: calc(var(--w) * 1cqw); top: min(var(--play) - 22.6cqw - var(--dy, 0cqw), 100cqh - var(--w) * .315cqw - var(--end)); }
+[data-ink="post"] .ink { top: 50%; width: 76cqw; }
 .stamp { position: absolute; inset: 0; background: var(--red); opacity: .95; transform: rotate(var(--tilt)); -webkit-mask: var(--print) 0 0 / 100% 100%; mask: var(--print) 0 0 / 100% 100%; }
 .slot { --tilt: -8deg; --print: url(stamp.png); }
 .slot:nth-child(2n) { --print: url(stamp-2.png); }
-.slot:nth-child(2) { --tilt: -5.5deg; --dy: 1cqw; }
+.slot:nth-child(2) { --tilt: -5.5deg; }
 .slot:nth-child(3) { --tilt: -10deg; }
-.slot:nth-child(4) { --tilt: -7deg; --dy: 2cqw; }
+.slot:nth-child(4) { --tilt: -7deg; }
 .slot:nth-child(5) { --tilt: -9.5deg; }
-.slot:nth-child(6) { --tilt: -6deg; --dy: 1.5cqw; }
+.slot:nth-child(6) { --tilt: -6deg; }
 .slot:nth-child(7) { --tilt: -10.5deg; }
-.slot:nth-child(8) { --tilt: -7.5deg; --dy: 1cqw; }
-.slot:nth-child(9) { --tilt: -5deg; --dy: 2cqw; }
+.slot:nth-child(8) { --tilt: -7.5deg; }
+.slot:nth-child(9) { --tilt: -5deg; }
 .slot:nth-child(10) { --tilt: -9deg; }
-.slot:nth-child(11) { --tilt: -6.5deg; --dy: 1.5cqw; }
+.slot:nth-child(11) { --tilt: -6.5deg; }
 
 /* The foot of picture 1: the claim on A, the index from B to C. Two rows share their lines: money and numbers, trades and the foot of the marks.
    .145em is the place of the baseline in a line of height 1 (from the font), and .035em the last half pixel. */
@@ -135,7 +137,7 @@ h1 span { display: block; white-space: nowrap; }
 .what { font-size: var(--read); line-height: 1.42; text-wrap: pretty; }
 /* The button is ink on the ground. Only the post has a body. */
 .cta { display: inline-block; margin-top: 1.45em; padding: 0 1.5em; background: var(--ink); color: #fff; font-size: var(--read); line-height: var(--push); border-radius: var(--corner); transition: background-color .2s; }
-.cta:hover, .copy:hover { background: #33383d; }
+.cta:hover { background: #33383d; }
 .cta:active { transform: translateY(1px); }
 /* The last line: the two logos end on C, in the middle of the button. */
 .foot-line { position: absolute; right: var(--m); bottom: calc(var(--below, var(--m)) + var(--push) / 2 - .56em); }
@@ -151,8 +153,9 @@ h1 span { display: block; white-space: nowrap; }
   .on .column { height: var(--ch); display: flex; flex-direction: column; justify-content: space-between; }
   .on :is(.column > *, .foot-line) { pointer-events: auto; }
   .on h1 { margin-top: -.116em; }
-  .on .what { text-wrap: balance; }
 }
+/* One sentence on each line. The size follows the column, so that both fit. */
+@media (min-width: 700px) and (min-aspect-ratio: 1/1) { .what { font-size: calc(var(--column) / 28.6); white-space: nowrap; } .what span { display: block; } }
 
 /* Upright: tablet and phone. At the end the whole post stands small on line A, over the question. */
 @media (max-aspect-ratio: 1/1), (max-width: 699px) {
@@ -187,14 +190,13 @@ h1 span { display: block; white-space: nowrap; }
   .ours, .ink { opacity: 1; }
   .said { display: inline; }
   .ink { top: 53%; }
-  .sheet .copyrow { grid-template-columns: 1fr; }
-  .claims, .index, .copyrow .copy { display: none; }
+  .claims, .index, .field .copy { display: none; }
   .ask { padding-top: 64px; }
   /* The link #connect opens the sheet without a script. */
   dialog:target { display: block; position: fixed; inset: 0; z-index: 40; height: fit-content; box-shadow: var(--near), var(--far), 0 0 0 100vmax var(--ground) !important; }
 }
 
-/* The dialog: a second sheet under the same light, alone on the ground. Two rows on one grid: what to give, and its Copy on the right. */
+/* The dialog: a second sheet under the same light, alone on the ground. Two fields, and in the corner of each a small sign that copies it. */
 dialog { width: min(calc(33em + 64px), 100vw - 32px); margin: auto; border: 0; border-radius: var(--corner); background: var(--paper); color: var(--ink); box-shadow: var(--near), var(--far); max-height: calc(100dvh - 32px); overflow: auto; }
 dialog:focus-visible { outline: 0; }
 dialog::backdrop { background: var(--ground); }
@@ -205,25 +207,21 @@ dialog::backdrop { background: var(--ground); }
 .close:hover { color: var(--quiet); }
 .close:focus-visible { outline-offset: -8px; }
 .close svg { display: block; width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; }
-.sheet .how { margin: 2em 0 .7em; color: var(--ink); }
-.copyrow { display: grid; grid-template-columns: 1fr 5.4em; column-gap: .7em; align-items: end; }
-.copyrow pre { grid-area: 1 / 1 / 2 / 3; min-width: 0; padding: 1.05em 1.1em; border-radius: var(--corner); background: #f1f1f1; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sheet .how { margin: 1.7em 0 .65em; color: var(--ink); line-height: 1.3; text-wrap: balance; }
+.field { position: relative; border-radius: var(--corner); background: #f1f1f1; }
+.field pre { padding: .95em 1.1em; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 pre, code { font: inherit; }
-.url { display: inline-block; max-width: 100%; }
-pre .url { width: 100%; }
-/* The main button is the corner of the field that it copies. The other one is quiet. */
-.copy { grid-area: 1 / 2; height: max(44px, 2.6em); border-radius: var(--corner); background: var(--ink); color: #fff; transition: background-color .2s; }
-.copy:active { background: #000; }
-.app .copy { background: #f1f1f1; color: var(--ink); }
-.app .copy:hover { background: #e4e4e4; }
-.app { margin-top: 1.6em; color: var(--quiet); line-height: 1.45; text-wrap: balance; }
-.app code { color: var(--ink); }
+.url { display: inline-block; width: 100%; }
+.copy { position: absolute; top: calc(1.7em - 22px); right: .35em; width: 44px; height: 44px; border-radius: var(--corner); color: var(--quiet); transition: color .2s; }        /* on the first line */
+.copy:hover, .copy.done { color: var(--ink); }
+.copy:focus-visible { outline-offset: -6px; }
+.copy svg { display: block; width: 20px; height: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.i-done, .done .i-copy { display: none; }
+.done .i-done { display: inline; }
 @media (max-width: 599px) {
   .sheet { padding: 24px 20px; }
-  .copyrow { grid-template-columns: 1fr; gap: 12px; }
-  .copyrow pre, .copy { grid-area: auto; }
-  .copy { height: 48px; }
-  .copyrow pre { padding: 14px 12px; }
+  .field pre { padding: 13px 14px; }
+  .copy { top: 2px; right: 2px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   dialog[open] { animation: sheet .45s var(--soft); }
@@ -238,7 +236,7 @@ pre .url { width: 100%; }
 /* High contrast: the system takes the colors away. The marks, the stamp and the edge of the sheet must stay. */
 @media (forced-colors: active) {
   .tick i, .tick i::after { background: CanvasText; }
-  .cta, .copy, .app .copy { color: Canvas; background: CanvasText; forced-color-adjust: none; }
+  .cta { color: Canvas; background: CanvasText; forced-color-adjust: none; }
   .stamp, .veil { forced-color-adjust: none; }
   .paper { border: 1px solid CanvasText; }
 }
