@@ -2,7 +2,7 @@
   "name": "slop-or-real-mcp",
   "version": "0.2.0",
   "private": true,
-  "description": "Read-only MCP server and CLI: measured gaps between a liquidity backtest and the chain.",
+  "description": "Read-only MCP server and CLI: tell it a money idea, and it answers with what happened when something like it was tested.",
   "type": "module",
   "engines": { "node": ">=22.18" },
   "bin": { "slop-or-real-mcp": "src/server.ts" },

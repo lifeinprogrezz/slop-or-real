@@ -17,13 +17,13 @@ Connect to this MCP server: https://slop-or-real.vercel.app/mcp
 Steps: https://slop-or-real.vercel.app/llms.txt
 ```
 
-In the Claude or ChatGPT app, add `https://slop-or-real.vercel.app/mcp` as a connector. There is no login and no key. The server is read only. It has no wallet, sends no order and opens no link.
+In the Claude or ChatGPT app, add `https://slop-or-real.vercel.app/mcp` as a connector. Then open a new chat and ask: "Should I copy the best traders on Polymarket?" There is no login and no key. The server is read only. It has no wallet, sends no order and opens no link.
 
 We tested the connection with Claude Code only. To run it on your own computer, see [`mcp/`](mcp/README.md). To use it without MCP, see the [skill](skill/SKILL.md).
 
 ## What it answers
 
-**Your idea.** "I want to copy the wallets that win on memecoins." In one small paper test of 29 trades, wallets picked in advance made 6.2% a trade, and a copier 60 seconds late lost 15.2%. The server holds [45 attempts](mcp/EVIDENCE.md) and [79 checked results](mcp/data/facts.json) like this one. Each has its sample, its source and its limit. Most are simulations or paper tests, and the answer says which. If nothing is near your idea, it says so.
+**Your idea.** "Should I copy the best traders on Polymarket?" Researchers [tried it](https://arxiv.org/abs/2610.34754) for 18 days. On paper, 283 copies made $44, but they lost $12 without the single best trade. With real money, 20 buys lost $3. The server holds [45 attempts](mcp/EVIDENCE.md) and [79 checked results](mcp/data/facts.json) like this one. Each has its sample, its source and its limit. Most are simulations or paper tests, and the answer says which. If nothing is near your idea, it says so.
 
 **Your numbers.** It finds the size that pays a fixed cost, and says if a test result can be luck. For liquidity on Solana it also applies the gaps that we measured between a test and the chain.
 
