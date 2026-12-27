@@ -18,7 +18,7 @@ If the user asked you to connect, add the server with the method of your program
 - ChatGPT: the user opens https://chatgpt.com/plugins, selects "Add custom MCP server", pastes the server address and selects "No authentication".
 - Other programs: add a remote MCP server with the address above.
 
-Most programs load a new server only in a new session. Tell the user to open one if you do not see the tools. Give the user a first question to try there: "Should I copy the best traders on Polymarket?"
+Most programs load a new server only in a new session. Tell the user to open one if you do not see the tools. Give the user a first question to try there: "I want to give an AI agent $1,000 to trade perps on Hyperliquid. What happened to the ones that tried?"
 
 ## Use
 

@@ -210,6 +210,7 @@ dialog::backdrop { background: var(--ground); }
 .sheet .how { margin: 1.7em 0 .65em; color: var(--ink); line-height: 1.3; text-wrap: balance; }
 .field { position: relative; border-radius: var(--corner); background: #f1f1f1; }
 .field pre { padding: .95em 1.1em; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+#how-ask + .field pre { padding-right: 48px; }        /* a sentence fills its line: keep it off the sign */
 pre, code { font: inherit; }
 .url { display: inline-block; width: 100%; }
 .copy { position: absolute; top: calc(1.7em - 22px); right: .35em; width: 44px; height: 44px; border-radius: var(--corner); color: var(--quiet); transition: color .2s; }        /* on the first line */
