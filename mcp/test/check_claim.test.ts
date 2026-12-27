@@ -290,3 +290,16 @@ test('the same count for bots and variants is one search', () => {
   assert.equal(checkClaim({ ...book, variants_tried: 4, agents: 4, agents_result: 'best' }).luck!.tries, 4);
   assert.equal(checkClaim({ ...book, variants_tried: 3, agents: 4, agents_result: 'best' }).luck!.tries, 12);
 });
+
+// A real post gave 25 trades and 88% wins, and the public reply still asked for the trade count (2026-12-27).
+test('names only the numbers that the post leaves out', () => {
+  const base = { start_usd: 100, end_usd: 1_940, period_days: 0.5 };
+  const both = run({ ...base, n_trades: 25, win_rate_pct: 88 });
+  for (const t of [both.why, both.reply]) { assert.doesNotMatch(t, /trade count/); assert.match(t, /mean win and loss/); }
+  assert.ok(both.missing.includes('What were the mean win and loss?'));
+  assert.match(run({ ...base }).reply, /trade count, mean win and loss/);
+  assert.ok(run({ ...base }).missing.includes('What were the trade count, win rate, mean win and loss?'));
+  const noLoss = run({ ...base, n_trades: 25, win_rate_pct: 88, avg_win_pct: 6, leverage: 40 });
+  assert.match(noLoss.reply, /mean loss/); assert.doesNotMatch(noLoss.reply, /mean win/);
+  assert.match(run({ ...base, n_trades: 25 }).reply, /win rate, mean win and loss/);
+});

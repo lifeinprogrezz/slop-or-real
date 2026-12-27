@@ -22,6 +22,7 @@ const words = (s: string): string[] =>
   s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w.length > 1 && !STOP.has(w)).map(stem);
 
 const CAVEAT = 'A failed test shows what happened in that sample. It does not prove that the idea never works.';
+const NEXT = 'If the user has a target return, a capital or a fixed monthly cost, call capital_check with their own rates. If they have a test result, call audit_test or stress_test.';
 
 export function priorAttempts(raw: PriorAttemptsInput, data: Attempt[] = loadAttempts()) {
   const i = priorAttemptsInput.parse(raw);
@@ -54,6 +55,7 @@ export function priorAttempts(raw: PriorAttemptsInput, data: Attempt[] = loadAtt
     register_size: data.length,
     note: attempts.length > 0 ? CAVEAT :
       'No attempt in this register matches. That says nothing about the idea. Try other words for the mechanism.',
+    next: NEXT,
   };
 }
 
@@ -64,5 +66,6 @@ export function priorAttemptsText(r: ReturnType<typeof priorAttempts>): string {
       `- ${a.idea} (${a.rule_date}). Verdict: ${a.verdict}. Why: ${a.killed_by}` +
       `${a.numbers.length > 0 ? ` Numbers: ${a.numbers.slice(0, 3).join('; ')}.` : ''}` +
       ` Variants tried: ${a.trials ?? 'not known'}. Limit: ${a.caveat} Source: ${a.source}.`),
+    `Next: ${r.next}`,
   ]);
 }

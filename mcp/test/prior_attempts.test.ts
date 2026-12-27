@@ -57,3 +57,8 @@ test('text is short and keeps the caveat', () => {
   assert.ok(wordCount(t) < 350, `${wordCount(t)}`);
   assert.match(t, /does not prove that the idea never works/);
 });
+test('a match names the next tool for a target or a fixed cost', () => {
+  const r = priorAttempts({ idea: 'copy the wallets of smart money' }, set);
+  assert.match(r.next, /capital_check/);
+  assert.match(priorAttemptsText(r), /capital_check/);
+});

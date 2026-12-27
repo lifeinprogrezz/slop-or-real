@@ -223,6 +223,11 @@ export function checkClaim(raw: CheckClaimInput) {
   // A record with no loss is often a record that leaves the losers open. No chance can be computed from it.
   const neverLost = q === 1 && n !== undefined && (win ?? winAmt) !== undefined;
   const live = i.result_type === 'live_money', test = i.result_type === 'paper' || i.result_type === 'backtest';
+  // Name only what the post leaves out. The author reads this. The win rate is named when the trade count is there, to keep the reply short.
+  const lacks = (k: string) => absent.includes(k);
+  const means = lacks('mean win') && lacks('mean loss') ? ['mean win and loss'] : ['mean win', 'mean loss'].filter(lacks);
+  const lacking = [lacks('n_trades') ? 'trade count' : lacks('win_rate_pct') ? 'win rate' : '', ...means].filter(Boolean).join(', ');
+  const asked = [lacks('n_trades') ? 'trade count' : '', lacks('win_rate_pct') ? 'win rate' : '', ...means].filter(Boolean).join(', ');
   const code = i.code_check === 'contradicts' ? ['The linked code does something else than the post says.']
     : i.code_check === 'cannot_trade' && !test ? ['The linked code cannot send a trade, so it did not make this result.'] : [];
   const proof = i.evidence.includes('wallet_or_tx') || i.evidence.includes('full_trade_list');
@@ -231,7 +236,7 @@ export function checkClaim(raw: CheckClaimInput) {
     proof ? '' : 'a wallet or full trade list',
     i.costs === 'included' ? '' : 'if costs are in it',
     i.variants_tried === undefined ? 'how many variants were tried' : '',
-    neverLost ? 'a losing trade or what the open positions stand at' : absent.length > 0 ? 'trade count, mean win and loss' : luckChance! >= 0.05 ? 'more than luck' : '',
+    neverLost ? 'a losing trade or what the open positions stand at' : absent.length > 0 ? lacking : luckChance! >= 0.05 ? 'more than luck' : '',
   ].filter(Boolean);
   const verdict = breaks.length + code.length > 0 ? 'contradicted' as const : gaps.length > 0 ? 'not_shown' as const : 'holds_so_far' as const;
 
@@ -242,7 +247,7 @@ export function checkClaim(raw: CheckClaimInput) {
     gain === null ? 'How much money was there at the start?' : '',
     i.variants_tried === undefined || (i.losers_shown !== 'yes' && (i.agents ?? i.variants_tried) > 1) ? 'How many bots and variants ran, and what did they all make together?' : '',
     i.costs === 'included' ? '' : 'Is the result after fees, slippage and the model bill?',
-    neverLost ? 'Each closed trade won. What do the open positions stand at?' : absent.length > 0 ? 'How many trades were there, with what win rate, mean win and mean loss?' : '',
+    neverLost ? 'Each closed trade won. What do the open positions stand at?' : absent.length > 0 ? `What were the ${asked}?` : '',
     days === undefined ? 'How long was the period?' : '',
   ].filter(Boolean);
   const sale = i.sells.length > 0 ? [`How much comes from the ${i.sells.join(', ')}, and how much from the strategy?`] : [];
