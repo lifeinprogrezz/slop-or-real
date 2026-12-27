@@ -106,3 +106,17 @@ export interface StressTestResult {
   unchecked: Unchecked[];
   next_checks: string[];
 }
+
+/** One finding for a reader with no finance background. `mechanism` starts with the topic that it is about. */
+export interface Fact {
+  id: string; mechanism: string[]; keywords: string[]; fact: string; means: string; n: string;
+  kind: 'measured' | 'sourced' | 'model'; caveat: string; source: string;
+  /** 1 strong, 2 normal, 3 weak: how much it changes what a reader thinks. Our judgement. */
+  rank: 1 | 2 | 3;
+  /** The `platform/action` pairs of a post that this finding answers. One finding for each pair. */
+  pairs: string[];
+  /** The markets and trades of an idea for which this finding is near enough. */
+  scope: { platforms: string[]; actions: string[] };
+  /** The posts that it says something about, for the agent that picks. */
+  fits: string;
+}

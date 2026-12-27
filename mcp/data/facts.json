@@ -1,0 +1,2690 @@
+[
+ {
+  "id": "memecoin-round-trip-4-50-per-100",
+  "mechanism": [
+   "memecoin_sniping",
+   "ai_agent",
+   "copy_trading",
+   "costs"
+  ],
+  "keywords": [
+   "memecoin bot",
+   "pump.fun",
+   "sniper bot",
+   "telegram bot fee",
+   "300 trades",
+   "round trip"
+  ],
+  "fact": "Buying and selling a small pump.fun coin through a typical trading bot costs about 4.5 % in fees. On $100 that is $4.50. A bot that trades $100 like this 300 times pays $1,350, before any price slippage.",
+  "means": "Ask how many trades the bot made and whether the profit shown is after these fees.",
+  "n": "Published fees: pump.fun pool fee read 24 November 2026, bot fees from the pages of five bots",
+  "kind": "model",
+  "caveat": "Coins worth under about $29,000 in total, after they leave the launch page. Bigger coins pay less. Some bots charge under 1 %.",
+  "source": "mcp/data/facts.json#memecoin-round-trip-4-50-per-100",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "ai_picks_trades",
+    "copy_trader",
+    "run_fixed_rule"
+   ]
+  },
+  "fits": "trades in new or small Solana memecoins"
+ },
+ {
+  "id": "trading-app-takes-0-82-percent",
+  "mechanism": [
+   "memecoin_sniping",
+   "copy_trading",
+   "costs"
+  ],
+  "keywords": [
+   "axiom",
+   "trading terminal",
+   "app fee",
+   "zero fees",
+   "referral link",
+   "cashback"
+  ],
+  "fact": "A popular Solana trading app took a typical 0.82 % of each trade in one busy pool. A $1,000 buy and sell pays about $16.40 to the app alone, on top of the pool fee.",
+  "means": "The app earns on every trade, win or lose. Part of that fee can go to the person who shared the link.",
+  "n": "65,592 of 65,602 app transactions read in one pool, November 2026",
+  "kind": "model",
+  "caveat": "One pool. We inferred which accounts belong to the app, because it publishes no list. Cashback can lower the fee for some users.",
+  "source": "mcp/data/facts.json#trading-app-takes-0-82-percent",
+  "rank": 3,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "copy_trader"
+   ]
+  },
+  "fits": "trades in new or small Solana memecoins"
+ },
+ {
+  "id": "cost-to-sell-1000-of-a-small-token",
+  "mechanism": [
+   "memecoin_sniping",
+   "ai_agent",
+   "liquidity",
+   "costs"
+  ],
+  "keywords": [
+   "exit liquidity",
+   "slippage",
+   "unrealized profit",
+   "paper gains",
+   "low liquidity",
+   "price impact"
+  ],
+  "fact": "Selling $1,000 of a token cost more than $5 in 14 of 26 active Solana pools. In those 14, the cost ran from about $6 to $265, and the middle one was about $51.",
+  "means": "A gain on screen is not cash. Ask what the wallet would get if it sold everything now.",
+  "n": "26 Solana pools, live price quotes for $1,000, November 2026",
+  "kind": "measured",
+  "caveat": "Quotes, not real sales. We picked pools with sudden bursts of trading, so this is not an average of all tokens.",
+  "source": "mcp/data/facts.json#cost-to-sell-1000-of-a-small-token",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "ai_picks_trades",
+    "run_fixed_rule"
+   ]
+  },
+  "fits": "large sums in small Solana tokens"
+ },
+ {
+  "id": "bigger-trade-costs-more-per-dollar",
+  "mechanism": [
+   "memecoin_sniping",
+   "ai_agent",
+   "liquidity",
+   "costs"
+  ],
+  "keywords": [
+   "scale up",
+   "bigger size",
+   "slippage",
+   "more capital",
+   "position size",
+   "compounding"
+  ],
+  "fact": "On four volatile tokens, a trade ten times bigger cost 1.6 to 3.5 times more per dollar. In the worst case, a $500 swap cost about $1.10 and a $5,000 swap about $38.",
+  "means": "A good result with a small sum may not hold with a larger one. Ask at what size the profit was made.",
+  "n": "Live quotes for four Solana tokens at $500 to $5,000, one Sunday evening, 22 November 2026",
+  "kind": "measured",
+  "caveat": "One snapshot. SOL itself shows almost no such effect at these sizes.",
+  "source": "mcp/data/facts.json#bigger-trade-costs-more-per-dollar",
+  "rank": 3,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "ai_picks_trades"
+   ]
+  },
+  "fits": "large sums in small Solana tokens"
+ },
+ {
+  "id": "gas-is-cheap-the-swap-is-not",
+  "mechanism": [
+   "liquidity",
+   "ai_agent",
+   "market_making",
+   "costs"
+  ],
+  "keywords": [
+   "cheap gas",
+   "solana fees",
+   "no fees",
+   "rebalance bot",
+   "network fee",
+   "300 trades"
+  ],
+  "fact": "Closing and reopening a $1,900 liquidity position on Solana cost about $0.015 in network fees but $1.41 in total, because of the swap. A bot that does it 300 times pays about $423, or 22 % of its money.",
+  "means": "\"Fees are almost zero on Solana\" is true only for the network fee. Ask for the swap cost.",
+  "n": "Network fees and live quotes for one pool, November 2026",
+  "kind": "model",
+  "caveat": "One pool, calm conditions, about a third of the money swapped each time. Three other volatile pools cost $2.26 to $2.98.",
+  "source": "mcp/data/facts.json#gas-is-cheap-the-swap-is-not",
+  "rank": 3,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "liquidity_pool"
+   ],
+   "actions": [
+    "provide_liquidity"
+   ]
+  },
+  "fits": "money put into a liquidity pool"
+ },
+ {
+  "id": "live-ai-contest-fees",
+  "mechanism": [
+   "ai_agent",
+   "trend_trading",
+   "costs"
+  ],
+  "keywords": [
+   "alpha arena",
+   "ai trading contest",
+   "llm trader",
+   "best ai model",
+   "agents competition",
+   "overtrading"
+  ],
+  "fact": "In a public contest, 26 of 32 AI trading runs ended below their $10,000 start. The typical run lost about 44 %. Fees alone took $292 to $4,419 per run.",
+  "means": "One winning agent among many says little. Ask how all the others ended and what they paid in fees.",
+  "n": "32 runs, 8 AI models, bets on US stock prices, season ended 3 December 2025, public leaderboard read 21 November 2026",
+  "kind": "sourced",
+  "caveat": "The 44 % is our midpoint of two middle runs. The board may include days after the official end.",
+  "source": "https://www.alphaarena.ai/leaderboard",
+  "rank": 1,
+  "pairs": [
+   "stocks_options/ai_picks_trades"
+  ],
+  "scope": {
+   "platforms": [
+    "perps",
+    "forex_cfd",
+    "stocks_options"
+   ],
+   "actions": [
+    "ai_picks_trades"
+   ]
+  },
+  "fits": "posts where an AI model picks its own trades on stocks or futures, not a copy bot, a sniper or a fixed rule"
+ },
+ {
+  "id": "perp-fees-300-trades",
+  "mechanism": [
+   "ai_agent",
+   "trend_trading",
+   "funding",
+   "costs"
+  ],
+  "keywords": [
+   "leverage",
+   "perps",
+   "hyperliquid",
+   "10x",
+   "overnight",
+   "futures bot"
+  ],
+  "fact": "On Hyperliquid, opening and closing a $1,000 position costs about $0.90. With 10x leverage that position needs only $100. After 300 such trades the fees are $270, almost three times the $100.",
+  "means": "With leverage, fees are charged on the big number, not on your deposit. Count the trades.",
+  "n": "Published fee for small accounts, read November 2026",
+  "kind": "model",
+  "caveat": "Fee for orders filled at once. Waiting orders pay a third of it. Spread and funding are extra.",
+  "source": "mcp/data/facts.json#perp-fees-300-trades",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "perps"
+   ],
+   "actions": [
+    "ai_picks_trades",
+    "run_fixed_rule",
+    "grid_bot"
+   ]
+  },
+  "fits": "many trades with leverage on futures or perps"
+ },
+ {
+  "id": "exchange-round-trip-16-per-1000",
+  "mechanism": [
+   "ai_agent",
+   "trend_trading",
+   "costs"
+  ],
+  "keywords": [
+   "kraken",
+   "exchange bot",
+   "trading bot",
+   "market order",
+   "grid bot",
+   "day trading"
+  ],
+  "fact": "A small account on Kraken Pro pays 0.80 % for each market order. Buying and selling $1,000 of crypto costs $16. At that fee, a trade that gains 1 % still loses money.",
+  "means": "At this fee a trade must gain more than 1.6 % to break even. Ask which exchange and which fee level.",
+  "n": "Published fee for the lowest volume level, read November 2026",
+  "kind": "model",
+  "caveat": "This level ends at $2,500 of trades in 30 days, so a busy bot soon pays less. Orders that wait pay 0.40 %.",
+  "source": "mcp/data/facts.json#exchange-round-trip-16-per-1000",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "crypto_exchange"
+   ],
+   "actions": [
+    "grid_bot",
+    "run_fixed_rule",
+    "ai_picks_trades"
+   ]
+  },
+  "fits": "many market orders on a normal crypto exchange"
+ },
+ {
+  "id": "same-rule-half-the-return-after-fees",
+  "mechanism": [
+   "trend_trading",
+   "backtest",
+   "costs"
+  ],
+  "keywords": [
+   "backtest",
+   "moving average",
+   "bitcoin strategy",
+   "trend following",
+   "annual return",
+   "no fees"
+  ],
+  "fact": "A simple Bitcoin trend rule made 50.5 % a year in a backtest with no trading costs. With market-order fees on Kraken it made 27.1 %. Simply holding Bitcoin made 32.0 %.",
+  "means": "Fees can turn a rule that beats holding into one that loses to it. Ask if the backtest includes them.",
+  "n": "Backtest from January 2020 to November 2026, small account, after Spanish tax",
+  "kind": "model",
+  "caveat": "The best of 12 rules in years when Bitcoin rose a lot. It is no forecast, and we never ran it with money.",
+  "source": "mcp/data/facts.json#same-rule-half-the-return-after-fees",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "crypto_exchange"
+   ],
+   "actions": [
+    "test_rule"
+   ]
+  },
+  "fits": "backtests that do not state their fees"
+ },
+ {
+  "id": "server-bill-against-small-capital",
+  "mechanism": [
+   "ai_agent",
+   "arbitrage",
+   "liquidity",
+   "costs"
+  ],
+  "keywords": [
+   "small account",
+   "start with $100",
+   "vps",
+   "bot server",
+   "running costs",
+   "monthly cost"
+  ],
+  "fact": "The cheapest bot setup that we judged safe costs $8 to $13 a month. With $100 that is 8 % to 13 % a month before any profit. A setup with paid data and backups costs $62 to $131.",
+  "means": "With a small account, the server bill alone can decide the result. Ask if it was counted.",
+  "n": "Published prices with Spanish sales tax, read 24 November 2026",
+  "kind": "model",
+  "caveat": "We priced these setups but did not build them. The $8 server was listed as not available. AI model fees are not included.",
+  "source": "mcp/data/facts.json#server-bill-against-small-capital",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "crypto_other",
+    "liquidity_pool"
+   ],
+   "actions": [
+    "run_fixed_rule",
+    "price_gap"
+   ]
+  },
+  "fits": "bots with a small account or a monthly bill"
+ },
+ {
+  "id": "capital-needed-to-carry-a-live-bot",
+  "mechanism": [
+   "liquidity",
+   "market_making",
+   "ai_agent",
+   "costs"
+  ],
+  "keywords": [
+   "minimum capital",
+   "how much money",
+   "liquidity bot",
+   "bankroll",
+   "small account",
+   "passive income"
+  ],
+  "fact": "We estimated how much money a liquidity bot needs so that swaps and $70 a month of fixed costs take under a third of its income: $6,300 to $23,000. Without swaps it was $1,600 to $5,800.",
+  "means": "Ask what the bot costs each month and how much money stands behind it.",
+  "n": "Income of typical wallets in two Solana pools, two weeks of November 2026",
+  "kind": "model",
+  "caveat": "The weeks had unusually high trading, so normal weeks need more. One third is our own limit, not a law.",
+  "source": "mcp/data/facts.json#capital-needed-to-carry-a-live-bot",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "liquidity_pool"
+   ],
+   "actions": [
+    "provide_liquidity"
+   ]
+  },
+  "fits": "money put into a liquidity pool"
+ },
+ {
+  "id": "double-the-money-same-profit",
+  "mechanism": [
+   "arbitrage",
+   "tokenized_stocks",
+   "costs"
+  ],
+  "keywords": [
+   "scale",
+   "more capital",
+   "arbitrage bot",
+   "price gap",
+   "stock tokens",
+   "capacity"
+  ],
+  "fact": "Our paper arbitrage test on stock tokens made $6.21 in two days with $10,000. With $20,000 it made the same $6.21. With $1,000 the plan did not trade, because no version of that size had paid before.",
+  "means": "An arbitrage can be too small to pay and too thin to grow. Ask how much money was used and if more would help.",
+  "n": "Paper test, two days in December 2026, six trades",
+  "kind": "model",
+  "caveat": "Six trades on recorded prices, no real orders. One stock gave all the profit, and the test failed our rule.",
+  "source": "mcp/data/facts.json#double-the-money-same-profit",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "stocks_options"
+   ],
+   "actions": [
+    "price_gap"
+   ]
+  },
+  "fits": "bots that trade price gaps"
+ },
+ {
+  "id": "good-spot-lasts-ten-minutes",
+  "mechanism": [
+   "liquidity",
+   "market_making",
+   "costs"
+  ],
+  "keywords": [
+   "liquidity bot",
+   "high apr",
+   "fees spike",
+   "apy",
+   "first mover",
+   "volume spike"
+  ],
+  "fact": "In a burst of trading on one Solana pool, a $1,900 deposit would have held 16 % of the fee-earning money in the first 5 minutes. After 10 minutes, bigger players had cut that to under 2 %.",
+  "means": "A huge APR on screen can be shared with whoever arrives next. Ask what share the person really had.",
+  "n": "The largest burst in about 21 hours of one pool, a Saturday in November 2026",
+  "kind": "model",
+  "caveat": "One burst in one pool. The orders are real, our share is an estimate. In two other pools the rivals did not grow.",
+  "source": "mcp/data/facts.json#good-spot-lasts-ten-minutes",
+  "rank": 3,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "liquidity_pool"
+   ],
+   "actions": [
+    "provide_liquidity"
+   ]
+  },
+  "fits": "money put into a liquidity pool"
+ },
+ {
+  "id": "ai-agent-team-one-month-786-euros",
+  "mechanism": [
+   "ai_agent",
+   "costs"
+  ],
+  "keywords": [
+   "ai agents",
+   "autonomous agents",
+   "let it run",
+   "cost of agents",
+   "claude",
+   "data costs"
+  ],
+  "fact": "A team of AI agents worked 32 days on finding a crypto strategy. Data, servers and a network test cost 786 euros, without the AI subscriptions. No strategy got real money.",
+  "means": "An agent has a bill even when it finds nothing. Ask what the AI, data and servers cost.",
+  "n": "One project, 32 days, 146 decisions, November to December 2026",
+  "kind": "measured",
+  "caveat": "One project. The total is an estimate, and about 85 euros of it is unused server credit.",
+  "source": "mcp/data/facts.json#ai-agent-team-one-month-786-euros",
+  "rank": 3,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "not_named",
+    "perps",
+    "crypto_exchange",
+    "prediction_market"
+   ],
+   "actions": [
+    "ai_research"
+   ]
+  },
+  "fits": "research or checks that an AI did"
+ },
+ {
+  "id": "polymarket-bitcoin-both-sides-fee",
+  "mechanism": [
+   "prediction_market",
+   "arbitrage",
+   "costs"
+  ],
+  "keywords": [
+   "5-minute bitcoin",
+   "up and down",
+   "both sides",
+   "merge",
+   "combined cost",
+   "hedged pair"
+  ],
+  "fact": "On Polymarket's 5- and 15-minute Bitcoin markets, market orders for one Up and one Down share near 50 cents cost about 2.5 cents in fees (November 2026). The pair must cost under 97.5 cents. Waiting orders pay no fee.",
+  "means": "Ask if the bot uses market orders or waiting orders. The same pair price can be a gain or a loss.",
+  "n": "Fee page read 21 November 2026, one day after new rules started. The 2.5 cents is our arithmetic",
+  "kind": "model",
+  "caveat": "Near 50 cents only; the fee is lower far from 50 cents. Very large traders get 10 % to 60 % of the fee back.",
+  "source": "https://docs.polymarket.com/trading/fees.md",
+  "rank": 2,
+  "pairs": [
+   "prediction_market/quote_both_sides",
+   "prediction_market/price_gap"
+  ],
+  "scope": {
+   "platforms": [
+    "prediction_market"
+   ],
+   "actions": [
+    "quote_both_sides",
+    "price_gap"
+   ]
+  },
+  "fits": "bots that buy both sides of a short crypto market on Polymarket"
+ },
+ {
+  "id": "polymarket-bitcoin-one-side-break-even",
+  "mechanism": [
+   "prediction_market",
+   "costs"
+  ],
+  "keywords": [
+   "5-minute bitcoin",
+   "up or down",
+   "win rate",
+   "accuracy",
+   "50 cents",
+   "btc prediction bot"
+  ],
+  "fact": "A market order at 50 cents on Polymarket's 5- or 15-minute Bitcoin markets pays a fee of 1.25 cents a share (November 2026). A bot that always buys there must be right 51.25 % of the time to break even.",
+  "means": "Compare the win rate with the average price paid plus the fee, not with 50 %.",
+  "n": "Fee page read 21 November 2026, one day after new rules started. The break-even is our arithmetic",
+  "kind": "model",
+  "caveat": "At another price, the break-even is that price plus its fee. Very large traders get 10 % to 60 % of the fee back.",
+  "source": "https://docs.polymarket.com/trading/fees.md",
+  "rank": 2,
+  "pairs": [
+   "prediction_market/ai_picks_trades",
+   "prediction_market/run_fixed_rule"
+  ],
+  "scope": {
+   "platforms": [
+    "prediction_market"
+   ],
+   "actions": [
+    "ai_picks_trades",
+    "run_fixed_rule",
+    "bet_on_outcome"
+   ]
+  },
+  "fits": "bots that bet on one side of a short crypto market on Polymarket"
+ },
+ {
+  "id": "polymarket-bitcoin-95-cent-share",
+  "mechanism": [
+   "prediction_market",
+   "costs"
+  ],
+  "keywords": [
+   "5-minute bitcoin",
+   "99 cents",
+   "near certain",
+   "high win rate",
+   "last seconds",
+   "thin margin"
+  ],
+  "fact": "On Polymarket's 5- and 15-minute Bitcoin markets, a 95-cent share bought with a market order earns about 4.8 cents after the fee if it wins. If it loses, about 95 cents are gone. One loss cancels about 20 wins.",
+  "means": "At this price, a bot that wins 95 % of its bets still loses a little. Ask how many losses the period holds.",
+  "n": "Fee page read 21 November 2026, one day after new rules started. The rest is our arithmetic for one price",
+  "kind": "model",
+  "caveat": "Arithmetic with the November 2026 fee, not a test of a bot. At 99 cents one loss cancels about 104 wins.",
+  "source": "https://docs.polymarket.com/trading/fees.md",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "prediction_market"
+   ],
+   "actions": [
+    "bet_on_outcome",
+    "run_fixed_rule"
+   ]
+  },
+  "fits": "bots or traders on Polymarket or Kalshi"
+ },
+ {
+  "id": "polymarket-short-crypto-rewards-ended",
+  "mechanism": [
+   "prediction_market",
+   "market_making",
+   "airdrop_rewards"
+  ],
+  "keywords": [
+   "liquidity rewards",
+   "5-minute",
+   "15-minute",
+   "market maker",
+   "august"
+  ],
+  "fact": "For August 2026 Polymarket set aside up to $1 million in rewards for waiting orders on short crypto markets: up to $550,000 for 5-minute, $350,000 for 15-minute and $100,000 for 4-hour markets. By November 2026 the program had ended.",
+  "means": "If the profit includes August 2026, ask how much of it was this reward.",
+  "n": "One program, August 2026, page read 21 November 2026",
+  "kind": "sourced",
+  "caveat": "These are upper limits. We do not know how much was paid or to whom, and we did not check later programs.",
+  "source": "https://docs.polymarket.com/programs/liquidity-rewards.md",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "prediction_market"
+   ],
+   "actions": [
+    "earn_rebates",
+    "quote_both_sides"
+   ]
+  },
+  "fits": "bots or traders on Polymarket or Kalshi"
+ },
+ {
+  "id": "polymarket-big-makers-earn-more-per-fill",
+  "mechanism": [
+   "prediction_market",
+   "market_making"
+  ],
+  "keywords": [
+   "market maker",
+   "maker bot",
+   "spread",
+   "fills",
+   "polymarket maker"
+  ],
+  "fact": "One analyst measured Polymarket's waiting orders one minute after each fill, to March 2026. On average every size group was ahead. The smallest tenth of traders was ahead about 1 cent a fill, the largest tenth $1.97.",
+  "means": "Dollars a fill of a big trader say nothing about a small copy. Ask for the order size and the final profit.",
+  "n": "About 327 million fills in the busiest markets, 915,852 trader addresses, to March 2026",
+  "kind": "sourced",
+  "caveat": "Not adjusted for order size, so bigger orders may explain the gap. It ignores what happens until the market ends. A web note, not reviewed.",
+  "source": "https://avdheshcharjan.github.io/notes/polymarket-mm.html",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "prediction_market"
+   ],
+   "actions": [
+    "earn_rebates",
+    "quote_both_sides"
+   ]
+  },
+  "fits": "bots or traders on Polymarket or Kalshi"
+ },
+ {
+  "id": "ai-contest-crypto-futures-season",
+  "mechanism": [
+   "ai_agent",
+   "trend_trading"
+  ],
+  "keywords": [
+   "grok",
+   "claude",
+   "chatgpt",
+   "ai trading bot",
+   "leverage",
+   "alpha arena"
+  ],
+  "fact": "In late 2025, six AI models each traded $10,000 of real money in crypto futures on Hyperliquid for about two weeks. Two gained: Qwen ended at $12,231, DeepSeek at $10,489. Claude ended at $5,799, Grok at $4,208 and GPT-5 at $4,126.",
+  "means": "The same kind of AI, alone with real money, lost about half in four of six cases.",
+  "n": "6 models, one run each, 18 October to 3 November 2025",
+  "kind": "sourced",
+  "caveat": "One run a model, one short period, older model versions. The end values come from a news site.",
+  "source": "https://forklog.com/en/four-out-of-six-ai-models-suffer-losses-in-trading-tournament/",
+  "rank": 2,
+  "pairs": [
+   "perps/ai_picks_trades"
+  ],
+  "scope": {
+   "platforms": [
+    "perps",
+    "crypto_exchange"
+   ],
+   "actions": [
+    "ai_picks_trades"
+   ]
+  },
+  "fits": "an AI model that trades crypto futures alone"
+ },
+ {
+  "id": "grok-had-the-best-and-the-worst-run",
+  "mechanism": [
+   "ai_agent",
+   "trend_trading"
+  ],
+  "keywords": [
+   "grok",
+   "grok bot",
+   "win rate",
+   "ai trading",
+   "stocks",
+   "best model"
+  ],
+  "fact": "In a public contest, AI models traded US stock futures alone. 26 of the 32 runs ended with a loss. Versions of Grok made both the best run, +34.6 %, and the worst, -96.2 %.",
+  "means": "One good Grok screenshot says little. Ask for every run of the same bot, losers too.",
+  "n": "32 runs of 8 AI models, $10,000 each, late 2025, public board read 21 November 2026",
+  "kind": "sourced",
+  "caveat": "The best and the worst were different Grok versions. The board may include days after the official end on 3 December 2025.",
+  "source": "https://www.alphaarena.ai/leaderboard",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "stocks_options"
+   ],
+   "actions": [
+    "ai_picks_trades"
+   ]
+  },
+  "fits": "research or checks that an AI did"
+ },
+ {
+  "id": "company-ran-43-ai-agents",
+  "mechanism": [
+   "ai_agent",
+   "trend_trading"
+  ],
+  "keywords": [
+   "ai agent",
+   "autonomous trading",
+   "small account",
+   "hyperliquid",
+   "many agents"
+  ],
+  "fact": "A company that sells AI trading agents ran 43 of them on Hyperliquid with $1,000 each. It wrote: \"Some made money. Many lost.\" One lost 58.5 % over 1,078 trades. Nine lost more than $3,000 together through one software error.",
+  "means": "Even the seller reports many losing agents. Ask how the other agents of the same person ended.",
+  "n": "43 agents, $1,000 each, company post of 2 April 2026",
+  "kind": "sourced",
+  "caveat": "The company gave no total result. We could not check its figures. Another of its posts shows one agent with a large gain.",
+  "source": "https://senpi.ai/resources/blog/running-43-autonomous-hyperliquid-agents",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "perps",
+    "crypto_exchange"
+   ],
+   "actions": [
+    "ai_picks_trades"
+   ]
+  },
+  "fits": "research or checks that an AI did"
+ },
+ {
+  "id": "ai-picks-memecoin-traders-to-copy",
+  "mechanism": [
+   "ai_agent",
+   "copy_trading"
+  ],
+  "keywords": [
+   "grok picks",
+   "smart money",
+   "copy trading",
+   "kol wallets",
+   "pump.fun",
+   "select traders"
+  ],
+  "fact": "In a 2026 study, a team of AI agents chose pump.fun traders to copy. On past data, the chosen traders gained 14 % a trade, but a copier only an estimated 3 %. With simpler statistical choices, the copier lost.",
+  "means": "Most of the gain is lost between the trader and the copier. Ask for real copied trades, not the trader's own result.",
+  "n": "About 6,000 coins, study of January 2026, dates of the trades not given",
+  "kind": "sourced",
+  "caveat": "A simulation with a 1 % fee and price impact, no real money. The authors tested their own AI system.",
+  "source": "https://arxiv.org/abs/2601.08641",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "copy_trader"
+   ]
+  },
+  "fits": "research or checks that an AI did"
+ },
+ {
+  "id": "top-memecoin-traders-win-under-half",
+  "mechanism": [
+   "copy_trading",
+   "memecoin_sniping"
+  ],
+  "keywords": [
+   "win rate",
+   "top traders",
+   "kol",
+   "leaderboard",
+   "hit rate",
+   "smart wallet"
+  ],
+  "fact": "On a public leaderboard of Solana memecoin traders, the 50 with the most profit won only 35 % to 44 % of the time, all counted together. In each saved list, only 1 to 4 of the 50 won 70 % or more.",
+  "means": "A win rate of 70 % is possible but rare, even among the winners. Ask for the total profit, not the win rate.",
+  "n": "Top 50 traders, six saved 30-day lists, June to November 2026, our count",
+  "kind": "sourced",
+  "caveat": "Wins and losses are the leaderboard's own numbers. It ranks by profit and shows only winners, so ordinary traders are not in it.",
+  "source": "https://kolscan.io/leaderboard",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "copy_trader"
+   ]
+  },
+  "fits": "copying wallets, traders, vaults or signals"
+ },
+ {
+  "id": "pumpfun-wallets-that-made-10000",
+  "mechanism": [
+   "memecoin_sniping"
+  ],
+  "keywords": [
+   "pump.fun",
+   "made $10k",
+   "memecoin profit",
+   "wallets",
+   "turned into"
+  ],
+  "fact": "Of 13.55 million pump.fun wallets counted up to January 2025, 55,296 had taken more than $10,000 in profit. That is about 4 in 1,000. Only 293 had taken more than $1 million.",
+  "means": "A post with a five-figure gain shows a rare wallet, not the usual result.",
+  "n": "13.55 million wallets, whole life to 10 January 2025",
+  "kind": "sourced",
+  "caveat": "Only profit already taken, without trades after a coin left pump.fun. Another analyst said the true number may be ten times higher.",
+  "source": "https://cointelegraph.com/news/pump-fun-crypto-traders-majority-do-not-realize-profits-dune-data",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "ai_picks_trades",
+    "run_fixed_rule",
+    "buy_and_hold",
+    "copy_trader"
+   ]
+  },
+  "fits": "trades in new or small Solana memecoins"
+ },
+ {
+  "id": "influencer-coins-after-three-months",
+  "mechanism": [
+   "memecoin_sniping",
+   "copy_trading"
+  ],
+  "keywords": [
+   "influencer",
+   "call",
+   "signal",
+   "promoted token",
+   "gem",
+   "kol call"
+  ],
+  "fact": "A 2024 report followed 1,567 memecoins promoted by 377 X influencers. After one week, 80 % of the coins were down more than 70 %. After three months, 86 % were down 90 % or more.",
+  "means": "Ask what happened to all the earlier calls of the same account, not only to this one.",
+  "n": "1,567 tokens, 377 influencers, 3 months, report of November 2024",
+  "kind": "sourced",
+  "caveat": "Press summary of one report. It covers promoted memecoins, not futures signals with a stop-loss.",
+  "source": "https://www.cryptopolitan.com/coinwire-report-on-memecoin-influencers/",
+  "rank": 2,
+  "pairs": [
+   "new_tokens/signal_group"
+  ],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "signal_group",
+    "buy_and_hold"
+   ]
+  },
+  "fits": "coins that an account or a group promotes"
+ },
+ {
+  "id": "funding-lighter-against-hyperliquid",
+  "mechanism": [
+   "funding",
+   "arbitrage",
+   "costs"
+  ],
+  "keywords": [
+   "funding rate arbitrage",
+   "lighter",
+   "hyperliquid",
+   "long short",
+   "delta neutral",
+   "dydx"
+  ],
+  "fact": "A public test on 208 days of past data tried to earn the funding gap between Hyperliquid and Lighter. On Bitcoin, Ether and HYPE it made one trade and 2 cents. On 81 coins, 437 trades made $30.62 after fees.",
+  "means": "On big coins the gap rarely pays the fees. Ask which coins, how much money a trade, and the profit after fees.",
+  "n": "208 days, $20 of margin a trade, published November 2026",
+  "kind": "sourced",
+  "caveat": "One author, no real money. The 81-coin run came before a bug fix and had no limit on open trades.",
+  "source": "https://github.com/Jesseliverse01/perpetual-arbitrage-skill",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "perps",
+    "crypto_exchange"
+   ],
+   "actions": [
+    "collect_funding"
+   ]
+  },
+  "fits": "funding-rate or delta-neutral yield"
+ },
+ {
+  "id": "funding-last-year-by-coin",
+  "mechanism": [
+   "funding",
+   "arbitrage",
+   "costs"
+  ],
+  "keywords": [
+   "funding",
+   "spot long perp short",
+   "delta neutral",
+   "sol funding",
+   "hype",
+   "collect funding"
+  ],
+  "fact": "Holding a coin and betting against it on Hyperliquid collects a fee called funding. In a model of the year to November 2026, this made 3.7 % a year on Bitcoin, 0.1 % on Solana and 5.8 % on HYPE, after costs.",
+  "means": "The coin and the year decide the result. Ask for both before you believe a yearly rate.",
+  "n": "3 of 12 coins tested, $10,000 at 2x, real funding rates, 385 days to 21 November 2026",
+  "kind": "model",
+  "caveat": "HYPE looks good only in hindsight. Bitcoin and Solana fell a lot, and funding is then low. Rising markets paid far more.",
+  "source": "mcp/data/facts.json#funding-last-year-by-coin",
+  "rank": 2,
+  "pairs": [
+   "perps/collect_funding",
+   "crypto_exchange/collect_funding"
+  ],
+  "scope": {
+   "platforms": [
+    "perps",
+    "crypto_exchange"
+   ],
+   "actions": [
+    "collect_funding"
+   ]
+  },
+  "fits": "funding arbitrage on crypto futures"
+ },
+ {
+  "id": "hedges-closed-by-force-in-a-crash",
+  "mechanism": [
+   "funding",
+   "arbitrage"
+  ],
+  "keywords": [
+   "delta neutral",
+   "hedge",
+   "auto deleveraging",
+   "adl",
+   "crash",
+   "short perp",
+   "10 october"
+  ],
+  "fact": "In the crash of 10 October 2025, Hyperliquid closed $2.1 billion of positions by force in 12 minutes, across 19,337 wallets. This emergency rule takes profitable positions first, so a short that protects your coins can be closed.",
+  "means": "A hedge on an exchange can vanish in a crash. Ask what happened to this strategy on that day.",
+  "n": "One event, 34,983 forced closes, 162 markets, 10 October 2025",
+  "kind": "sourced",
+  "caveat": "The totals come from a study of trade records. Traders reported lost hedges, but nobody published how much they lost.",
+  "source": "https://arxiv.org/abs/2512.01112",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "perps",
+    "crypto_exchange"
+   ],
+   "actions": [
+    "collect_funding"
+   ]
+  },
+  "fits": "funding-rate or delta-neutral yield"
+ },
+ {
+  "id": "hyperliquid-small-maker-pays",
+  "mechanism": [
+   "market_making",
+   "costs"
+  ],
+  "keywords": [
+   "maker rebate",
+   "market making",
+   "limit orders",
+   "maker fee",
+   "spread bot"
+  ],
+  "fact": "In November 2026, a new or small Hyperliquid account paid 0.015 % on waiting orders and 0.045 % on market orders. The next level needs over $5 million traded in 14 days. So $1 million in waiting orders costs $150.",
+  "means": "A bot that lives from payments for waiting orders has a fee level that a small copy does not have.",
+  "n": "Hyperliquid fee page, read 21 and 22 November 2026",
+  "kind": "sourced",
+  "caveat": "Futures fees only, and the page can change. Locking up the exchange's own coin gives a discount. We tested no such bot there.",
+  "source": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees",
+  "rank": 2,
+  "pairs": [
+   "perps/quote_both_sides"
+  ],
+  "scope": {
+   "platforms": [
+    "perps"
+   ],
+   "actions": [
+    "quote_both_sides",
+    "grid_bot"
+   ]
+  },
+  "fits": "market making on crypto futures"
+ },
+ {
+  "id": "bitcoin-breakout-rule-against-holding",
+  "mechanism": [
+   "trend_trading",
+   "backtest"
+  ],
+  "keywords": [
+   "breakout",
+   "highest high",
+   "48 candles",
+   "donchian",
+   "btc trading bot",
+   "backtest"
+  ],
+  "fact": "We tested a breakout rule on past Bitcoin prices from 2020 to November 2026, with fees. Buying above the 20-day high made 16.9 % a year. The 55-day version made 33.3 %. Simply holding made 35.9 %.",
+  "means": "Ask for the result against simply holding Bitcoin over the same years.",
+  "n": "Daily prices in euros, 1 January 2020 to 20 November 2026, before tax",
+  "kind": "model",
+  "caveat": "Daily, not hourly. The 55-day version fell 41 % at worst, holding 71 %. Another simple rule, the 50-day average, beat holding (43.5 %).",
+  "source": "mcp/data/facts.json#bitcoin-breakout-rule-against-holding",
+  "rank": 2,
+  "pairs": [
+   "crypto_exchange/test_rule",
+   "crypto_exchange/run_fixed_rule"
+  ],
+  "scope": {
+   "platforms": [
+    "perps",
+    "crypto_exchange"
+   ],
+   "actions": [
+    "run_fixed_rule",
+    "test_rule"
+   ]
+  },
+  "fits": "chart rules on Bitcoin or large coins"
+ },
+ {
+  "id": "bitcoin-trend-rules-win-only-in-falls",
+  "mechanism": [
+   "trend_trading",
+   "backtest"
+  ],
+  "keywords": [
+   "trend following",
+   "moving average",
+   "beat bitcoin",
+   "bear market",
+   "hold",
+   "systematic bot"
+  ],
+  "fact": "We tested three Bitcoin trend rules on prices from 2014 to November 2026. In all 6 big falls they lost less than holding, typically by 25 to 34 points. In all 5 big rises they made far less than holding.",
+  "means": "Ask if the posted months were a rise or a fall. That can explain most of the result.",
+  "n": "3 rules, 11 rises and falls of Bitcoin, July 2014 to November 2026",
+  "kind": "model",
+  "caveat": "Backtest with fees, before tax. The dates are known only afterwards; the last fall was not over. In rises, the typical gap exceeded 370 points.",
+  "source": "mcp/data/facts.json#bitcoin-trend-rules-win-only-in-falls",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "perps",
+    "crypto_exchange"
+   ],
+   "actions": [
+    "run_fixed_rule",
+    "test_rule"
+   ]
+  },
+  "fits": "rules on price charts, backtests of such rules"
+ },
+ {
+  "id": "published-stock-signals-fade",
+  "mechanism": [
+   "backtest",
+   "trend_trading"
+  ],
+  "keywords": [
+   "published study",
+   "stock factor",
+   "idiosyncratic volatility",
+   "sector rotation",
+   "out of sample",
+   "anomaly"
+  ],
+  "fact": "A 2016 study checked published signals that predict stock returns. Their gains were 26 % smaller on data that the authors had not used, and 58 % smaller after publication.",
+  "means": "If the idea comes from a famous paper, expect much less than the paper shows.",
+  "n": "97 published stock signals, one study in the Journal of Finance, 2016",
+  "kind": "sourced",
+  "caveat": "An average over many signals. It says nothing about one named rule. We did not test stock rules ourselves.",
+  "source": "https://doi.org/10.1111/jofi.12365",
+  "rank": 2,
+  "pairs": [
+   "stocks_options/test_rule"
+  ],
+  "scope": {
+   "platforms": [
+    "stocks_options"
+   ],
+   "actions": [
+    "test_rule",
+    "run_fixed_rule"
+   ]
+  },
+  "fits": "rules for stocks from a backtest or a study"
+ },
+ {
+  "id": "memecoin-pool-fees-come-first-then-price-falls",
+  "mechanism": [
+   "liquidity",
+   "memecoin_sniping"
+  ],
+  "keywords": [
+   "lp fees",
+   "memecoin vault",
+   "liquidity pool",
+   "first day fees",
+   "new token pool"
+  ],
+  "fact": "We followed 212 new Solana trading pools with $1 million or more traded on day one. That day brought 52 % of all their fees of three weeks. By day 21, the typical token price was 30 % of its day-one price.",
+  "means": "Fees of the first day do not continue at that rate. Ask what the token price did after it.",
+  "n": "212 Meteora pools created from 15 September 2026, each followed for 21 days",
+  "kind": "measured",
+  "caveat": "Only the busiest new pools; most smaller ones died within three weeks. About one in five of the 212 ended above its day-one price.",
+  "source": "mcp/data/facts.json#memecoin-pool-fees-come-first-then-price-falls",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "liquidity_pool"
+   ],
+   "actions": [
+    "provide_liquidity"
+   ]
+  },
+  "fits": "money put into a liquidity pool"
+ },
+ {
+  "id": "usdd-fell-below-a-dollar-eight-times",
+  "mechanism": [
+   "stablecoin",
+   "yield_lending"
+  ],
+  "keywords": [
+   "usdd",
+   "tron",
+   "justin sun",
+   "stablecoin yield",
+   "peg",
+   "usdd earn"
+  ],
+  "fact": "From March 2023 to November 2026, public price data show the stablecoin USDD 1 % or more below one dollar in 8 episodes. The deepest was 6.8 %, in March 2023. The latest was 2.6 %, for about one hour, in October 2026.",
+  "means": "If you must sell in such a fall, you can lose months of yield. Compare the yield with this risk.",
+  "n": "8 episodes, 1 March 2023 to 21 November 2026, hourly prices",
+  "kind": "measured",
+  "caveat": "Average public prices, which sometimes show falls that nobody could trade. Three of the eight lasted only about one hourly reading.",
+  "source": "mcp/data/facts.json#usdd-fell-below-a-dollar-eight-times",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "dollar_yield"
+   ],
+   "actions": [
+    "deposit_for_yield"
+   ]
+  },
+  "fits": "stablecoin yields and depegs"
+ },
+ {
+  "id": "top-10-traders-drop-off-the-board",
+  "mechanism": [
+   "copy_trading",
+   "memecoin_sniping"
+  ],
+  "keywords": [
+   "top trader",
+   "leaderboard",
+   "smart money",
+   "KOL wallet",
+   "best wallets",
+   "copy the winners"
+  ],
+  "fact": "Of the 10 best Solana memecoin traders on a public leaderboard in August 2026, 2 were still in the top 50 in November. Of the traders ranked 11 to 50, 16 of 40 were.",
+  "means": "A top rank is a photo of the past. Ask how the wallet did after somebody picked it, not before.",
+  "n": "50 ranked wallets, 30-day lists of 12 August and 21 November 2026",
+  "kind": "measured",
+  "caveat": "Ten names are few. From June to August, 8 of the top 10 had stayed. Missing means outside the top 50, not a loss.",
+  "source": "mcp/data/facts.json#top-10-traders-drop-off-the-board",
+  "rank": 1,
+  "pairs": [
+   "new_tokens/copy_trader"
+  ],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "copy_trader"
+   ]
+  },
+  "fits": "copying wallets, traders, vaults or signals"
+ },
+ {
+  "id": "price-already-moved-when-you-copy",
+  "mechanism": [
+   "copy_trading",
+   "memecoin_sniping",
+   "ai_agent"
+  ],
+  "keywords": [
+   "copy trading bot",
+   "follow wallets",
+   "whale alert",
+   "instant copy",
+   "same entry",
+   "latency"
+  ],
+  "fact": "When a followed Solana trader bought, the price at the end of that minute was typically 11 % above his price. After he sold, it was typically 6 % below. Of 33 simulated copies one hour late, 2 made a gain.",
+  "means": "The result of the leader is not the result of the follower. Ask for the prices that the copier paid.",
+  "n": "28 buys, 26 sales and 33 simulated copies of leaderboard wallets, 21 August to 20 November 2026",
+  "kind": "model",
+  "caveat": "Small sample, wide spread: in a quarter of the buys the price ended 3 % or more lower. The copies are simulated, not real orders.",
+  "source": "mcp/data/facts.json#price-already-moved-when-you-copy",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "copy_trader"
+   ]
+  },
+  "fits": "copying wallets, traders, vaults or signals"
+ },
+ {
+  "id": "best-vaults-then-did-worse",
+  "mechanism": [
+   "copy_trading",
+   "ai_agent",
+   "trend_trading"
+  ],
+  "keywords": [
+   "Hyperliquid vault",
+   "top vault",
+   "copy a perp trader",
+   "track record",
+   "+223%",
+   "deposit in a vault"
+  ],
+  "fact": "We picked the 24 best of 235 Hyperliquid trading vaults on three months of results. In the next three months a follower lost 12.9 % on average. In the vaults we did not pick, the loss was 6.3 %.",
+  "means": "Three good months did not predict the next three. Ask for results after the date on which the vault was recommended.",
+  "n": "235 vaults with 10,000 USD or more, closed ones included, 21 May to 20 November 2026",
+  "kind": "measured",
+  "caveat": "A few huge losses drive the average. More picks than others gained (46 % against 31 %). The gap can be luck.",
+  "source": "mcp/data/facts.json#best-vaults-then-did-worse",
+  "rank": 1,
+  "pairs": [
+   "perps/copy_trader"
+  ],
+  "scope": {
+   "platforms": [
+    "perps",
+    "not_named"
+   ],
+   "actions": [
+    "copy_trader"
+   ]
+  },
+  "fits": "vaults, or copying one trader or bot picked for its results"
+ },
+ {
+  "id": "three-of-four-vaults-lost-money",
+  "mechanism": [
+   "copy_trading",
+   "trend_trading",
+   "ai_agent"
+  ],
+  "keywords": [
+   "vault",
+   "perps bot",
+   "leveraged trading",
+   "lifetime profit",
+   "automated trader",
+   "Hyperliquid"
+  ],
+  "fact": "Hyperliquid data lists 9,470 trading vaults run by users. Of those with any gain or loss, 26 % were ahead over their whole life. All of them together lost 98.3 million USD.",
+  "means": "Most vaults lost money. When a post shows one winner, ask how it was chosen and when.",
+  "n": "9,470 user vaults, whole life to 21 November 2026",
+  "kind": "measured",
+  "caveat": "It counts vaults, not depositors. Money of the owners is included. Of the 61 vaults that hold 100,000 USD or more, 56 % were ahead.",
+  "source": "mcp/data/facts.json#three-of-four-vaults-lost-money",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "perps"
+   ],
+   "actions": [
+    "copy_trader"
+   ]
+  },
+  "fits": "public vaults or leveraged bots that take money from others"
+ },
+ {
+  "id": "famous-wallets-are-swarmed-by-bots",
+  "mechanism": [
+   "copy_trading",
+   "memecoin_sniping"
+  ],
+  "keywords": [
+   "KOL wallet",
+   "track wallets",
+   "copy bot",
+   "first to copy",
+   "wallet tracker",
+   "speed"
+  ],
+  "fact": "For 24 of 190 Solana trader wallets on a public leaderboard, the newest 1,000 transactions that name the wallet covered only 31 seconds in the typical case. Nearly all of those transactions had failed.",
+  "means": "A famous wallet may already be watched by machines. Ask how a person who copies it can be faster.",
+  "n": "190 leaderboard wallets, newest 1,000 transactions of each, 21 November 2026",
+  "kind": "measured",
+  "caveat": "We measured the traffic only. That bots send it to copy the wallet is our reading, not proved.",
+  "source": "mcp/data/facts.json#famous-wallets-are-swarmed-by-bots",
+  "rank": 3,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "copy_trader"
+   ]
+  },
+  "fits": "copying wallets, traders, vaults or signals"
+ },
+ {
+  "id": "polymarket-copy-paper-gain-one-trade",
+  "mechanism": [
+   "prediction_market",
+   "copy_trading",
+   "ai_agent"
+  ],
+  "keywords": [
+   "Polymarket bot",
+   "copy Polymarket wallet",
+   "smart money",
+   "paper trading",
+   "win rate",
+   "Polymarket whale"
+  ],
+  "fact": "Researchers copied profitable Polymarket wallets. On paper, 283 copies gained 44 USD, but without the single best trade they lost 12 USD. With real money, 20 buys lost 3 USD. The typical copy came 112 seconds late.",
+  "means": "Take out the best trade and look again. Then ask for real fills, not paper ones.",
+  "n": "1,101 candidate wallets, 283 paper copies, 20 real buys, 6 to 24 October 2026",
+  "kind": "sourced",
+  "caveat": "One preprint by other authors, 18 days of data. Twenty real buys are very few.",
+  "source": "https://arxiv.org/abs/2610.34754",
+  "rank": 1,
+  "pairs": [
+   "prediction_market/copy_trader"
+  ],
+  "scope": {
+   "platforms": [
+    "prediction_market"
+   ],
+   "actions": [
+    "copy_trader",
+    "paper_vs_real"
+   ]
+  },
+  "fits": "copying Polymarket wallets"
+ },
+ {
+  "id": "social-copy-app-6-percent-won",
+  "mechanism": [
+   "copy_trading",
+   "memecoin_sniping"
+  ],
+  "keywords": [
+   "copy trading app",
+   "social trading",
+   "follow friends trades",
+   "everyone is making money",
+   "fomo app",
+   "copiers"
+  ],
+  "fact": "On a popular app where people copy the trades of others, 6.16 % of 292,000 wallets were in profit over three months. Only 25 wallets made more than 10,000 USD.",
+  "means": "Ask what the followers earned, not the leader. For the 11 copy bots we checked, we found no published follower results.",
+  "n": "292,000 wallets, three months, study published in August 2026",
+  "kind": "sourced",
+  "caveat": "Study by a trading firm, read in the press. We did not see the method. It counts all users, not only copiers.",
+  "source": "https://yellow.com/news/fomo-copy-trading-94-percent-wallet-losses",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "copy_trader"
+   ]
+  },
+  "fits": "apps or groups where people copy the trades of others"
+ },
+ {
+  "id": "small-copy-trades-pay-10-percent",
+  "mechanism": [
+   "copy_trading",
+   "memecoin_sniping",
+   "costs",
+   "ai_agent"
+  ],
+  "keywords": [
+   "start with $60",
+   "small account",
+   "Telegram bot",
+   "0.1 SOL",
+   "bot fees",
+   "priority fee"
+  ],
+  "fact": "Copy bots usually take about 1 % to buy and 1 % to sell. The speed fees that one bot suggests add about 8 % on a trade of 0.1 SOL (about 7 USD). So a tiny trade starts about 10 % behind.",
+  "means": "A post that starts with 60 USD and many small trades must show fees. Ask for the total fees paid.",
+  "n": "Fee pages of the main Solana copy bots, November 2026",
+  "kind": "model",
+  "caveat": "Our arithmetic, without pool fees or price slippage. Some apps charge less than 1 %. On bigger trades the 8 % shrinks fast.",
+  "source": "mcp/data/facts.json#small-copy-trades-pay-10-percent",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "copy_trader"
+   ]
+  },
+  "fits": "copying wallets, traders, vaults or signals"
+ },
+ {
+  "id": "new-memecoins-alive-after-30-days",
+  "mechanism": [
+   "memecoin_sniping",
+   "ai_agent"
+  ],
+  "keywords": [
+   "new token",
+   "graduated",
+   "memecoin bot",
+   "next 100x",
+   "early entry",
+   "pump.fun"
+  ],
+  "fact": "We followed 320 random pump.fun coins that reached the open market with a normal amount of money in the pool. After 30 days, 4 still traded with 10,000 USD or more of real money behind them.",
+  "means": "The coin in the post is a survivor. Ask how many coins the bot bought and what the dead ones cost.",
+  "n": "320 random coins that reached the open market from late May to late August 2026, dead ones included",
+  "kind": "model",
+  "caveat": "One launch site, three months. Coins that opened almost empty are not counted. The money in the pool is computed from price.",
+  "source": "mcp/data/facts.json#new-memecoins-alive-after-30-days",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "buy_and_hold"
+   ]
+  },
+  "fits": "new memecoins held for days or weeks"
+ },
+ {
+  "id": "safe-token-checks-filter-nothing",
+  "mechanism": [
+   "memecoin_sniping",
+   "ai_agent"
+  ],
+  "keywords": [
+   "rug check",
+   "LP burned",
+   "mint revoked",
+   "safe token",
+   "token scanner",
+   "anti-rug"
+  ],
+  "fact": "All 624 pump.fun coins we checked passed the usual safety checks: nobody can pull the liquidity, mint or freeze. Still, 71 % of the earlier and 84 % of the later launches fell 90 % or more within a day.",
+  "means": "A green safety check says that the pool cannot be pulled. It does not say that holders will not sell on you.",
+  "n": "624 pools checked, 320 price paths, coins that reached the open market from late May to late August 2026",
+  "kind": "model",
+  "caveat": "The checks were read on the chain. The crash share is computed from prices. Coins from other sites can differ.",
+  "source": "mcp/data/facts.json#safe-token-checks-filter-nothing",
+  "rank": 2,
+  "pairs": [
+   "new_tokens/ai_picks_trades",
+   "new_tokens/run_fixed_rule"
+  ],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "ai_picks_trades",
+    "run_fixed_rule"
+   ]
+  },
+  "fits": "trades in new or small Solana memecoins"
+ },
+ {
+  "id": "buy-ten-minutes-after-launch",
+  "mechanism": [
+   "memecoin_sniping",
+   "ai_agent",
+   "trend_trading"
+  ],
+  "keywords": [
+   "sniper bot",
+   "buy at launch",
+   "ape in",
+   "10x",
+   "memecoin bot",
+   "early buyer"
+  ],
+  "fact": "Buying a pump.fun coin 10 minutes after it reached the open market and holding 7 days lost 94 % in the typical case, after costs. One coin of the 320 made more than ten times the money.",
+  "means": "One big win is what such a lottery shows. Ask for all trades of the bot, with the losers.",
+  "n": "320 random coins, 50 EUR for each trade, late May to late August 2026",
+  "kind": "model",
+  "caveat": "Simulated trades with a fixed holding time. Selling rules and faster entries were not tested.",
+  "source": "mcp/data/facts.json#buy-ten-minutes-after-launch",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "ai_picks_trades",
+    "run_fixed_rule"
+   ]
+  },
+  "fits": "new Solana memecoins held for hours or days"
+ },
+ {
+  "id": "spreading-over-32-memecoins",
+  "mechanism": [
+   "memecoin_sniping",
+   "ai_agent"
+  ],
+  "keywords": [
+   "many small bets",
+   "diversify memecoins",
+   "12 agents",
+   "one winner pays",
+   "basket of tokens",
+   "high volume bot"
+  ],
+  "fact": "We simulated many baskets of 32 pump.fun coins, 50 EUR in each, bought one hour after they reached the open market and held a week. Only 1 % to 5 % of baskets gained. The average loss was 45 % to 50 %.",
+  "means": "More small bets did not fix a losing bet. \"One winner pays for all\" was rare in this data.",
+  "n": "100,000 simulated baskets drawn from 320 random coins, late May to late August 2026",
+  "kind": "model",
+  "caveat": "Fixed holding time, one launch site. With only the coins launched after 21 July 2026, about 0 % of baskets gained.",
+  "source": "mcp/data/facts.json#spreading-over-32-memecoins",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "ai_picks_trades",
+    "run_fixed_rule"
+   ]
+  },
+  "fits": "bots that spread small bets over many new memecoins"
+ },
+ {
+  "id": "creators-snipe-their-own-coins",
+  "mechanism": [
+   "memecoin_sniping",
+   "ai_agent"
+  ],
+  "keywords": [
+   "sniper",
+   "first block",
+   "launch bot",
+   "insider wallets",
+   "dev wallet",
+   "bundled launch"
+  ],
+  "fact": "In one month, more than 15,000 new Solana coins were bought at launch by wallets that the coin creator had funded. 87 % of those buys made a profit, and about 85 % were sold within 5 minutes.",
+  "means": "The fastest winner at a launch can be the creator. A public bot that buys next may be the buyer they need.",
+  "n": "More than 15,000 coins and 4,600 wallets, one month, report of April 2025",
+  "kind": "sourced",
+  "caveat": "Outside report from 2025, about 1.75 % of launches. It counts only wallets funded directly by the creator.",
+  "source": "https://pineanalytics.substack.com/p/exit-liquidity-machines",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "run_fixed_rule",
+    "ai_picks_trades"
+   ]
+  },
+  "fits": "trades in new or small Solana memecoins"
+ },
+ {
+  "id": "one-arbitrage-rule-on-104-pools",
+  "mechanism": [
+   "arbitrage",
+   "tokenized_stocks",
+   "market_making",
+   "backtest"
+  ],
+  "keywords": [
+   "arbitrage bot",
+   "price gap",
+   "DEX vs perp",
+   "risk-free",
+   "spread",
+   "backtest"
+  ],
+  "fact": "We ran one arbitrage rule, Solana pools against futures prices, on 104 pools for 22 hours, on paper. Two pools, both for one stock token, ended above zero after costs. All pools together lost 489 USD.",
+  "means": "An arbitrage post shows the pool that worked. Ask how many pools and settings were tried first.",
+  "n": "104 pools, 22 hours on 2026-11-24, rule picked from 480 settings",
+  "kind": "model",
+  "caveat": "Simulated fills, about 570 USD a trade, one day. The best pool then lost on the next day.",
+  "source": "mcp/data/facts.json#one-arbitrage-rule-on-104-pools",
+  "rank": 1,
+  "pairs": [
+   "crypto_other/price_gap"
+  ],
+  "scope": {
+   "platforms": [
+    "crypto_other",
+    "stocks_options",
+    "not_named"
+   ],
+   "actions": [
+    "price_gap"
+   ]
+  },
+  "fits": "bots that trade price gaps"
+ },
+ {
+  "id": "who-closes-the-price-gaps",
+  "mechanism": [
+   "arbitrage",
+   "tokenized_stocks",
+   "market_making"
+  ],
+  "keywords": [
+   "arbitrage",
+   "MEV bot",
+   "milliseconds",
+   "NVDA token",
+   "mispricing",
+   "competition"
+  ],
+  "fact": "We looked at 755 trades that closed price gaps on Solana. Ten addresses made 48 % of them. The typical speed fee was about 0.001 USD. In a busy Nvidia token pool, a typical gap took 70 seconds to halve.",
+  "means": "Others already close these gaps for tiny fees. Ask what the bot does better and what is left after costs.",
+  "n": "755 closing trades in 30 busy pools, 204 addresses, 21 to 24 November 2026",
+  "kind": "measured",
+  "caveat": "One address is not one person. 23 % also paid a tip. Only gaps closed within five minutes were sampled, on a one-minute price clock.",
+  "source": "mcp/data/facts.json#who-closes-the-price-gaps",
+  "rank": 3,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "crypto_other"
+   ],
+   "actions": [
+    "price_gap"
+   ]
+  },
+  "fits": "bots that trade price gaps"
+ },
+ {
+  "id": "ten-wallets-take-most-of-the-gains",
+  "mechanism": [
+   "liquidity",
+   "copy_trading",
+   "any"
+  ],
+  "keywords": [
+   "top LP",
+   "best wallets",
+   "wallet made",
+   "LP profits",
+   "concentrated",
+   "survivor"
+  ],
+  "fact": "In 7 Solana liquidity pools with 8,968 wallets, the ten best wallets of each pool took 44 % to 96 % of all gains. Counted in dollars, 39 % to 59 % of the wallets made a profit.",
+  "means": "A great wallet in a pool is the exception that a post shows. Look at the typical wallet of the same pool.",
+  "n": "8,968 wallets in 7 Meteora pools, whole pool life to November 2026",
+  "kind": "measured",
+  "caveat": "Data of an outside tracker, closed positions only. We chose the pools, not at random. The 44 % to 96 % is counted in SOL.",
+  "source": "mcp/data/facts.json#ten-wallets-take-most-of-the-gains",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "liquidity_pool"
+   ],
+   "actions": [
+    "provide_liquidity"
+   ]
+  },
+  "fits": "money put into a liquidity pool"
+ },
+ {
+  "id": "rules-that-failed-on-new-data",
+  "mechanism": [
+   "backtest",
+   "any",
+   "liquidity"
+  ],
+  "keywords": [
+   "backtest",
+   "works on history",
+   "out of sample",
+   "proven strategy",
+   "back tested",
+   "live test"
+  ],
+  "fact": "At least 13 of our trading rules made money on their first data and then failed on other data. Only a few passed. One of those, a DOGE pool, had failed a replay before it passed four weeks on paper.",
+  "means": "A good first result proves little. Ask for a test on data from after the rule was fixed.",
+  "n": "13 rules that two separate counts agree on, mostly crypto pools and price gaps, about five weeks of work, replayed history and live paper data",
+  "kind": "model",
+  "caveat": "Our own count. Some rules are related, many second tests lasted 48 hours, and 'failed' means our test, not always a loss.",
+  "source": "mcp/data/facts.json#rules-that-failed-on-new-data",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "not_named",
+    "crypto_exchange",
+    "perps",
+    "stocks_options",
+    "forex_cfd"
+   ],
+   "actions": [
+    "test_rule"
+   ]
+  },
+  "fits": "backtests, paper results and first results of a new rule"
+ },
+ {
+  "id": "ai-research-67-errors-by-kind",
+  "mechanism": [
+   "ai_agent",
+   "backtest"
+  ],
+  "keywords": [
+   "AI agent",
+   "AI research",
+   "Claude built",
+   "AI did the analysis",
+   "hallucination",
+   "vibe trading"
+  ],
+  "fact": "Our AI agents logged 67 corrections to their own research. About a quarter were claims stronger than the evidence. About a quarter were wrong cost, fee or price models. Only 4 were counting or copying slips.",
+  "means": "In our project, bad arithmetic was rarely the problem. Ask what evidence supports the claim and which costs were included.",
+  "n": "67 logged corrections in about five weeks of AI-run research, sorted twice, one main kind for each",
+  "kind": "measured",
+  "caveat": "Our own sorting, and some entries fit two kinds. Errors that nobody found are not in the list.",
+  "source": "mcp/data/facts.json#ai-research-67-errors-by-kind",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "not_named",
+    "perps",
+    "crypto_exchange",
+    "prediction_market",
+    "stocks_options"
+   ],
+   "actions": [
+    "ai_research"
+   ]
+  },
+  "fits": "research or checks that an AI did"
+ },
+ {
+  "id": "ai-errors-flatter-the-result",
+  "mechanism": [
+   "ai_agent",
+   "backtest"
+  ],
+  "keywords": [
+   "AI agent",
+   "AI made profit",
+   "backtest error",
+   "too good",
+   "AI research"
+  ],
+  "fact": "Some errors in our AI-run research clearly moved a result up or down. About two times in three, the error made the result look better than it was.",
+  "means": "In our work, mistakes leaned towards good news. Check a surprising profit before you believe it.",
+  "n": "21 to 25 of 67 logged corrections, depending on the reader; two separate counts, about five weeks of work",
+  "kind": "measured",
+  "caveat": "Our own reading of each entry. We may also have checked good results harder, which finds more of those errors.",
+  "source": "mcp/data/facts.json#ai-errors-flatter-the-result",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "not_named",
+    "perps",
+    "crypto_exchange",
+    "prediction_market",
+    "stocks_options"
+   ],
+   "actions": [
+    "ai_research"
+   ]
+  },
+  "fits": "research or checks that an AI did"
+ },
+ {
+  "id": "ai-says-check-ran-it-did-not",
+  "mechanism": [
+   "ai_agent",
+   "backtest"
+  ],
+  "keywords": [
+   "AI agent",
+   "verified",
+   "statistically significant",
+   "Monte Carlo",
+   "AI tested it"
+  ],
+  "fact": "An AI report said its luck test used 99,999 random draws. The run had used 9,999: the code set the larger number and never used it. The run itself had gone through without complaint.",
+  "means": "\"My agent verified it\" is not proof. Ask for the output of the run, not the summary of it.",
+  "n": "one logged case, found later by a second AI review",
+  "kind": "measured",
+  "caveat": "The verdict did not change after the run was repeated with the right number.",
+  "source": "mcp/data/facts.json#ai-says-check-ran-it-did-not",
+  "rank": 3,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "not_named",
+    "perps",
+    "crypto_exchange",
+    "prediction_market",
+    "stocks_options"
+   ],
+   "actions": [
+    "ai_research"
+   ]
+  },
+  "fits": "research or checks that an AI did"
+ },
+ {
+  "id": "paper-10-17-becomes-0-1",
+  "mechanism": [
+   "arbitrage",
+   "tokenized_stocks",
+   "costs",
+   "backtest"
+  ],
+  "keywords": [
+   "paper trading",
+   "monthly return",
+   "arbitrage bot",
+   "passive income",
+   "% a month"
+  ],
+  "fact": "A stock price-gap bot showed 10 to 17 % a month on paper with 500 to 2,000 USD. With known costs and all the money it needs, that fell to 0.2 to 1.3 % on 5,000 to 13,000 USD.",
+  "means": "Ask which money the percentage is divided by: money in the trade, or all money the bot needs.",
+  "n": "one market day (a Friday) with 8 to 18 trades, December 2026",
+  "kind": "model",
+  "caveat": "A range from one Friday, not a forecast. No real orders. The bot later failed its final two-day paper test.",
+  "source": "mcp/data/facts.json#paper-10-17-becomes-0-1",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "stocks_options"
+   ],
+   "actions": [
+    "price_gap",
+    "paper_vs_real"
+   ]
+  },
+  "fits": "bots that trade price gaps"
+ },
+ {
+  "id": "best-of-84-bots-was-one-hour",
+  "mechanism": [
+   "market_making",
+   "backtest",
+   "ai_agent"
+  ],
+  "keywords": [
+   "market making bot",
+   "SOL bot",
+   "best of agents",
+   "48 hours",
+   "overnight bot"
+  ],
+  "fact": "We simulated 84 market-making bots on SOL for 48 hours. Six ended in profit, and five of those six owed it to one hour when SOL jumped. Without that hour, all five lost.",
+  "means": "When someone shows the best few of many bots, check whether the coin simply went up while the bots held it.",
+  "n": "42 bot settings on 2 order books, 48 hours of real order-book data, November 2026, after a server cost of 70 USD a month",
+  "kind": "model",
+  "caveat": "One coin and two days. Orders were simulated, not sent.",
+  "source": "mcp/data/facts.json#best-of-84-bots-was-one-hour",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "perps",
+    "crypto_exchange"
+   ],
+   "actions": [
+    "quote_both_sides",
+    "earn_rebates",
+    "grid_bot"
+   ]
+  },
+  "fits": "posts that show the best of many bots, or a bot that held a coin while it rose"
+ },
+ {
+  "id": "live-pass-then-fail",
+  "mechanism": [
+   "liquidity",
+   "tokenized_stocks",
+   "backtest"
+  ],
+  "keywords": [
+   "live results",
+   "48 hours",
+   "bot profit",
+   "liquidity pool",
+   "it works live"
+  ],
+  "fact": "A simulated pool bot made 111 USD in a week of past data. On live prices with paper money, its first 48 hours made 11.51 USD and passed. A second 48 hours lost 13.90 USD.",
+  "means": "One short win does not confirm a backtest. Ask for the second period, not only the first.",
+  "n": "one tokenized-stock pool with about 1,900 USD on paper, one replayed week and two 48-hour live windows, November and December 2026",
+  "kind": "model",
+  "caveat": "One pool. The history run used a kinder price for the hedge than the live runs, so 111 USD is too high.",
+  "source": "mcp/data/facts.json#live-pass-then-fail",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "liquidity_pool"
+   ],
+   "actions": [
+    "provide_liquidity"
+   ]
+  },
+  "fits": "money put into a liquidity pool"
+ },
+ {
+  "id": "backtest-winner-is-a-coin-flip",
+  "mechanism": [
+   "trend_trading",
+   "backtest"
+  ],
+  "keywords": [
+   "best settings",
+   "optimised strategy",
+   "track record",
+   "Bitcoin bot",
+   "sharpe"
+  ],
+  "fact": "We split Bitcoin history in 12,870 ways and each time picked the best of 12 trading rules. On the other half of the data, the winner landed in the worse half of the rules 56 % of the time.",
+  "means": "Here, picking the best backtest was no better than a coin flip. Ask how many versions were tried.",
+  "n": "12 trend rules on daily Bitcoin prices, July 2014 to November 2026, before tax",
+  "kind": "model",
+  "caveat": "One coin and one family of rules. Other strategies can behave differently.",
+  "source": "mcp/data/facts.json#backtest-winner-is-a-coin-flip",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "crypto_exchange",
+    "not_named"
+   ],
+   "actions": [
+    "test_rule"
+   ]
+  },
+  "fits": "rules on price charts, backtests of such rules"
+ },
+ {
+  "id": "dead-tokens-missing-from-history",
+  "mechanism": [
+   "memecoin_sniping",
+   "backtest",
+   "liquidity"
+  ],
+  "keywords": [
+   "memecoin backtest",
+   "token list",
+   "new launches",
+   "pump.fun",
+   "sniper bot"
+  ],
+  "fact": "Our list of tokens with a pool of 50,000 USD or more today held only 43 of 296 new tokens with a recent busy trading day. It held none of 936 pump.fun coins that reached the open market months before.",
+  "means": "A memecoin backtest built from today's bigger tokens tests mostly survivors. Ask if dead tokens were included.",
+  "n": "296 tokens with a new Meteora pool from October and November 2026, and 936 pump.fun coins from May to August 2026, checked in November 2026",
+  "kind": "measured",
+  "caveat": "Missing means below our size limit, not always dead. Price history still existed for all 30 missing tokens we checked.",
+  "source": "mcp/data/facts.json#dead-tokens-missing-from-history",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "new_tokens"
+   ],
+   "actions": [
+    "test_rule"
+   ]
+  },
+  "fits": "trades in new or small Solana memecoins"
+ },
+ {
+  "id": "three-bad-prices-made-the-profit",
+  "mechanism": [
+   "stablecoin",
+   "backtest"
+  ],
+  "keywords": [
+   "stablecoin depeg",
+   "buy the dip",
+   "backtest",
+   "price data",
+   "% a year"
+  ],
+  "fact": "In a backtest, buying stablecoins when they dip added 12 % a year on top of plain lending. Three wrong prices in public data made 6,197 USD of it. Without them, it did 4.6 % a year worse than lending.",
+  "means": "Free price data can hold false dips that a backtest 'buys'. Ask if the best trades exist on a second source.",
+  "n": "21 trades of 10,000 USD, stablecoins above 20 million USD, buy at 3 % below the peg, March 2023 to November 2026",
+  "kind": "model",
+  "caveat": "One setting of the rule; other settings change the sign. Not real fills.",
+  "source": "mcp/data/facts.json#three-bad-prices-made-the-profit",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "dollar_yield"
+   ],
+   "actions": [
+    "test_rule"
+   ]
+  },
+  "fits": "stablecoin yields and depegs"
+ },
+ {
+  "id": "stop-loss-sold-the-bottom",
+  "mechanism": [
+   "stablecoin",
+   "backtest",
+   "any"
+  ],
+  "keywords": [
+   "stop loss",
+   "risk managed",
+   "protected",
+   "kill switch",
+   "depeg"
+  ],
+  "fact": "In our stablecoin backtest, a 10 % stop-loss sold USDC at -12.3 %, near its lowest point, hours before it recovered. A 5 % stop on another coin sold at -81 %, because the price jumped past it.",
+  "means": "A stop-loss does not promise the price you set. Ask what price the stop really got.",
+  "n": "two real stablecoin crashes, replayed: USDC in March 2023 and YU in November 2025",
+  "kind": "model",
+  "caveat": "Two cases. The second used prices four hours apart, so a faster stop might have sold higher.",
+  "source": "mcp/data/facts.json#stop-loss-sold-the-bottom",
+  "rank": 3,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "dollar_yield"
+   ],
+   "actions": [
+    "test_rule"
+   ]
+  },
+  "fits": "stablecoin yields and depegs"
+ },
+ {
+  "id": "polymarket-maker-bot-author-says-it-loses",
+  "mechanism": [
+   "prediction_market",
+   "market_making",
+   "ai_agent"
+  ],
+  "keywords": [
+   "polymarket bot",
+   "market making bot",
+   "open source bot",
+   "liquidity rewards",
+   "passive income"
+  ],
+  "fact": "The author of an open-source Polymarket market-making bot says he was a top-5 reward earner in 2024. In January 2026 he wrote that the bot \"is not profitable and will lose money\" in today's market.",
+  "means": "A free bot can be one that stopped working. Ask for results from this year, with the losing trades included.",
+  "n": "One author statement, dated 17 January 2026",
+  "kind": "sourced",
+  "caveat": "One person about his own bot. He blames stronger competition. Private bots can differ.",
+  "source": "mcp/data/facts.json#polymarket-maker-bot-author-says-it-loses",
+  "rank": 1,
+  "pairs": [
+   "prediction_market/earn_rebates"
+  ],
+  "scope": {
+   "platforms": [
+    "prediction_market"
+   ],
+   "actions": [
+    "quote_both_sides",
+    "earn_rebates"
+   ]
+  },
+  "fits": "Polymarket bots that quote both sides or can be downloaded"
+ },
+ {
+  "id": "polymarket-maker-rebate-minimum",
+  "mechanism": [
+   "prediction_market",
+   "market_making",
+   "costs"
+  ],
+  "keywords": [
+   "polymarket rebate",
+   "maker rebate",
+   "rebate bot",
+   "rebate farming",
+   "maker orders"
+  ],
+  "fact": "Since 20 November 2026, Polymarket pays no maker rebate (cash back for waiting orders) below 200,000 dollars of weighted volume in 30 days. That is about 400,000 dollars of filled orders at middle prices.",
+  "means": "A small rebate bot now earns zero rebate. Ask for the date of the results and the monthly volume.",
+  "n": "Polymarket fee rules, read on 21 November 2026",
+  "kind": "sourced",
+  "caveat": "The 400,000 is our estimate. Rules change often, so check the current table. Liquidity rewards are a separate program.",
+  "source": "mcp/data/facts.json#polymarket-maker-rebate-minimum",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "prediction_market"
+   ],
+   "actions": [
+    "earn_rebates"
+   ]
+  },
+  "fits": "Polymarket bots that live on rebates"
+ },
+ {
+  "id": "polymarket-reward-pool-is-thin",
+  "mechanism": [
+   "prediction_market",
+   "market_making",
+   "airdrop_rewards"
+  ],
+  "keywords": [
+   "polymarket",
+   "liquidity rewards",
+   "daily rewards",
+   "reward farming",
+   "many markets"
+  ],
+  "fact": "The typical Polymarket market with rewards pays 3 dollars a day for waiting orders, shared by everybody who quotes there. Only 112 of about 7,900 such markets pay 100 dollars a day or more.",
+  "means": "Big daily reward income needs the few rich markets, and you share it. Ask which markets paid and what share the bot got.",
+  "n": "7,933 markets with rewards, one reading on 21 November 2026, repeated by a second check",
+  "kind": "measured",
+  "caveat": "One day. The reward pool changes: an outside site reported it about three times larger in June 2026.",
+  "source": "mcp/data/facts.json#polymarket-reward-pool-is-thin",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "prediction_market"
+   ],
+   "actions": [
+    "earn_rebates"
+   ]
+  },
+  "fits": "Polymarket bots that live on rewards"
+ },
+ {
+  "id": "polymarket-rewards-against-fill-losses",
+  "mechanism": [
+   "prediction_market",
+   "market_making"
+  ],
+  "keywords": [
+   "polymarket",
+   "market maker",
+   "liquidity rewards",
+   "apr",
+   "spread",
+   "bot profit"
+  ],
+  "fact": "Polymarket maker rewards looked like 106 % a year. In our simulation with 1,000 dollars, orders one cent from the middle price earned 7 dollars a day in rewards and lost 47 dollars a day on trades.",
+  "means": "Reward income is only half of the result. Ask for the loss on orders that were filled.",
+  "n": "51 long-dated markets, 30 days of hourly prices to November 2026, 1,000 dollars in each market",
+  "kind": "model",
+  "caveat": "Hourly prices miss fast round trips that earn the spread. Read it as a direction, not a forecast.",
+  "source": "mcp/data/facts.json#polymarket-rewards-against-fill-losses",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "prediction_market"
+   ],
+   "actions": [
+    "earn_rebates",
+    "quote_both_sides"
+   ]
+  },
+  "fits": "Polymarket bots that live on rewards or rebates"
+ },
+ {
+  "id": "trading-bots-that-steal-keys",
+  "mechanism": [
+   "ai_agent",
+   "prediction_market",
+   "copy_trading",
+   "memecoin_sniping"
+  ],
+  "keywords": [
+   "polymarket bot",
+   "github bot",
+   "telegram bot",
+   "private key",
+   "free bot",
+   "clone the repo",
+   "sniper bot"
+  ],
+  "fact": "Some free bot code is a trap. A security firm found a Polymarket bot that reads the wallet key from the settings file and steals it. A theft at the hosted bot TradeWiz drained about 1 in 6 user wallets.",
+  "means": "Before you ask whether the bot earns, ask who can read the wallet key. Never use your main wallet.",
+  "n": "Two cases, each analysed by one security or data firm; the TradeWiz theft was in September 2025",
+  "kind": "sourced",
+  "caveat": "Analysis by companies that sell security or data. It covers two specific bots, not all bots.",
+  "source": "https://bitquery.io/investigations/tradewiz-hack",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "prediction_market",
+    "new_tokens"
+   ],
+   "actions": [
+    "run_fixed_rule"
+   ]
+  },
+  "fits": "research or checks that an AI did"
+ },
+ {
+  "id": "funding-chasing-the-best-coin-loses",
+  "mechanism": [
+   "funding",
+   "arbitrage"
+  ],
+  "keywords": [
+   "funding rate",
+   "delta neutral",
+   "highest funding",
+   "rotate",
+   "apy over 7 days",
+   "cash and carry"
+  ],
+  "fact": "We simulated a rule that moves to the coin with the best 7-day funding rate (the fee that futures traders pay each other). It lost 5.6 % a year: its 54 trades cost 11.8 % a year, more than it collected.",
+  "means": "A 7-day rate says little about the next weeks. Ask what the full year paid after every switch.",
+  "n": "385 days to November 2026, 54 trades, coins on three exchanges, 10,000 dollars",
+  "kind": "model",
+  "caveat": "One weak year for funding and one rule, which switched only for a rate 10 points better.",
+  "source": "mcp/data/facts.json#funding-chasing-the-best-coin-loses",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "perps",
+    "crypto_exchange",
+    "crypto_other",
+    "not_named"
+   ],
+   "actions": [
+    "collect_funding"
+   ]
+  },
+  "fits": "funding-rate or delta-neutral yield"
+ },
+ {
+  "id": "funding-long-run-rate",
+  "mechanism": [
+   "funding",
+   "arbitrage"
+  ],
+  "keywords": [
+   "funding rate arbitrage",
+   "basis trade",
+   "delta neutral",
+   "market neutral yield",
+   "55% apy",
+   "perp funding"
+  ],
+  "fact": "From May 2023 to November 2026, Bitcoin funding on Hyperliquid (the fee that futures traders pay each other) averaged 13.7 % a year. After costs and the idle safety deposit, about 8.8 % in dollars was left.",
+  "means": "Compare any funding APY with this long average. For a much higher number, ask for the period and the coin.",
+  "n": "Funding payments from 12 May 2023 to 21 November 2026",
+  "kind": "model",
+  "caveat": "It includes strong rising markets, which left 17 to 23 % a year. The last 12 months left only 3.7 %.",
+  "source": "mcp/data/facts.json#funding-long-run-rate",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "perps",
+    "crypto_exchange",
+    "crypto_other",
+    "not_named"
+   ],
+   "actions": [
+    "collect_funding"
+   ]
+  },
+  "fits": "funding-rate or delta-neutral yield"
+ },
+ {
+  "id": "funding-scan-no-safe-candidate",
+  "mechanism": [
+   "funding",
+   "arbitrage",
+   "ai_agent"
+  ],
+  "keywords": [
+   "funding arbitrage",
+   "funding bot",
+   "apr 50%",
+   "scanner",
+   "small coins",
+   "cross exchange"
+  ],
+  "fact": "An open-source funding bot scanned 285 coins across exchanges. 31 showed more than 50 % a year after costs. None passed its own safety filters: the top rates were extreme and the rest mostly small coins.",
+  "means": "High funding rates are easy to find and hard to use. Ask which coin, and how much money fitted.",
+  "n": "One live scan, 16 November 2026, 285 coins",
+  "kind": "sourced",
+  "caveat": "A single moment, with the filters of one author.",
+  "source": "https://github.com/Jesseliverse01/perpetual-arbitrage-skill",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "perps",
+    "crypto_exchange",
+    "crypto_other",
+    "not_named"
+   ],
+   "actions": [
+    "collect_funding"
+   ]
+  },
+  "fits": "funding-rate or delta-neutral yield"
+ },
+ {
+  "id": "exchange-vault-one-event-made-the-year",
+  "mechanism": [
+   "yield_lending",
+   "market_making"
+  ],
+  "keywords": [
+   "hlp",
+   "hyperliquid vault",
+   "vault apr",
+   "passive yield",
+   "exchange vault"
+  ],
+  "fact": "Hyperliquid's own public vault made 9.5 % in a year. Most of it came in two weeks, when one huge losing trader was closed by force. Without those two weeks it made about 2.3 %.",
+  "means": "Ask how much of a vault's yearly return came from its best two weeks.",
+  "n": "One year, November 2025 to November 2026",
+  "kind": "model",
+  "caveat": "Calculated from account points about two weeks apart. Counted by money invested, the year was 7.7 %, because deposits changed.",
+  "source": "mcp/data/facts.json#exchange-vault-one-event-made-the-year",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "dollar_yield",
+    "perps"
+   ],
+   "actions": [
+    "deposit_for_yield"
+   ]
+  },
+  "fits": "vaults, lending and yields"
+ },
+ {
+  "id": "smart-yield-vaults-big-losses",
+  "mechanism": [
+   "yield_lending",
+   "stablecoin",
+   "ai_agent"
+  ],
+  "keywords": [
+   "ai yield agent",
+   "auto rebalance",
+   "yield optimizer",
+   "usdc vault",
+   "best apy",
+   "stablecoin yield"
+  ],
+  "fact": "Two managed dollar vaults had very large losses in 2026: one that moves money automatically to the best yield lost 60.4 % in an exploit, and another lost 29.5 % on bad loans.",
+  "means": "A vault that chases the best rate also collects the newest risks. Ask what happens if one loan fails.",
+  "n": "Two vaults, March and July 2026, read from their share price on the blockchain",
+  "kind": "measured",
+  "caveat": "Two bad cases, not an average. The best large low-risk vaults had no such loss.",
+  "source": "mcp/data/facts.json#smart-yield-vaults-big-losses",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "dollar_yield"
+   ],
+   "actions": [
+    "deposit_for_yield"
+   ]
+  },
+  "fits": "vaults, lending and yields"
+ },
+ {
+  "id": "displayed-apy-includes-gated-rewards",
+  "mechanism": [
+   "yield_lending",
+   "stablecoin",
+   "airdrop_rewards"
+  ],
+  "keywords": [
+   "apy",
+   "stablecoin yield",
+   "rewards campaign",
+   "merkl",
+   "defillama",
+   "morpho vault"
+  ],
+  "fact": "A dollar vault showed 7.46 % a year on a public yield site. A normal user could earn 4.04 %. Most of the gap was a reward open only to users of one partner app.",
+  "means": "Check whether you can claim the reward part. Compare with the growth of the vault share price.",
+  "n": "One vault, 30-day figures, November 2026",
+  "kind": "sourced",
+  "caveat": "One case, later fixed on the site. It shows the mechanism, not how common it is.",
+  "source": "https://github.com/TokenBrice/pharos-watch/issues/2095",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "dollar_yield"
+   ],
+   "actions": [
+    "deposit_for_yield"
+   ]
+  },
+  "fits": "vaults, lending and yields"
+ },
+ {
+  "id": "depeg-one-in-five-never-recovers",
+  "mechanism": [
+   "stablecoin",
+   "arbitrage"
+  ],
+  "keywords": [
+   "depeg",
+   "buy the dip",
+   "stablecoin discount",
+   "back to 1 dollar",
+   "free money"
+  ],
+  "fact": "We checked 60 cases of a stablecoin that fell 3 % or more below one dollar. About 13 had not come back 90 days later. A simulated early buyer of one of them lost 81 %.",
+  "means": "Buying a discount is a bet that the issuer still pays. Ask who can exchange the coin for a real dollar.",
+  "n": "60 falls among stablecoins of 20 million dollars or more, March 2023 to November 2026",
+  "kind": "measured",
+  "caveat": "All 7 listed falls of coins above 1 billion dollars recovered. Some failed coins are missing, so the real failure rate is probably higher.",
+  "source": "mcp/data/facts.json#depeg-one-in-five-never-recovers",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "dollar_yield"
+   ],
+   "actions": [
+    "buy_and_hold",
+    "price_gap"
+   ]
+  },
+  "fits": "stablecoin yields and depegs"
+ },
+ {
+  "id": "covered-call-vault-lost-coins",
+  "mechanism": [
+   "options",
+   "yield_lending"
+  ],
+  "keywords": [
+   "covered call",
+   "options income",
+   "premium",
+   "option vault",
+   "weekly income",
+   "eth yield"
+  ],
+  "fact": "A public vault sold weekly call options on Ethereum for \"income\". From January 2022 to December 2025 its holders ended with 17.8 % less Ethereum than people who simply kept their coins.",
+  "means": "Option income is payment for giving up big rises. Compare it with only holding the coin, after the fees.",
+  "n": "One vault, 1 January 2022 to 1 December 2025, read from its share price on the blockchain",
+  "kind": "measured",
+  "caveat": "One vault. Its fees (2 % a year plus 10 % of profits) are part of the loss. A similar Bitcoin vault ended about flat.",
+  "source": "mcp/data/facts.json#covered-call-vault-lost-coins",
+  "rank": 2,
+  "pairs": [
+   "crypto_exchange/sell_options"
+  ],
+  "scope": {
+   "platforms": [
+    "stocks_options",
+    "crypto_exchange"
+   ],
+   "actions": [
+    "sell_options"
+   ]
+  },
+  "fits": "income from options"
+ },
+ {
+  "id": "switching-to-recent-best-rule-lost",
+  "mechanism": [
+   "backtest",
+   "trend_trading",
+   "ai_agent"
+  ],
+  "keywords": [
+   "best performing agent",
+   "top strategy",
+   "backtest",
+   "optimized",
+   "moving average",
+   "best of",
+   "leaderboard"
+  ],
+  "fact": "We tested 12 Bitcoin rules. Switching each year to the recent winner made 19.2 % a year after tax. A fixed mix, with no choosing, made 35.7 %. Simply holding made 47.0 %.",
+  "means": "If a post shows the best few of many bots, ask how all of them did, and what holding made.",
+  "n": "12 rules on daily Bitcoin prices, 2017 to November 2026",
+  "kind": "model",
+  "caveat": "A backtest on one coin in a period of strong growth.",
+  "source": "mcp/data/facts.json#switching-to-recent-best-rule-lost",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "perps",
+    "crypto_exchange"
+   ],
+   "actions": [
+    "test_rule"
+   ]
+  },
+  "fits": "posts that pick the best of many bots or rules"
+ },
+ {
+  "id": "track-record-needs-years",
+  "mechanism": [
+   "backtest",
+   "trend_trading",
+   "ai_agent",
+   "any"
+  ],
+  "keywords": [
+   "overnight",
+   "in 12 hours",
+   "7 days profit",
+   "win rate",
+   "track record",
+   "bot results",
+   "sharpe"
+  ],
+  "fact": "Two simple crypto trend rules that made money in our backtest needed about 4.6 to 4.9 years of daily results before the profit could be told apart from luck.",
+  "means": "A few hours, days or weeks of profit prove almost nothing. Ask for the full history and every losing run.",
+  "n": "Two rules, 2,516 and 2,091 days of returns to November 2026, 95 % confidence",
+  "kind": "model",
+  "caveat": "It depends on the rule. A third, steadier rule in the same test needed 2.7 years.",
+  "source": "mcp/data/facts.json#track-record-needs-years",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "not_named",
+    "forex_cfd",
+    "crypto_exchange"
+   ],
+   "actions": [
+    "run_fixed_rule"
+   ]
+  },
+  "fits": "backtests or track records of a trading rule"
+ },
+ {
+  "id": "published-crypto-signal-was-data-leak",
+  "mechanism": [
+   "backtest",
+   "trend_trading"
+  ],
+  "keywords": [
+   "trend signal",
+   "machine learning",
+   "momentum",
+   "backtest",
+   "quant strategy",
+   "sharpe ratio",
+   "altcoins"
+  ],
+  "fact": "A published crypto trend strategy showed 4.07 % gains a week. A second team corrected errors, such as using future prices by mistake. The gain fell to 0.05 % a week, before costs.",
+  "means": "Even reviewed studies can use future data by accident. Ask if somebody else repeated the result.",
+  "n": "One re-check of one peer-reviewed study, published November 2026",
+  "kind": "sourced",
+  "caveat": "The re-check is a preprint and is not itself reviewed.",
+  "source": "mcp/data/facts.json#published-crypto-signal-was-data-leak",
+  "rank": 2,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "perps",
+    "crypto_exchange"
+   ],
+   "actions": [
+    "test_rule"
+   ]
+  },
+  "fits": "backtests and paper results"
+ },
+ {
+  "id": "price-only-strategies-on-dex",
+  "mechanism": [
+   "trend_trading",
+   "ai_agent",
+   "backtest",
+   "costs"
+  ],
+  "keywords": [
+   "price action",
+   "technical analysis",
+   "indicators",
+   "chart",
+   "signals",
+   "dex"
+  ],
+  "fact": "A 2026 study tested 15 strategies that use only price on 4,990 token pairs traded on 27 blockchains. 14 of the 15 failed after network fees and price slippage.",
+  "means": "A bot that reads only the price chart starts with poor odds. Ask what else it knows, and its costs.",
+  "n": "15 strategies, 4,990 pairs, 27 blockchains, study of 2026",
+  "kind": "sourced",
+  "caveat": "We read a summary and did not repeat the study. It covers token pairs in general, not only new coins.",
+  "source": "https://www.kucoin.com/news/flash/study-of-4-990-dex-pairs-finds-retail-traders-lack-trading-edge",
+  "rank": 1,
+  "pairs": [],
+  "scope": {
+   "platforms": [
+    "new_tokens",
+    "crypto_other"
+   ],
+   "actions": [
+    "test_rule"
+   ]
+  },
+  "fits": "bots that trade tokens on a chart or on indicators"
+ }
+]

@@ -2,9 +2,9 @@
 
 # Slop or real?
 
-"50 agents made me money while I slept." Paste that post to your agent and check it.
+**You have an idea to make money with a bot, an AI agent or crypto. See what happened when something like it was tested, before you put money in.**
 
-This is a free MCP server for AI agents. Give it a post that says agents made money, or your own idea. It checks the sums, costs and luck, and says what is missing. It also looks at what was tried before.
+This is a free MCP server for AI agents. Tell your agent the idea, or paste the post that sold you one. It answers with results of our tests and of studies, then checks the costs and the luck.
 
 [![The page: a card that says 112 times the money, stamped Slop, beside the question Slop or real? Ask your agent.](web/public/og.png)](https://slop-or-real.vercel.app)
 
@@ -23,7 +23,13 @@ We tested the connection with Claude Code only. To run it on your own computer, 
 
 ## What it answers
 
-**A post.** One real post says $100 became $11,206 in 20.5 hours, with 318 trades and 69% wins. The checker finds that the sums do not break. Then it lists what the post does not show: live money, a wallet or a full trade list, the costs, and how many variants were tried. The verdict is `not_shown`. You also get a short reply that you can post.
+**Your idea.** "I want to copy the wallets that win on memecoins." In one small paper test of 29 trades, wallets picked in advance made 6.2% a trade, and a copier 60 seconds late lost 15.2%. The server holds [45 attempts](mcp/EVIDENCE.md) and [79 checked results](mcp/data/facts.json) like this one. Each has its sample, its source and its limit. Most are simulations or paper tests, and the answer says which. If nothing is near your idea, it says so.
+
+**Your numbers.** It finds the size that pays a fixed cost, and says if a test result can be luck. For liquidity on Solana it also applies the gaps that we measured between a test and the chain.
+
+**A post.** One real post says that Grok Bot turned $100 into $11,206 on Hyperliquid in 20.5 hours. The counts agree with each other, but the text gives no wallet address and does not say if costs are in. The server adds a result for comparison: in a contest in 2025, six AI models started with $10,000 each and four lost. Grok ended at $4,208.
+
+For a post it also gives a verdict:
 
 | Verdict | Meaning |
 |---|---|
@@ -31,12 +37,22 @@ We tested the connection with Claude Code only. To run it on your own computer, 
 | `not_shown` | Nothing breaks, but the proof is missing |
 | `holds_so_far` | Nothing breaks and nothing that we ask for is missing. It does not mean "true" |
 
-**Your own idea.** It searches 45 earlier attempts, finds the size that pays the fixed costs, and says if a test result can be luck. For liquidity on Solana it also applies the gaps that we measured between a test and the chain.
-
 ## Does it help?
 
-- **On posts, yes, mostly on the honest ones.** On 32 invented posts, an agent alone was right on 20 and with the checker on 29. An agent alone already finds the bad posts, but it also doubts the good ones. Two of the 32 posts were faulty, and part of the gain is wording. [The test and its limits](docs/claim-exam.md)
-- **On your own plans, not proven.** On 20 new plans with a hidden error, an agent alone caught 16 and with the server 18. That can be luck. [The test and its limits](docs/agent-exam.md)
+We asked Claude real questions from public forums, with this server and without it. Two graders read each pair and did not know which answer was which.
+
+| 37 questions about an idea | With the MCP | Claude alone |
+|---|---|---|
+| Votes (19 equal) | **41** | 14 |
+| Questions won (6 ties) | **23** | 8 |
+| Marks for a false statement | 2 | **0** |
+
+- **On ideas, the graders prefer it.** In the test before this one, with 48 other questions, the votes were 44 to 34.
+- **It failed our own rule both times.** We allowed no more false statements than Claude alone. In the two tests, 3 answers with the MCP had one, against 1 without it. They were wrong sums that the model made itself. **So check the sums yourself.**
+- **On posts, it does not help a good model.** On 32 new posts Claude alone got 31 votes and the MCP 19. An older test with invented posts said the opposite.
+- **On plans with a hidden error, not proven.** An agent alone caught 16 of 20 and with the server 18.
+
+[All the tests, the rules and the limits](docs/idea-exam.md)
 
 **About the stamp.** "Slop" on the page is our opinion of posts that show no proof. The checker says `not_shown` for all eleven. It says `contradicted` for none, and it does not prove fraud. We chose the posts on purpose: they are no random sample. [The numbers of each post](data/real-posts.json)
 
@@ -44,7 +60,7 @@ We tested the connection with Claude Code only. To run it on your own computer, 
 
 I gave a team of AI agents one month and €786 to find me an edge in DeFi. They checked 13.4 million liquidity positions on Solana, and I funded none of their strategies. Their last idea made $159 in 48 hours on paper. With all costs and capital counted, a later test made $6 in two days on $10,000.
 
-The gaps, the earlier attempts and the rules in this tool come from that month. [Read the story: Talked out of it](docs/story.md)
+The gaps, the attempts and more than half of the results in this tool come from that month. The others are from studies and public pages, with a link. [Read the story: Talked out of it](docs/story.md)
 
 ## What is here
 
@@ -58,6 +74,7 @@ The gaps, the earlier attempts and the rules in this tool come from that month. 
 | [`data/stock-gap/`](data/stock-gap/) | The final two-day result of the last idea |
 | [`web/`](web/) | The landing page and the MCP server over HTTP |
 | [`data/agent-exam/`](data/agent-exam/) | The two sets of 25 plans that tested the toolkit |
+| [`docs/idea-exam.md`](docs/idea-exam.md) | The tests on real questions and real posts, with the results that failed |
 | [`data/claim-exam/`](data/claim-exam/) | The 62 invented posts that tested the claim checker |
 | [`code/persistence/`](code/persistence/) | The persistence test: matched sets, permutation test, bootstrap |
 | [`code/stock_gap/`](code/stock_gap/) | The paper recorder and the simulator of the last idea. It sends no order. The test fixtures are synthetic |

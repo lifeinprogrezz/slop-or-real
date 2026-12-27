@@ -54,11 +54,28 @@ test('real data: common ideas find their attempt', () => {
 test('text is short and keeps the caveat', () => {
   const r = priorAttempts({ idea: 'hedged liquidity range pool swap fees LP rule copy burst' });
   const t = priorAttemptsText(r);
-  assert.ok(wordCount(t) < 350, `${wordCount(t)}`);
+  assert.ok(wordCount(t) < 610, `${wordCount(t)}`);
   assert.match(t, /does not prove that the idea never works/);
 });
 test('a match names the next tool for a target or a fixed cost', () => {
   const r = priorAttempts({ idea: 'copy the wallets of smart money' }, set);
   assert.match(r.next, /capital_check/);
   assert.match(priorAttemptsText(r), /capital_check/);
+});
+test('a named market and trade keeps attempts of other markets out', () => {
+  const ids = (idea: string, platform: never, action: never) => priorAttempts({ idea, platform, action }).attempts.map((a) => a.id);
+  const gap = 'arbitrage bot that buys on one exchange and sells on another when the price gap opens';
+  assert.deepEqual(ids(gap, 'crypto_exchange' as never, 'price_gap' as never), []);
+  assert.ok(ids('trade the price gap of a stock between a broker and Solana', 'stocks_options' as never, 'price_gap' as never).includes('broker-chain-stock-gap'));
+  assert.ok(ids('copy the trades of smart wallets', 'new_tokens' as never, 'copy_trader' as never).includes('copy-smart-token-wallets'));
+  assert.deepEqual(ids('scalping bot that reacts in seconds with leverage', 'perps' as never, 'run_fixed_rule' as never), []);
+});
+test('with nothing near, the answer says so and gives no tally of the register', () => {
+  const r = priorAttempts({ idea: 'grid bot on forex pairs', platform: 'forex_cfd', action: 'grid_bot' });
+  assert.equal(r.status, 'no_evidence');
+  assert.match(r.note, /do not mention/i);
+  assert.doesNotMatch(JSON.stringify(r), /register_size/);
+});
+test('the agent gets the sum for monthly trading costs', () => {
+  assert.match(priorAttempts({ idea: 'scalping bot', platform: 'perps', action: 'run_fixed_rule' }).for_the_agent, /300 round trips at 0\.09 % cost 27 %/);
 });

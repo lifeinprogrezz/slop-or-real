@@ -1,5 +1,7 @@
 # Does the claim checker help an agent?
 
+> **Newer tests on real posts say no.** On 32 real posts Claude alone got 31 votes and Claude with the MCP 19. [Read them](idea-exam.md#posts-three-versions-no-gain). This page is the older test, with invented posts and an older version.
+
 Yes, but not where we expected. **An agent alone already takes a bad post apart. It fails on the honest ones.** With the checker it sees that a complete record holds.
 
 ## The result

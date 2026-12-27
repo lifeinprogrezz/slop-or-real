@@ -88,7 +88,7 @@ We asked if a good pool stays good. On Meteora DLMM, a fixed range that passed a
 
 Some lines are only arithmetic on the numbers that you give: re-centres times half of the position times your swap cost, the fixed cost for the days of the test, and all of capital_check and audit_test. No measurement of ours is in them. The formula for the best size is in mcp/src/core/capital_check.ts. The Sharpe formulas are from Bailey and López de Prado (2012, 2014) and are in mcp/src/core/stats.ts.
 
-check_claim is arithmetic too, on the numbers that a post states. It does not check if those numbers are true. A post rounds its numbers, so a check breaks the claim only with a margin: wins, losses and counts move by 10 %, the win rate by 2 points, a daily limit gets one more day, and the claimed gain falls by 20 %, all in favor of the post. If the post has two fair readings (percent of the trade or of all the money, with or without the stated leverage), the claim breaks only if it fails with each reading. We chose these margins. We did not measure them. The chance of luck is a binomial count. A rule with no edge wins just often enough to pay for its losses. Limits: it takes trades as independent and stakes as equal. The code is in mcp/src/core/check_claim.ts.
+check_claim is arithmetic too, on the numbers that a post states. It does not check if those numbers are true. A post rounds its numbers, so a check breaks the claim only with a margin: wins, losses and counts move by 10 %, the win rate by 2 points, a daily limit gets one more day, and the claimed gain falls by 20 %, all in favor of the post. A price can jump past a target, and an account can be larger for a while, so the best trade gets 25 % on the target and 25 % on the account. If the post has two fair readings (percent of the trade or of all the money, with or without the stated leverage), the claim breaks only if it fails with each reading. We chose these margins. We did not measure them. The chance of luck is a binomial count. A rule with no edge wins just often enough to pay for its losses. Limits: it takes trades as independent and stakes as equal. The code is in mcp/src/core/check_claim.ts.
 
 ### lp-base-rates
 
@@ -244,7 +244,7 @@ The idea was that a prediction market on a monthly GPU price index reacts late t
 
 ### funding-basis
 
-We computed the income of long BTC and ETH with a short perp at 2 times leverage from the published funding history. The last year gave 3.7 % in dollars before the euro hedge. The full history gave about 8.9 %. The bar for this risk was 8.045 % a year in euros. Study of November 2026. Limit: past funding rates, no live run.
+We computed the income of long BTC and ETH with a short perp at 2 times leverage from the published funding history. The last year gave 3.7 % in dollars before the euro hedge. The full history gave about 8.8 %. The bar for this risk was 8.045 % a year in euros. Study of November 2026. Limit: past funding rates, no live run.
 
 ### hedged-perp-exchange-pool
 

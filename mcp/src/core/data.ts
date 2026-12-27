@@ -1,6 +1,6 @@
 // The only I/O of the core: read-only JSON files of this repo.
 import { readFileSync } from 'node:fs';
-import type { Attempt, BaseRates, Gap } from './types.ts';
+import type { Attempt, BaseRates, Fact, Gap } from './types.ts';
 
 const cache = new Map<string, unknown>();
 function load<T>(name: string): T {
@@ -11,6 +11,7 @@ function load<T>(name: string): T {
 }
 export const loadGaps = (): Gap[] => load('gaps');
 export const loadAttempts = (): Attempt[] => load('attempts');
+export const loadFacts = (): Fact[] => load('facts');
 export const loadBaseRates = (): BaseRates => load('base-rates');
 
 /** The three venues of the research. Any other name is null: out of scope, never a guess. */

@@ -41,7 +41,7 @@ test('stdio: the server lists six tools and answers each call', async () => {
       const r = await client.callTool({ name, arguments: args });
       const text = (r.content as { text: string }[])[0]?.text ?? '';
       assert.notEqual(r.isError, true, `${name}: ${text}`);
-      assert.ok(text.length > 0 && wordCount(text) < 350, `${name}: ${wordCount(text)} words`);
+      assert.ok(text.length > 0 && wordCount(text) < 610, `${name}: ${wordCount(text)} words`);
       check(r.structuredContent);
     }
     const bad = await client.callTool({ name: 'stress_test', arguments: { ...stress, capital_usd: -1 } });
